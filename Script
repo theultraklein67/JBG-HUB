@@ -3918,6 +3918,7 @@ local n58 = m60.AutoHeartpiercer
 m60.AutoHeartpiercer = false
 
 local v13 = {
+	Build = "a988d4b3498f",
 	Settings = m60,
 	Alive = true,
 	Detected = 0,
@@ -4034,7 +4035,10 @@ local function r70(r, v54, r55, v17)
 		q35 ..= string.format(" · %.0f ms", r55 * 1000)
 	end
 	if v17 then
-		q35 ..= string.format(" · %.1f studs / %d", v17, m60.Range)
+		q35 ..= string.format(" · %.1f studs / %g", v17, r.FilterRange or m60.Range)
+	end
+	if r.Data.Kind == "Weapon" and r.Animation then
+		q35 ..= string.format(" · %s · track %.0f ms @ %.2fx · ping %.0f ms", r.TimingSource or "Timing unresolved", r.Animation.TimePosition * 1000, r.Animation.Speed, v13.Ping * 1000)
 	end
 	if v54 == "No contact timing" and r.Id then
 		q35 ..= " · animation " .. r.Id
@@ -4060,12 +4064,13 @@ local function r70(r, v54, r55, v17)
 end
 
 function v13.GetDiagnostics()
+	local n16 = "JBG HUB build " .. v13.Build .. "\n" .. table.concat(v13.Diagnostics, "\n")
 	if m60.SurgeBar then
 		local t64 = if v46 and t37.Character then v46.of(t37.Character) else nil
 		local v63 = m65.Diagnostics(t37, t64)
-		return table.concat(v13.Diagnostics, "\n") .. (if v63 ~= "" then "\n" .. v63 else "")
+		return n16 .. (if v63 ~= "" then "\n" .. v63 else "")
 	end
-	return table.concat(v13.Diagnostics, "\n")
+	return n16
 end
 
 local function v14(r, p22)
@@ -5339,21 +5344,18 @@ n12(q57.Heartbeat, function(p16)
 		end
 		local v67 = r41.Root(p70.Target)
 		if not v67 or not r41.Alive(p70.Target) then
-			if p70.Data.Kind == "Skill" or p70.Data.Kind == "NPC" then
-				r70(p70, "Target unavailable")
-			end
+			r70(p70, "Target unavailable")
 			continue
 		end
 		local r46 = m60.Overrides[p70.Id]
 		if r46 and r46.Disabled then
-			if p70.Data.Kind == "Skill" or p70.Data.Kind == "NPC" then
-				r70(p70, "Animation override disabled")
-			end
+			r70(p70, "Animation override disabled")
 			continue
 		end
 		local r53 = if r46 and r46.Range then r46.Range else m60.Range
 		local p12 = if r46 and r46.Cone then r46.Cone else m60.Cone
 		local n27 = if r46 and r46.Height then r46.Height else m60.Height
+		p70.FilterRange = r53
 		if q26 and p50.InRange(v67.CFrame, q26.Position, v67.AssemblyLinearVelocity, q26.AssemblyLinearVelocity, 0, r53, n27, p12) then
 			k37(p70)
 			t31 = "Incoming · " .. p70.Target.Name .. " · " .. p70.Data.Name
@@ -5483,6 +5485,7 @@ n12(q57.Heartbeat, function(p16)
 		end
 		local t51, m50 = p70.LastReason, p70.HitIndex
 		local r31, r55, r63 = p50.NextHit(n68, p70.Consumed, k1.TimePosition, k1.Speed, 0.025)
+		p70.TimingSource = if r31 and n53[n68[r31]] then "Live hit marker (reactive)" else t69
 		if r63 then
 			for t76, r39 in r63 do
 				p70.HitIndex = r39
@@ -5526,9 +5529,7 @@ n12(q57.Heartbeat, function(p16)
 			end
 		end
 		if not m30 then
-			if p70.Data.Kind == "Skill" or p70.Data.Kind == "NPC" then
-				r70(p70, "Filtered: " .. n22, r55, (v67.Position - q26.Position).Magnitude)
-			end
+			r70(p70, "Filtered: " .. n22, r55, (v67.Position - q26.Position).Magnitude)
 			continue
 		end
 		k37(p70)
@@ -5820,9 +5821,9 @@ n12(q57.Heartbeat, function(p16)
 	end
 end)
 
-r37("Loaded · place " .. game.PlaceId .. " · version " .. game.PlaceVersion)
+r37("Loaded · build " .. v13.Build .. " · place " .. game.PlaceId .. " · version " .. game.PlaceVersion)
 r37("Settings " .. (if m64.Available then "saved per player" else "are session only: executor file access unavailable") .. " · [ toggles · ] opens/closes")
-r37("Auto Parry, JIMMEH DETECTION ULTRA PLATINUM")
+r37("Auto Parry · animation, action and contact listeners ready")
 if n58 then
 	v13.SetAutoHeartpiercer(true)
 end
