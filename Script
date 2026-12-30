@@ -1394,6 +1394,15 @@ function m65.Hint(n43, v8: {[number]: any}, n45, r63, r67)
 			n3 = n45 - t1 + p18
 			k66 = "Native skill timing candidate"
 		end
+	elseif n43 == "RushdownVFX" and v8[2] == "Vanish" then
+		if typeof(v8[4]) ~= "Instance" or not v8[4]:IsA("Model") or v8[4] == n70 or typeof(v8[5]) ~= "Vector3" or typeof(v8[6]) ~= "Vector3" or v8[6].Magnitude <= 0.01 or not k45(v8[7]) or v8[7] < 0 or not k45(v8[8]) or v8[8] <= 0 or v8[10] == nil then
+			return nil
+		end
+		n65 = "Rushdown"
+		k76 = v8[4]
+		v35 = v8[10]
+		n3 = n45 - t1 + math.max(v8[7], 0.03) + v8[8]
+		k66 = "Native Rushdown reveal/strike candidate"
 	elseif n43 == "SereneDanceVFX" and v8[2] == "Strike" and k45(v8[5]) and v8[5] >= 0 then
 		n65 = "FallingDragon"
 		k76 = v8[4]
@@ -1443,6 +1452,9 @@ end
 
 function m65.Routes(n65)
 	local r60 = {}
+	if n65 == "Rushdown" then
+		table.insert(r60, "RushdownVFX.Vanish: targeted reveal/strike timing candidate")
+	end
 	if m65.AnimationProfiles[n65] then
 		table.insert(r60, "Animation: " .. m65.AnimationProfiles[n65].Source .. " (visual candidate)")
 	end
@@ -4177,7 +4189,7 @@ local m61 = r64.AutoHeartpiercer
 r64.AutoHeartpiercer = false
 
 local p15 = {
-	Build = "e58eaaf5b8c7",
+	Build = "c3ea4dcffdba",
 	Settings = r64,
 	Alive = true,
 	Detected = 0,
@@ -4299,6 +4311,9 @@ local function n73(p, p57, p58, n19)
 	end
 	if p.Data.Kind == "Weapon" and p.Animation then
 		m37 ..= string.format(" · %s · track %.0f ms @ %.2fx · ping %.0f ms", p.TimingSource or "Timing unresolved", p.Animation.TimePosition * 1000, p.Animation.Speed, p15.Ping * 1000)
+	end
+	if p.Effect == "RushdownVFX" then
+		m37 ..= " · " .. p.TimingSource
 	end
 	if p57 == "No contact timing" and p.Id then
 		m37 ..= " · animation " .. p.Id .. " · clip " .. (p15.Clips[p.Id] or "not requested")
@@ -5059,6 +5074,26 @@ local function v46(v8: {[number]: any}, r67: number?)
 			n73({Target = v8[4], Data = {Name = "Native parry impact", Kind = "Feedback"}}, "Local defender · attacker supplied by native effect")
 		end
 		return
+	end
+	if n43 == "RushdownVFX" then
+		for t80, k16 in p15.SkillCues do
+			if k16.Effect ~= n43 or k16.Target ~= v8[3] then
+				continue
+			end
+			if v8[2] == "Vanish" and k16.Key == v8[10] then
+				return
+			end
+			if (v8[2] == "Clear" and k16.Key == v8[5]) or (v8[2] == "Hit" and k16.Key == v8[7]) then
+				k16.Active = false
+				n73(k16, "Native Rushdown ended · " .. v8[2])
+			end
+		end
+		if v8[2] == "Clear" or v8[2] == "Hit" then
+			return
+		end
+		if v8[2] == "Glint" and typeof(v8[3]) == "Instance" and v8[3]:IsA("Model") then
+			n73({Target = v8[3], Data = {Name = "Rushdown", Kind = "Skill"}}, "Native Rushdown glint · waiting for vanish timing")
+		end
 	end
 	if n43 == "SwordMonkeyVFX" and v8[2] == "Cast" and v8[4] == "Onigiri" then
 		for t80, k16 in p15.SkillCues do
