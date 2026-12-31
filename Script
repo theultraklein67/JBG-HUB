@@ -4167,7 +4167,7 @@ function v38.f14(k71, t17, q81, t84, n71, n30, k70, t71, m30, v71, v3, q70, p71,
 	k29.ClipsDescendants = true
 	k29:SetAttribute("ExpandedHeight", 320)
 	v30(k29, 42, 27, 18, r34)
-	local p81 = t40(k29, "Title", 60, 12, 215, 30, "JBG HUB", 18, m38, "Left", "Bold")
+	local p81 = t40(k29, "Title", 60, 12, 215, 30, "JBG HUB V2", 18, m38, "Left", "Bold")
 	p81.Active = true
 	local t6 = q16(k29, "Hide", 321, 15, 70, 23, "Hide", k79)
 	local k78 = n8(k29, "Tabs", 24, 48, 372, 27, nil, 7)
@@ -4751,7 +4751,7 @@ local r69 = k71.AutoOpenPresents
 k71.AutoOpenPresents = false
 
 local m17 = {
-	Build = "7393c656cca9",
+	Build = "2fd8f94ca62c",
 	Settings = k71,
 	Alive = true,
 	Detected = 0,
