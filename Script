@@ -4720,7 +4720,7 @@ local n68 = p71.AutoOpenPresents
 p71.AutoOpenPresents = false
 
 local k17 = {
-	Build = "7f0677b8f5b7",
+	Build = "e85438f58b49",
 	Settings = p71,
 	Alive = true,
 	Detected = 0,
@@ -5544,6 +5544,9 @@ local function m6(k12)
 		local p65, m10, p49 = m27(k12, n50, nil, false)
 		if m79 == "Bad" then
 			n81({Target = k12, Data = {Name = "Local parry feedback"}}, "Native feedback Bad · pending candidates " .. m10 .. (if p49 then " · native input overlapped" else ""))
+			if p65 and p65.Data.Fist then
+				n81(p65, string.format("Native feedback Bad · nearest fist candidate · contact offset %.0f ms", (n50 - p65.ContactAt) * 1000))
+			end
 			return
 		end
 		if p65 then
