@@ -16,10 +16,10 @@ function r57.f3e(n4, n47, k78)
 		return
 	end
 	r57.f1(n4.Times, k78)
-	local r36 = tonumber(n47:lower():match("^hit(%d+)$") or n47:lower():match("^damage(%d+)$"))
-	if r36 and r36 >= 1 then
+	local t36 = tonumber(n47:lower():match("^hit(%d+)$") or n47:lower():match("^damage(%d+)$"))
+	if t36 and t36 >= 1 then
 		n4.IndexedHits = n4.IndexedHits or {}
-		n4.IndexedHits[r36] = k78
+		n4.IndexedHits[t36] = k78
 	end
 end
 
@@ -28,8 +28,8 @@ function r57.f1(m78: {number}, k78: number)
 		return
 	end
 
-	for p87, m25 in m78 do
-		if math.abs(m25 - k78) < 0.0001 then
+	for p87, k25 in m78 do
+		if math.abs(k25 - k78) < 0.0001 then
 			return
 		end
 	end
@@ -42,9 +42,9 @@ function r57.f3f(n4, n47, k78, m51)
 	if k78 < 0 or k78 ~= k78 or k78 == math.huge then
 		return
 	end
-	local r36 = tonumber(n47:lower():match("^hit(%d+)$") or n47:lower():match("^damage(%d+)$")) or m51
+	local t36 = tonumber(n47:lower():match("^hit(%d+)$") or n47:lower():match("^damage(%d+)$")) or m51
 	n4.LiveHits = n4.LiveHits or {}
-	n4.LiveHits[r36] = k78
+	n4.LiveHits[t36] = k78
 end
 
 function r57.f32(n4)
@@ -61,7 +61,7 @@ function r57.f31(m78: {number}, n16: {[number]: boolean}, t57: number, r73: numb
 	end
 	local v72 = nil
 
-	for r36, k78 in m78 do
+	for t36, k78 in m78 do
 		if n16[k78] then
 			continue
 		end
@@ -70,48 +70,48 @@ function r57.f31(m78: {number}, n16: {[number]: boolean}, t57: number, r73: numb
 		if p63 < -n39 then
 			n16[k78] = true
 			v72 = v72 or {}
-			table.insert(v72, r36)
+			table.insert(v72, t36)
 			continue
 		end
 
-		return r36, p63, v72
+		return t36, p63, v72
 	end
 
 	return nil, nil, v72
 end
 
-function r57.f1e(t52: CFrame, t57: Vector3, k4: Vector3, t20: Vector3, p63: number, t61: number, v32: number, t16: number, n7: Vector3?): (boolean, string, Vector3, number)
+function r57.f1e(t52: CFrame, t57: Vector3, k4: Vector3, t20: Vector3, p63: number, t61: number, p32: number, t16: number, n7: Vector3?): (boolean, string, Vector3, number)
 	local k50 = t57 + t20 * math.clamp(p63, 0, 0.2) - t52.Position - k4 * math.clamp(p63, 0, 0.2)
-	local k27 = Vector3.new(k50.X, 0, k50.Z)
-	local v28 = Vector3.new(t52.LookVector.X, 0, t52.LookVector.Z)
-	local v2 = if k27.Magnitude < 0.01 then 0 elseif v28.Magnitude < 0.01 then math.pi else math.acos(math.clamp(v28.Unit:Dot(k27.Unit), -1, 1))
+	local n27 = Vector3.new(k50.X, 0, k50.Z)
+	local p28 = Vector3.new(t52.LookVector.X, 0, t52.LookVector.Z)
+	local v2 = if n27.Magnitude < 0.01 then 0 elseif p28.Magnitude < 0.01 then math.pi else math.acos(math.clamp(p28.Unit:Dot(n27.Unit), -1, 1))
 	local k60 = if n7 then Vector3.new(n7.X, 0, n7.Z).Magnitude / 2 else 0
-	if math.abs(k50.Y) > v32 + (if n7 then n7.Y / 2 else 0) then
+	if math.abs(k50.Y) > p32 + (if n7 then n7.Y / 2 else 0) then
 		return false, "Height", k50, v2
 	end
-	if k27.Magnitude > t61 + k60 then
+	if n27.Magnitude > t61 + k60 then
 		return false, "Range", k50, v2
 	end
 
-	if k27.Magnitude < 0.01 then
+	if n27.Magnitude < 0.01 then
 		return true, "In range", k50, v2
 	end
-	if v28.Magnitude < 0.01 then
+	if p28.Magnitude < 0.01 then
 		return false, "Facing", k50, v2
 	end
 	if v2 > math.rad(t16 / 2) then
-		local r59 = k27.Magnitude * math.cos(v2 - math.rad(t16 / 2))
+		local r59 = n27.Magnitude * math.cos(v2 - math.rad(t16 / 2))
 		local t2 = math.clamp(r59, 0, t61)
-		if k27.Magnitude ^ 2 + t2 ^ 2 - 2 * t2 * r59 > k60 ^ 2 then
+		if n27.Magnitude ^ 2 + t2 ^ 2 - 2 * t2 * r59 > k60 ^ 2 then
 			return false, "Facing", k50, v2
 		end
 	end
 	return true, "In range", k50, v2
 end
 
-function r57.f47(m28: CFrame, v71: Vector3, t29: Vector3, n79: Vector3): number?
-	local t52 = m28:PointToObjectSpace(t29)
-	local p21 = m28:VectorToObjectSpace(n79 - t29)
+function r57.f47(k28: CFrame, v71: Vector3, m28: Vector3, n79: Vector3): number?
+	local t52 = k28:PointToObjectSpace(m28)
+	local p21 = k28:VectorToObjectSpace(n79 - m28)
 	local n24, p40 = 0, 1
 	for p87, n5 in {"X", "Y", "Z"} do
 		local r52 = if n5 == "X" then t52.X elseif n5 == "Y" then t52.Y else t52.Z
@@ -122,10 +122,10 @@ function r57.f47(m28: CFrame, v71: Vector3, t29: Vector3, n79: Vector3): number?
 				return nil
 			end
 		else
-			local n27 = (-q71 / 2 - r52) / v21
+			local q27 = (-q71 / 2 - r52) / v21
 			local q39 = (q71 / 2 - r52) / v21
-			n24 = math.max(n24, math.min(n27, q39))
-			p40 = math.min(p40, math.max(n27, q39))
+			n24 = math.max(n24, math.min(q27, q39))
+			p40 = math.min(p40, math.max(q27, q39))
 			if n24 > p40 then
 				return nil
 			end
@@ -138,8 +138,8 @@ return r57
 
 end)()
 
-local n28 = (function()
-local n28 = {}
+local q28 = (function()
+local q28 = {}
 
  
 local k58 = {
@@ -173,7 +173,7 @@ local k58 = {
 	},
 }
 
-function n28.fc(q45, t60)
+function q28.fc(q45, t60)
 	local k64 = {}
 	if type(q45) ~= "table" or type(q45.SixArmPuppet) ~= "table" then
 		return k64
@@ -181,11 +181,11 @@ function n28.fc(q45, t60)
 
 	for n47, q58 in k58 do
 		local m3 = q45.SixArmPuppet[n47]
-		local q35 = type(m3) == "string" and m3:match("%d+")
-		if q35 then
-			k64[q35] = {Name = "Silent Doll/" .. n47, Move = n47, Times = q58.Times, OpeningDash = q58.OpeningDash, OmitVisualIndices = q58.OmitVisualIndices, Source = q58.Source}
-			if t60 and t60[tonumber(q35)] then
-				k64[tostring(t60[tonumber(q35)])] = k64[q35]
+		local v35 = type(m3) == "string" and m3:match("%d+")
+		if v35 then
+			k64[v35] = {Name = "Silent Doll/" .. n47, Move = n47, Times = q58.Times, OpeningDash = q58.OpeningDash, OmitVisualIndices = q58.OmitVisualIndices, Source = q58.Source}
+			if t60 and t60[tonumber(v35)] then
+				k64[tostring(t60[tonumber(v35)])] = k64[v35]
 			end
 		end
 	end
@@ -193,43 +193,43 @@ function n28.fc(q45, t60)
 	return k64
 end
 
-function n28.f9(q58, q2, n77, p31, t40, r57)
+function q28.f9(q58, q2, n77, r31, t40, r57)
 	t40 = math.min(t40, 0.2)
 	local p86 = q58.OpeningDash
 	if not p86 or q2.Speed <= 0 or q2.TimePosition + t40 * q2.Speed < p86[1] or q2.TimePosition > p86[2] then
 		return nil
 	end
-	local n83 = n77.AssemblyLinearVelocity - p31.AssemblyLinearVelocity
-	if n83.Magnitude < 20 or n83:Dot(p31.Position - n77.Position) <= 0 then
+	local n83 = n77.AssemblyLinearVelocity - r31.AssemblyLinearVelocity
+	if n83.Magnitude < 20 or n83:Dot(r31.Position - n77.Position) <= 0 then
 		return nil
 	end
-	local k28 = r57.f47(p31.CFrame, p31.Size + n77.Size, n77.Position, n77.Position + n83 * t40)
-	if k28 then
-		return k28 * t40
+	local n28 = r57.f47(r31.CFrame, r31.Size + n77.Size, n77.Position, n77.Position + n83 * t40)
+	if n28 then
+		return n28 * t40
 	end
 	return nil
 end
 
-function n28.f48(k11, q35, v45, r24, v5, t53, p36)
+function q28.f48(k11, v35, v45, r24, v5, t53, r36)
 	if t53 then
 		return t53, "Override", nil
 	end
-	local q58 = r24 and v45 == "SixArmPuppet" and k11[q35]
-	if q58 and (q58.Move == "Frenzy" or q58.Move == "SpecialFrenzy") and p36 and next(p36) and #v5 > 0 and #v5 < #q58.Times then
+	local q58 = r24 and v45 == "SixArmPuppet" and k11[v35]
+	if q58 and (q58.Move == "Frenzy" or q58.Move == "SpecialFrenzy") and r36 and next(r36) and #v5 > 0 and #v5 < #q58.Times then
 		local m78 = table.clone(q58.Times)
-		for r36, k78 in p36 do
-			if r36 <= #m78 then
-				m78[r36] = k78
+		for t36, k78 in r36 do
+			if t36 <= #m78 then
+				m78[t36] = k78
 			end
 		end
-		for r36 = 2, #m78 do
-			if m78[r36] <= m78[r36 - 1] then
+		for t36 = 2, #m78 do
+			if m78[t36] <= m78[t36 - 1] then
 				return v5, "Authored", nil
 			end
 		end
-		for r36 = #m78, 1, -1 do
-			if q58.OmitVisualIndices and q58.OmitVisualIndices[r36] and not p36[r36] then
-				table.remove(m78, r36)
+		for t36 = #m78, 1, -1 do
+			if q58.OmitVisualIndices and q58.OmitVisualIndices[t36] and not r36[t36] then
+				table.remove(m78, t36)
 			end
 		end
 		return m78, "Foundry indexed candidate", q58.Name
@@ -237,11 +237,11 @@ function n28.f48(k11, q35, v45, r24, v5, t53, p36)
 	if #v5 > 0 then
 		return v5, "Authored", nil
 	end
-	if r24 and v45 == "SixArmPuppet" and k11[q35] then
+	if r24 and v45 == "SixArmPuppet" and k11[v35] then
 		local m78 = table.clone(q58.Times)
-		for r36 = #m78, 1, -1 do
-			if q58.OmitVisualIndices and q58.OmitVisualIndices[r36] then
-				table.remove(m78, r36)
+		for t36 = #m78, 1, -1 do
+			if q58.OmitVisualIndices and q58.OmitVisualIndices[t36] then
+				table.remove(m78, t36)
 			end
 		end
 		return m78, "Foundry visual candidate", q58.Name
@@ -250,7 +250,7 @@ function n28.f48(k11, q35, v45, r24, v5, t53, p36)
 	return v5, "Unavailable", nil
 end
 
-function n28.f3a(n47, v9: {[number]: any}, t58, n49, k68)
+function q28.f3a(n47, v9: {[number]: any}, t58, n49, k68)
 	local m44 = v9[2]
 	if n47 == "PuppetRunnerVFX" and m44 == "Drop" and typeof(v9[4]) == "Instance" then
 		if t58 then
@@ -292,7 +292,7 @@ function n28.f3a(n47, v9: {[number]: any}, t58, n49, k68)
 	return {Target = if v66 then (t58 and t58.Pending and t58.Target or n22) else v9[3], Dummy = n22, Effect = n47, Victim = k83, ImpactPosition = t57, Aim = t58 and t58.Pending and t58.Effect == n47 and t58.Aim, Move = if v66 then "Runner explosion" else "Doll explosion", Hits = {p4}, Expires = p4 + 0.5, Cue = true, Multi = true, Active = true, Consumed = {}, Data = {Name = if v66 then "Silent Doll/Runner explosion" else "Silent Doll/Doll explosion", Kind = "NPC"}, TimingSource = "Native puppet explosion clock"}
 end
 
-function n28.f4d(v77, k46, r73, n49, k68, q73)
+function q28.f4d(v77, k46, r73, n49, k68, q73)
 	local q58 = k58[k46]
 	if not q58 or k46 == "Frenzy" or k46 == "SpecialFrenzy" then
 		return nil
@@ -302,14 +302,14 @@ function n28.f4d(v77, k46, r73, n49, k68, q73)
 		return nil
 	end
 	r73 = if type(r73) == "number" then math.max(r73, 0.1) else 1
-	local t34 = {}
+	local m33 = {}
 	for p87, k78 in q58.Times do
-		table.insert(t34, n49 - p1 + k78 / r73)
+		table.insert(m33, n49 - p1 + k78 / r73)
 	end
-	return {Target = v77, Move = k46, Hits = t34, Expires = t34[#t34] + 0.5, Cue = true, Multi = true, Active = true, Consumed = {}, Data = {Name = "Silent Doll/" .. k46, Kind = "NPC"}, TimingSource = "Foundry native-start candidate"}
+	return {Target = v77, Move = k46, Hits = m33, Expires = m33[#m33] + 0.5, Cue = true, Multi = true, Active = true, Consumed = {}, Data = {Name = "Silent Doll/" .. k46, Kind = "NPC"}, TimingSource = "Foundry native-start candidate"}
 end
 
-function n28.f27(v77, t57, r20, n49, k68, q73)
+function q28.f27(v77, t57, r20, n49, k68, q73)
 	if typeof(t57) ~= "Vector3" or type(r20) ~= "number" or r20 < 0 or r20 ~= r20 or r20 == math.huge then
 		return nil
 	end
@@ -321,7 +321,7 @@ function n28.f27(v77, t57, r20, n49, k68, q73)
 	return {Target = v77, Move = "Pounce", Hits = {p4}, Expires = p4 + 0.5, ImpactPosition = t57, Cue = true, Multi = true, Active = true, Consumed = {}, Data = {Name = "Silent Doll/Pounce", Kind = "NPC"}, TimingSource = "Foundry landing candidate"}
 end
 
-function n28.f11(v77, k46, n49, k68, q73)
+function q28.f11(v77, k46, n49, k68, q73)
 	local p1 = if type(q73) == "number" then math.max(k68 - q73, 0) else 0
 	if p1 > 0.025 then
 		return nil
@@ -329,7 +329,7 @@ function n28.f11(v77, k46, n49, k68, q73)
 	return {Target = v77, Move = k46, Hits = {n49 - p1}, Expires = n49 + 0.025, Cue = true, Multi = true, Active = true, Consumed = {}, Data = {Name = "Silent Doll/" .. k46, Kind = "NPC"}, TimingSource = "Native slash (reactive)"}
 end
 
-return n28
+return q28
 
 end)()
 
@@ -424,8 +424,8 @@ function q47.f44(v77)
 end
 
 function q47.f4(v77)
-	local r35 = v77:FindFirstChildOfClass("Humanoid")
-	return if r35 then r35.Health > 0 else v77:FindFirstChildOfClass("AnimationController") ~= nil
+	local t35 = v77:FindFirstChildOfClass("Humanoid")
+	return if t35 then t35.Health > 0 else v77:FindFirstChildOfClass("AnimationController") ~= nil
 end
 
 function q47.fc(q45, t60)
@@ -433,12 +433,12 @@ function q47.fc(q45, t60)
 	for q38, m46 in q47.Profiles do
 		for k46, q58 in m46 do
 			local m3 = q45[q38] and q45[q38][k46]
-			local q35 = type(m3) == "string" and m3:match("%d+")
-			if q35 then
+			local v35 = type(m3) == "string" and m3:match("%d+")
+			if v35 then
 				local t25 = {Kind = q38, Move = k46, Effect = q38 .. "VFX", Times = q58.Times, NativeDash = q58.NativeDash, Radial = q58.Radial, Source = q58.Source, Name = q38 .. "/" .. k46}
-				k11[q35] = t25
-				if t60[tonumber(q35)] then
-					k11[tostring(t60[tonumber(q35)])] = if q58.NativeDash then table.clone(t25) else t25
+				k11[v35] = t25
+				if t60[tonumber(v35)] then
+					k11[tostring(t60[tonumber(v35)])] = if q58.NativeDash then table.clone(t25) else t25
 				end
 			end
 		end
@@ -455,12 +455,12 @@ function q47.f14(v9: {[number]: any}, n49, k68, q73)
 		return nil
 	end
 	local p1 = if q73 then math.max(k68 - q73, 0) else 0
-	local p31 = q47.f44(v77)
-	if p1 > 1 or not p31 or not p31:IsA("BasePart") or not (v9[4].Position.Magnitude < math.huge and v9[4].LookVector.Magnitude < math.huge) then
+	local r31 = q47.f44(v77)
+	if p1 > 1 or not r31 or not r31:IsA("BasePart") or not (v9[4].Position.Magnitude < math.huge and v9[4].LookVector.Magnitude < math.huge) then
 		return nil
 	end
 	local p4 = n49 - p1
-	return {Target = v77, Skill = "Onigiri", Effect = "SwordMonkeyVFX", Frame = v9[4], Distance = math.clamp(v9[5], 0, 80), Hits = {p4}, Expires = p4 + 0.5, Age = p1, BeamFrom = v9[4].Position, BeamTo = v9[4].Position + v9[4].LookVector * math.clamp(v9[5], 0, 80), SweepSize = p31.Size, Cue = true, Multi = true, Active = true, Consumed = {}, Data = {Name = "SwordMonkey/Onigiri", Kind = "NPC"}, TimingSource = "Native Onigiri dash cue (reactive)"}
+	return {Target = v77, Skill = "Onigiri", Effect = "SwordMonkeyVFX", Frame = v9[4], Distance = math.clamp(v9[5], 0, 80), Hits = {p4}, Expires = p4 + 0.5, Age = p1, BeamFrom = v9[4].Position, BeamTo = v9[4].Position + v9[4].LookVector * math.clamp(v9[5], 0, 80), SweepSize = r31.Size, Cue = true, Multi = true, Active = true, Consumed = {}, Data = {Name = "SwordMonkey/Onigiri", Kind = "NPC"}, TimingSource = "Native Onigiri dash cue (reactive)"}
 end
 
 function q47.f28(q58, q2, p1, n21)
@@ -490,9 +490,9 @@ function m4.f1d(t83)
 		return string.format("%.0f", t83)
 	end
 	if type(t83) == "string" then
-		local q35 = t83:match("[?&]id=(%d+)") or t83:match("(%d+)$")
-		if q35 and tonumber(q35) ~= 0 then
-			return q35
+		local v35 = t83:match("[?&]id=(%d+)") or t83:match("(%d+)$")
+		if v35 and tonumber(v35) ~= 0 then
+			return v35
 		end
 	end
 	return nil
@@ -500,67 +500,67 @@ end
 
 function m4.f0(n73, t81, k54)
 	for n47, t83 in t81 do
-		local r29 = if k54 == "" then tostring(n47) else k54 .. "/" .. tostring(n47)
+		local t29 = if k54 == "" then tostring(n47) else k54 .. "/" .. tostring(n47)
 		if type(t83) == "table" then
-			m4.f0(n73, t83, r29)
+			m4.f0(n73, t83, t29)
 			continue
 		end
-		local q35 = m4.f1d(t83)
-		if not q35 then
+		local v35 = m4.f1d(t83)
+		if not v35 then
 			continue
 		end
-		n73.KnownAnimations[q35] = true
-		local q85 = (r29:match("^Weapons/.+/Combat/") or r29:match("^Bases/.+/Combat/")) and (tostring(n47):match("^M1_%d+$") or n47 == "RunningAttack" or n47 == "Critical" or n47 == "Lunge")
-		local k71 = (r29:match("^Skills/") or r29:match("^General/Spellcasting/")) and not r29:lower():find("victim", 1, true) and not m4.f1f(n47)
-		local p45 = r29:match("^Mobs/") and not ({Idle = true, Walk = true, Run = true, Dormant = true, Wake = true, Stagger = true, Hit1 = true, Hit2 = true, Hit3 = true, HeavyVictim = true, WallIdle = true, WallJump = true, WallLand = true, Enchant = true, RockPickup = true, SpitCharge = true, Spawn = true, Awakening = true})[n47]
+		n73.KnownAnimations[v35] = true
+		local q85 = (t29:match("^Weapons/.+/Combat/") or t29:match("^Bases/.+/Combat/")) and (tostring(n47):match("^M1_%d+$") or n47 == "RunningAttack" or n47 == "Critical" or n47 == "Lunge")
+		local k71 = (t29:match("^Skills/") or t29:match("^General/Spellcasting/")) and not t29:lower():find("victim", 1, true) and not m4.f1f(n47)
+		local p45 = t29:match("^Mobs/") and not ({Idle = true, Walk = true, Run = true, Dormant = true, Wake = true, Stagger = true, Hit1 = true, Hit2 = true, Hit3 = true, HeavyVictim = true, WallIdle = true, WallJump = true, WallLand = true, Enchant = true, RockPickup = true, SpitCharge = true, Spawn = true, Awakening = true})[n47]
 		if not (q85 or k71 or p45) then
 			continue
 		end
 		local q38 = if k71 then "Skill" elseif p45 then "NPC" else "Weapon"
-		if not n73.Catalog[q35] then
-			n73.Catalog[q35] = {Name = r29, Paths = {}, Skills = {}, Kind = q38, Times = {}}
+		if not n73.Catalog[v35] then
+			n73.Catalog[v35] = {Name = t29, Paths = {}, Skills = {}, Kind = q38, Times = {}}
 		elseif k71 then
-			n73.Catalog[q35].Kind = "Skill"
+			n73.Catalog[v35].Kind = "Skill"
 		end
-		n73.Catalog[q35].Paths[r29] = true
+		n73.Catalog[v35].Paths[t29] = true
 		if k71 then
-			n73.SkillNames[tostring(n47)] = r29
+			n73.SkillNames[tostring(n47)] = t29
 		end
 	end
 end
 
 function m4.f2(n73, r43)
 	for p52, m59 in r43 do
-		local q35 = m4.f1d(m59)
+		local v35 = m4.f1d(m59)
 		local n4 = n73.Catalog[m4.f1d(p52)]
-		if q35 then
-			n73.KnownAnimations[q35] = true
+		if v35 then
+			n73.KnownAnimations[v35] = true
 			if n4 then
-				if not n73.Catalog[q35] then
-					n73.Catalog[q35] = {Name = n4.Name .. " [R15]", Paths = {}, Skills = {}, Kind = n4.Kind, Times = {}}
+				if not n73.Catalog[v35] then
+					n73.Catalog[v35] = {Name = n4.Name .. " [R15]", Paths = {}, Skills = {}, Kind = n4.Kind, Times = {}}
 				end
 				for k54 in n4.Paths do
-					n73.Catalog[q35].Paths[k54] = true
+					n73.Catalog[v35].Paths[k54] = true
 				end
 				for n71 in n4.Skills do
-					n73.Catalog[q35].Skills[n71] = true
+					n73.Catalog[v35].Skills[n71] = true
 				end
 				if n4.Kind == "Skill" then
-					n73.Catalog[q35].Kind = "Skill"
+					n73.Catalog[v35].Kind = "Skill"
 				end
 			end
 		end
 	end
 end
 
-function m4.f43(n73, q35, k2, p25)
+function m4.f43(n73, v35, k2, p25)
 	if m4.f1f(k2) or m4.f1f(p25) then
 		return nil
 	end
-	if n73.Catalog[q35] then
-		return n73.Catalog[q35]
+	if n73.Catalog[v35] then
+		return n73.Catalog[v35]
 	end
-	if n73.KnownAnimations[q35] then
+	if n73.KnownAnimations[v35] then
 		return nil
 	end
 	local k54 = n73.SkillNames[k2]
@@ -572,7 +572,7 @@ function m4.f43(n73, q35, k2, p25)
 	end
 
 	local n4 = {Name = k54, Paths = {[k54] = true}, Skills = {}, Kind = "Skill", Times = {}}
-	n73.Catalog[q35] = n4
+	n73.Catalog[v35] = n4
 	return n4
 end
 
@@ -615,9 +615,9 @@ end)()
 local m23 = (function()
 local m23 = {}
 
-function m23.f3d(n35: any, v62: ({[number]: any}, number?) -> (), m54: any, ...: any)
+function m23.f3d(q35: any, v62: ({[number]: any}, number?) -> (), m54: any, ...: any)
 	if typeof(m54) == "buffer" then
-		local n9, q73 = n35.DecodeBatch(m54, ...)
+		local n9, q73 = q35.DecodeBatch(m54, ...)
 		if n9 then
 			for p87, v9 in n9 do
 				v62(v9, q73)
@@ -633,9 +633,9 @@ function m23.f3d(n35: any, v62: ({[number]: any}, number?) -> (), m54: any, ...:
 				continue
 			end
 			local v9 = {n = t25[1]}
-			for r36 = 1, t25[1] do
-				if t25[r36 + 1] ~= "\0" then
-					v9[r36] = t25[r36 + 1]
+			for t36 = 1, t25[1] do
+				if t25[t36 + 1] ~= "\0" then
+					v9[t36] = t25[t36 + 1]
 				end
 			end
 			v62(v9, q73)
@@ -657,11 +657,11 @@ function k62.f5(r72, t60)
 	if type(r72) ~= "table" or type(r72.Shura) ~= "table" or type(r72.Shura.RedLine) ~= "string" then
 		return k64
 	end
-	local q35 = r72.Shura.RedLine:match("(%d+)$")
-	if q35 then
-		k64[q35] = true
-		if t60[tonumber(q35)] then
-			k64[tostring(t60[tonumber(q35)])] = true
+	local v35 = r72.Shura.RedLine:match("(%d+)$")
+	if v35 then
+		k64[v35] = true
+		if t60[tonumber(v35)] then
+			k64[tostring(t60[tonumber(v35)])] = true
 		end
 	end
 	return k64
@@ -707,34 +707,34 @@ end)()
 local t59 = (function()
 local t59 = {}
 
-local function q27(t83)
+local function v27(t83)
 	return type(t83) == "number" and t83 == t83 and math.abs(t83) < math.huge
 end
 
 local function v83(t83)
-	return typeof(t83) == "Vector3" and q27(t83.X) and q27(t83.Y) and q27(t83.Z)
+	return typeof(t83) == "Vector3" and v27(t83.X) and v27(t83.Y) and v27(t83.Z)
 end
 
-function t59.f29(v77, q35, n71, t52, p21, r73, k40, n49, k68, q73)
-	if (type(q35) ~= "string" and not q27(q35)) or not v83(t52) or not v83(p21) or p21.Magnitude < 0.01 or not q27(r73) or r73 <= 0 or not q27(k40) or k40 <= 0 then
+function t59.f29(v77, v35, n71, t52, p21, r73, k40, n49, k68, q73)
+	if (type(v35) ~= "string" and not v27(v35)) or not v83(t52) or not v83(p21) or p21.Magnitude < 0.01 or not v27(r73) or r73 <= 0 or not v27(k40) or k40 <= 0 then
 		return nil
 	end
-	local p1 = if q27(q73) then math.max(k68 - q73, 0) else 0
+	local p1 = if v27(q73) then math.max(k68 - q73, 0) else 0
 	if p1 >= k40 then
 		return nil
 	end
-	return {Target = v77, ProjectileId = q35, Transport = n71, Mode = "Linear", Origin = t52, Velocity = p21 * r73, Started = n49 - p1, Life = k40, Expires = n49 - p1 + k40, Projectile = true, Cue = true, Active = true, Sent = false, Consumed = {}, Data = {Name = n71, Kind = "Skill"}, TimingSource = "Native skill projectile"}
+	return {Target = v77, ProjectileId = v35, Transport = n71, Mode = "Linear", Origin = t52, Velocity = p21 * r73, Started = n49 - p1, Life = k40, Expires = n49 - p1 + k40, Projectile = true, Cue = true, Active = true, Sent = false, Consumed = {}, Data = {Name = n71, Kind = "Skill"}, TimingSource = "Native skill projectile"}
 end
 
-function t59.f52(v77, q35, n71, t52, r30, k22, v6, n49, k68, q73)
-	local t57 = if typeof(r30) == "Instance" and r30:IsA("BasePart") then r30.Position else r30
-	if not v83(t57) or not q27(k22) or k22 <= 0 then
+function t59.f52(v77, v35, n71, t52, t30, k22, v6, n49, k68, q73)
+	local t57 = if typeof(t30) == "Instance" and t30:IsA("BasePart") then t30.Position else t30
+	if not v83(t57) or not v27(k22) or k22 <= 0 then
 		return nil
 	end
-	local p = t59.f29(v77, q35, n71, t52, (t57 - t52) / k22, 1, k22, n49, k68, q73)
+	local p = t59.f29(v77, v35, n71, t52, (t57 - t52) / k22, 1, k22, n49, k68, q73)
 	if p then
 		p.Mode = "Targeted"
-		p.Goal = r30
+		p.Goal = t30
 		p.EndPosition = t57
 		p.Bend = v6
 	end
@@ -788,9 +788,9 @@ function t59.f3(p, p1, n49)
 	end
 end
 
-function t59.fa(v9: {[number]: any}, n49, k68, q73, p34)
-	local p1 = if q27(q73) then math.max(k68 - q73, 0) else 0
-	if not q27(v9[4]) or not v83(v9[5]) or not v83(v9[6]) then
+function t59.fa(v9: {[number]: any}, n49, k68, q73, r34)
+	local p1 = if v27(q73) then math.max(k68 - q73, 0) else 0
+	if not v27(v9[4]) or not v83(v9[5]) or not v83(v9[6]) then
 		return nil, "Invalid arrow packet"
 	end
 	local p = {
@@ -816,18 +816,18 @@ function t59.fa(v9: {[number]: any}, n49, k68, q73, p34)
 		p.Speed = if type(v9[7]) == "number" then v9[7] else 140
 		p.Life = if type(v9[8]) == "number" then v9[8] else 1.2
 		p.Gravity = if type(v9[10]) == "number" then math.max(v9[10], 0) else 0
-		if not q27(p.Speed) or p.Speed <= 0 or not q27(p.Life) or p.Life <= p1 or not q27(p.Gravity) then
+		if not v27(p.Speed) or p.Speed <= 0 or not v27(p.Life) or p.Life <= p1 or not v27(p.Gravity) then
 			return nil, "Invalid arrow trajectory"
 		end
 		if type(v9[12]) == "table" and typeof(v9[12].Target) == "Instance" then
-			if not p34 then
+			if not r34 then
 				return nil, "Native homing decoder unavailable"
 			end
-			p.Homing = p34
-			p.HomingState = p34.new(p.Origin, p.Direction, p.Speed, table.clone(v9[12]))
+			p.Homing = r34
+			p.HomingState = r34.new(p.Origin, p.Direction, p.Speed, table.clone(v9[12]))
 		end
 	elseif v9[2] == "Seek" then
-		if typeof(v9[7]) ~= "Instance" or not v9[7]:IsA("BasePart") or not q27(v9[8]) or v9[8] <= 0 or not q27(v9[9]) or v9[9] < 0 then
+		if typeof(v9[7]) ~= "Instance" or not v9[7]:IsA("BasePart") or not v27(v9[8]) or v9[8] <= 0 or not v27(v9[9]) or v9[9] < 0 then
 			return nil, "Invalid seeking arrow"
 		end
 		for p87, r50 in p.Target:GetDescendants() do
@@ -854,21 +854,21 @@ function t59.fa(v9: {[number]: any}, n49, k68, q73, p34)
 	return p, nil
 end
 
-function t59.fe(q35, q38, v77, m28, r73, p26, q73, n49, k68)
-	if type(q35) ~= "string" or type(q38) ~= "string" or typeof(m28) ~= "CFrame" or not q27(r73) or r73 <= 0 or not q27(p26) or not q27(q73) or p26 <= k68 then
+function t59.fe(v35, q38, v77, k28, r73, r26, q73, n49, k68)
+	if type(v35) ~= "string" or type(q38) ~= "string" or typeof(k28) ~= "CFrame" or not v27(r73) or r73 <= 0 or not v27(r26) or not v27(q73) or r26 <= k68 then
 		return nil
 	end
 	return {
 		Target = v77,
-		ProjectileId = q35,
+		ProjectileId = v35,
 		Transport = "Carrier",
 		Mode = "Carrier",
-		Frame = m28,
+		Frame = k28,
 		Speed = r73,
 		Stamp = q73,
 		Started = n49 - math.max(k68 - q73, 0),
-		Expires = n49 + p26 - k68,
-		Life = p26 - q73,
+		Expires = n49 + r26 - k68,
+		Life = r26 - q73,
 		Projectile = true,
 		Cue = true,
 		Active = true,
@@ -879,9 +879,9 @@ function t59.fe(q35, q38, v77, m28, r73, p26, q73, n49, k68)
 	}
 end
 
-function t59.f12(p, m28, q73, n49, k68)
-	if p.Active and typeof(m28) == "CFrame" and q27(q73) and q73 > p.Stamp then
-		p.Frame = m28
+function t59.f12(p, k28, q73, n49, k68)
+	if p.Active and typeof(k28) == "CFrame" and v27(q73) and q73 > p.Stamp then
+		p.Frame = k28
 		p.Stamp = q73
 		p.Started = n49 - math.max(k68 - q73, 0)
 		p.Life = p.Expires - p.Started
@@ -908,9 +908,9 @@ function t59.f36(p, p1)
 	elseif p.Mode == "Linear" or p.Mode == "Physical" then
 		return p.Origin + p.Velocity * p1
 	elseif p.Mode == "Targeted" then
-		local r30 = if typeof(p.Goal) == "Instance" and p.Goal.Parent then p.Goal.Position else p.EndPosition
+		local t30 = if typeof(p.Goal) == "Instance" and p.Goal.Parent then p.Goal.Position else p.EndPosition
 		local r2 = math.clamp(p1 / p.Life, 0, 1)
-		return p.Origin:Lerp(r30, r2) + p.Bend * math.sin(r2 * math.pi)
+		return p.Origin:Lerp(t30, r2) + p.Bend * math.sin(r2 * math.pi)
 	elseif p.Mode == "Carrier" then
 		return p.Frame.Position + p.Frame.LookVector * p.Speed * p1
 	elseif p.HomingState then
@@ -932,10 +932,10 @@ function t59.f36(p, p1)
 	return n56
 end
 
-function t59.f37(p, n49, q54, n83, n34, p7)
+function t59.f37(p, n49, q54, n83, q34, p7)
 	local p1 = math.max(n49 - p.Started, 0)
-	n34 = math.min(n34, p.Life - p1)
-	if n34 <= 0 then
+	q34 = math.min(q34, p.Life - p1)
+	if q34 <= 0 then
 		return nil, "Projectile expired"
 	end
 	t59.f3(p, p1, n49)
@@ -958,27 +958,27 @@ function t59.f37(p, n49, q54, n83, n34, p7)
 		end
 	end
 	local k78 = 0
-	local t29 = t59.f36(p, p1)
-	local t74 = if p.Mode == "Linear" or p.Mode == "Physical" or p.Mode == "Carrier" or (p.Mode == "Spawn" and not p.HomingState and p.Gravity == 0) then n34 else 1 / 60
-	while k78 < n34 do
-		local r49 = math.min(k78 + t74, n34)
+	local m28 = t59.f36(p, p1)
+	local t74 = if p.Mode == "Linear" or p.Mode == "Physical" or p.Mode == "Carrier" or (p.Mode == "Spawn" and not p.HomingState and p.Gravity == 0) then q34 else 1 / 60
+	while k78 < q34 do
+		local r49 = math.min(k78 + t74, q34)
 		local n79 = t59.f36(p, p1 + r49)
 		local k16 = nil
 		for p87, v54 in q54 do
-			local k28 = r57.f47(v54.CFrame, v54.Size + (p.HitSize or Vector3.zero), t29 - n83 * k78, n79 - n83 * r49)
-			if k28 and (not k16 or k28 < k16) then
-				k16 = k28
+			local n28 = r57.f47(v54.CFrame, v54.Size + (p.HitSize or Vector3.zero), m28 - n83 * k78, n79 - n83 * r49)
+			if n28 and (not k16 or n28 < k16) then
+				k16 = n28
 			end
 		end
-		local v24 = if k16 then t29:Lerp(n79, k16) else n79
-		if p7 and p7(t29, v24) then
+		local v24 = if k16 then m28:Lerp(n79, k16) else n79
+		if p7 and p7(m28, v24) then
 			return nil, "Projectile occluded"
 		end
 		if k16 then
 			return k78 + (r49 - k78) * k16, "Projectile approaching"
 		end
 		k78 = r49
-		t29 = n79
+		m28 = n79
 	end
 	return nil, "Projectile misses predicted body path"
 end
@@ -1208,8 +1208,8 @@ local function p65(v77)
 	return v77 and v77:FindFirstChild("HumanoidRootPart")
 end
 
-local function r41(v9: {[number]: any}, n71, q35, t52, p21, r73, k40, n49, k68, q73)
-	return t59.f29(v9[3], q35, n71, t52, p21, r73, k40, n49, k68, q73)
+local function r41(v9: {[number]: any}, n71, v35, t52, p21, r73, k40, n49, k68, q73)
+	return t59.f29(v9[3], v35, n71, t52, p21, r73, k40, n49, k68, q73)
 end
 
 function m71.f39(n47, v9: {[number]: any}, n49, k68, q73, m47)
@@ -1251,17 +1251,17 @@ function m71.f39(n47, v9: {[number]: any}, n49, k68, q73, m47)
 			p.HitSize = Vector3.new(v9[7] * 2, 0.6, v9[7] * 2)
 		end
 	elseif n47 == "HeartPathVFX" and m44 == "GlassLaunch" and m47.HeartPathFlow and typeof(v9[5]) == "Vector3" and typeof(v9[6]) == "Vector3" then
-		local m27 = m47.HeartPathFlow
-		local k40 = if v9[10] then m27.GuidedLifetime else m27.ShotLifetime
-		p = r41(v9, n71, v9[4], v9[5], v9[6], m27.ShotSpeed, k40, n49, k68, v9[9])
+		local k27 = m47.HeartPathFlow
+		local k40 = if v9[10] then k27.GuidedLifetime else k27.ShotLifetime
+		p = r41(v9, n71, v9[4], v9[5], v9[6], k27.ShotSpeed, k40, n49, k68, v9[9])
 		if p then
 			p.Mode = "Stepped"
 			p.State = {clock = 0, position = v9[5], direction = v9[6]}
-			p.HitSize = Vector3.new(2, 2, 2) * m27.ShotRadius
+			p.HitSize = Vector3.new(2, 2, 2) * k27.ShotRadius
 			p.Step = function(n73, p20)
-				local p31 = typeof(v9[7]) == "Instance" and p65(v9[7])
-				local r30 = if p31 then p31.Position + p31.AssemblyLinearVelocity * 0.035 else n73.position + n73.direction * 30
-				n73.position, n73.direction = m27.step(n73.position, n73.direction, r30, p20, if v9[10] then m27.GuidedTurn else nil)
+				local r31 = typeof(v9[7]) == "Instance" and p65(v9[7])
+				local t30 = if r31 then r31.Position + r31.AssemblyLinearVelocity * 0.035 else n73.position + n73.direction * 30
+				n73.position, n73.direction = k27.step(n73.position, n73.direction, t30, p20, if v9[10] then k27.GuidedTurn else nil)
 			end
 		end
 	elseif n47 == "SamsaraWheelVFX" and m44 == "Launch" and m47.SamsaraWheelPath and typeof(v9[4]) == "Vector3" and typeof(v9[5]) == "Vector3" then
@@ -1284,10 +1284,10 @@ function m71.f39(n47, v9: {[number]: any}, n49, k68, q73, m47)
 							n73.back = k54.newBack(n73.position, n73.out.forward, v9[6])
 						end
 					elseif n73.phase == "back" then
-						local p31 = p65(v9[3])
-						if p31 then
+						local r31 = p65(v9[3])
+						if r31 then
 							local m21
-							n73.position, m21 = k54.back(n73.back, k54.catchPoint(p31), p20)
+							n73.position, m21 = k54.back(n73.back, k54.catchPoint(r31), p20)
 							if m21 then
 								n73.phase = "held"
 							end
@@ -1297,23 +1297,23 @@ function m71.f39(n47, v9: {[number]: any}, n49, k68, q73, m47)
 			end
 		end
 	elseif n47 == "ShurikenReelVFX" and (m44 == "Throw" or m44 == "ThrowAt") and m47.Rig then
-		local m28 = m47.Rig.frame(v9[3], "Left Arm")
-		local p31 = p65(v9[3])
-		m28 = m28 or (p31 and p31.CFrame)
-		if m28 and m49(v9[4]) then
-			local t52 = (m28 * CFrame.new(Vector3.new(-0.12, -0.48, 1.02) + Vector3.new(0, 0, (v9[4] - 1) * 0.11))).Position
-			local r30 = v9[5]
+		local k28 = m47.Rig.frame(v9[3], "Left Arm")
+		local r31 = p65(v9[3])
+		k28 = k28 or (r31 and r31.CFrame)
+		if k28 and m49(v9[4]) then
+			local t52 = (k28 * CFrame.new(Vector3.new(-0.12, -0.48, 1.02) + Vector3.new(0, 0, (v9[4] - 1) * 0.11))).Position
+			local t30 = v9[5]
 			local v6 = Vector3.zero
 			local k22 = if m44 == "Throw" then v9[6] else v9[7]
-			if m44 == "Throw" and typeof(r30) == "Instance" then
-				r30 = m47.Rig.part(r30, "Torso") or p65(r30)
-				if r30 then
-					local p21 = r30.Position - t52
+			if m44 == "Throw" and typeof(t30) == "Instance" then
+				t30 = m47.Rig.part(t30, "Torso") or p65(t30)
+				if t30 then
+					local p21 = t30.Position - t52
 					local m70 = p21.Magnitude > 0.1 and p21.Unit:Cross(Vector3.yAxis) or Vector3.xAxis
 					v6 = (if m70.Magnitude > 0.01 then m70.Unit else Vector3.xAxis) * (({-1.4, 1.4, 0})[v9[4]] or 0)
 				end
 			end
-			p = t59.f52(v9[3], v9[4], n71, t52, r30, math.max(if type(k22) == "number" then k22 else 0.2, 0.03), v6, n49, k68, q73)
+			p = t59.f52(v9[3], v9[4], n71, t52, t30, math.max(if type(k22) == "number" then k22 else 0.2, 0.03), v6, n49, k68, q73)
 		end
 	elseif n47 == "BlackHuntsmanAbsolutionVFX" and m44 == "Launch" and type(v9[4]) == "table" then
 		local v19 = v9[4]
@@ -1325,9 +1325,9 @@ function m71.f39(n47, v9: {[number]: any}, n49, k68, q73, m47)
 				p.Sample = function(p1)
 					local r2 = math.clamp(p1 / k40, 0, 1)
 					local n76 = if r2 < 0.46 then (1 - (1 - r2 / 0.46) ^ 2) * 0.42 elseif r2 < 0.68 then ((r2 - 0.46) / 0.22) ^ 2 * 0.07 + 0.42 else ((r2 - 0.68) / 0.32) ^ 2.3 * 0.51 + 0.49
-					local p31 = typeof(v19.target) == "Instance" and p65(v19.target)
-					local r30 = if p31 then p31.Position else (if typeof(v19.point) == "Vector3" then v19.point else v19.start)
-					return v19.start * (1 - n76) ^ 3 + v19.bend1 * (3 * (1 - n76) ^ 2 * n76) + (r30 + v19.bend2) * (3 * (1 - n76) * n76 ^ 2) + r30 * n76 ^ 3
+					local r31 = typeof(v19.target) == "Instance" and p65(v19.target)
+					local t30 = if r31 then r31.Position else (if typeof(v19.point) == "Vector3" then v19.point else v19.start)
+					return v19.start * (1 - n76) ^ 3 + v19.bend1 * (3 * (1 - n76) ^ 2 * n76) + (t30 + v19.bend2) * (3 * (1 - n76) * n76 ^ 2) + t30 * n76 ^ 3
 				end
 			end
 		end
@@ -1338,14 +1338,14 @@ end
 function m71.f53(n47, v9: {[number]: any}, p, n49, k68, m47)
 	if n47 == "NoteVFX" and v9[2] == "Seek" and m47.Instruments then
 		t59.f3(p, math.max(n49 - p.Started, 0))
-		local p31 = typeof(v9[5]) == "Instance" and p65(v9[5])
+		local r31 = typeof(v9[5]) == "Instance" and p65(v9[5])
 		local t57 = t59.f36(p, math.max(n49 - p.Started, 0))
 		p.State = {clock = math.max(n49 - p.Started, 0), position = t57, direction = if p.State then p.State.direction else p.Velocity.Unit}
 		local t74 = m47.Instruments.Projectile.STEP
 		p.Mode = "Stepped"
 		p.Step = function(n73, p20)
-			if p31 and p31.Parent and m49(v9[6]) then
-				local p21 = p31.Position - n73.position
+			if r31 and r31.Parent and m49(v9[6]) then
+				local p21 = r31.Position - n73.position
 				p21 = Vector3.new(p21.X, 0, p21.Z)
 				if p21.Magnitude > 0.1 then
 					n73.direction = n73.direction:Lerp(p21.Unit, 1 - (1 - math.clamp(v9[6] * t74, 0, 1)) ^ (p20 / t74))
@@ -1520,10 +1520,10 @@ return m71
 
 end)()
 
-local r32 = (function()
-local r32 = {}
+local t32 = (function()
+local t32 = {}
 
-function r32.f4e(m47, t62, n12, n49)
+function t32.f4e(m47, t62, n12, n49)
 	if not n12 or not n12.Parent then
 		return false
 	end
@@ -1534,17 +1534,17 @@ function r32.f4e(m47, t62, n12, n49)
 		if p.rate <= 0 or not p.confirmed or not p.presented or p.done or p.released or p.queued then
 			return false
 		end
-		local n32 = (n49 - p.began) * p.rate
-		if n32 >= (m47.Config.PERFECT_START + m47.Config.PERFECT_END) / 2 and n32 <= m47.Config.PERFECT_END then
+		local q32 = (n49 - p.began) * p.rate
+		if q32 >= (m47.Config.PERFECT_START + m47.Config.PERFECT_END) / 2 and q32 <= m47.Config.PERFECT_END then
 			p.queued = true
-			return true, n32
+			return true, q32
 		end
 		return false
 	end
 	return false
 end
 
-return r32
+return t32
 
 end)()
 
@@ -1563,41 +1563,41 @@ function m22.f17(n47)
 	return n47
 end
 
-function m22.f3c(n31)
-	local r36 = {}
-	for p87, m24 in {n31.Trinkets or {}, n31.Plants or {}} do
+function m22.f3c(q31)
+	local t36 = {}
+	for p87, m24 in {q31.Trinkets or {}, q31.Plants or {}} do
 		for r38, t25 in m24 do
 			if type(t25.rarity) == "string" then
-				r36[r38] = t25.rarity
+				t36[r38] = t25.rarity
 				local n47 = m22.f17(t25.name or r38)
-				r36[n47] = if r36[n47] and r36[n47] ~= t25.rarity then "Unknown" else t25.rarity
+				t36[n47] = if t36[n47] and t36[n47] ~= t25.rarity then "Unknown" else t25.rarity
 			end
 		end
 	end
-	return r36
+	return t36
 end
 
-function m22.f3b(p65, n47, r36)
+function m22.f3b(p65, n47, t36)
 	local p61 = p65:GetAttribute("Rarity")
 	if type(p61) == "string" and p61 ~= "" then
 		return p61
 	end
-	return r36[p65:GetAttribute("ItemName") or p65.Name] or r36[n47] or "Unknown"
+	return t36[p65:GetAttribute("ItemName") or p65.Name] or t36[n47] or "Unknown"
 end
 
-function m22.fb(k9, m28, v71)
+function m22.fb(k9, k28, v71)
 	if k9.ViewportSize.X <= 0 or k9.ViewportSize.Y <= 0 then
 		return nil
 	end
-	local n56 = k9:WorldToViewportPoint(m28.Position)
+	local n56 = k9:WorldToViewportPoint(k28.Position)
 	if n56.Z <= 0.5 or n56 ~= n56 then
 		return nil
 	end
 	local k50 = k9.CFrame.UpVector * v71.Y * 1.5
-	local p80 = k9:WorldToViewportPoint(m28.Position + k50)
-	local r8 = k9:WorldToViewportPoint(m28.Position - k50)
-	local v32 = math.min(math.max(math.abs(r8.Y - p80.Y), 8), 240, k9.ViewportSize.Y * 0.4, k9.ViewportSize.X * 0.4 / 0.55)
-	local p8 = Vector2.new(v32 * 0.55, v32)
+	local p80 = k9:WorldToViewportPoint(k28.Position + k50)
+	local r8 = k9:WorldToViewportPoint(k28.Position - k50)
+	local p32 = math.min(math.max(math.abs(r8.Y - p80.Y), 8), 240, k9.ViewportSize.Y * 0.4, k9.ViewportSize.X * 0.4 / 0.55)
+	local p8 = Vector2.new(p32 * 0.55, p32)
 	local t57 = Vector2.new(n56.X - p8.X / 2, n56.Y - p8.Y / 2)
 	if t57.X + p8.X < 0 or t57.Y + p8.Y < 0 or t57.X > k9.ViewportSize.X or t57.Y > k9.ViewportSize.Y then
 		return nil
@@ -1639,7 +1639,7 @@ function m22.f2f(r50)
 	return table.concat(n70, ";")
 end
 
-function m22.f26(v74, n31)
+function m22.f26(v74, q31)
 	local t46 = {Names = {RaceReroll = "Race Reroll"}, Shapes = {["Mesh:60791940|60791957|a0844f|Plastic|0.94:0.27:0.19"] = "Race Reroll"}}
 	local function k(k45, t25)
 		local n47 = m22.f17(if t25 and t25.name then t25.name else k45.Name)
@@ -1654,17 +1654,17 @@ function m22.f26(v74, n31)
 		end
 	end
 	local r4 = v74:FindFirstChild("Assets")
-	local k37 = r4 and r4:FindFirstChild("Items")
-	local n37 = v74:FindFirstChild("ItemModels")
-	for p87, t28 in {k37, n37} do
-		if t28 then
+	local n37 = r4 and r4:FindFirstChild("Items")
+	local q37 = v74:FindFirstChild("ItemModels")
+	for p87, m27 in {n37, q37} do
+		if m27 then
 			for p87, m11 in {"Trinkets", "Ingredients"} do
-				local k70 = t28:FindFirstChild(m11)
+				local k70 = m27:FindFirstChild(m11)
 				if not k70 then
 					continue
 				end
 				for p87, k45 in k70:GetChildren() do
-					local t25 = n31.Trinkets and n31.Trinkets[k45.Name] or n31.Plants and n31.Plants[k45.Name]
+					local t25 = q31.Trinkets and q31.Trinkets[k45.Name] or q31.Plants and q31.Plants[k45.Name]
 					k(k45, t25)
 				end
 			end
@@ -1673,7 +1673,7 @@ function m22.f26(v74, n31)
 	local m57 = v74:FindFirstChild("BankPreviews")
 	if m57 then
 		for p87, k45 in m57:GetChildren() do
-			local t25 = n31.Trinkets and n31.Trinkets[k45.Name] or n31.Plants and n31.Plants[k45.Name]
+			local t25 = q31.Trinkets and q31.Trinkets[k45.Name] or q31.Plants and q31.Plants[k45.Name]
 			if t25 then
 				k(k45, t25)
 			end
@@ -1699,9 +1699,9 @@ function m22.f2e(r50, t46)
 		end
 		local q44 = if r13:IsA("MeshPart") then r13.MeshId elseif r13:IsA("SpecialMesh") then r13.MeshId else nil
 		if q44 then
-			local q35 = t4(q44)
-			m76 = m76 or q35 == "72602156158504"
-			t65 = t65 or q35 == "78997255360194"
+			local v35 = t4(q44)
+			m76 = m76 or v35 == "72602156158504"
+			t65 = t65 or v35 == "78997255360194"
 		end
 	end
 	if m76 and t65 then
@@ -1714,20 +1714,20 @@ function m22.f2e(r50, t46)
 	return p71 and t46.Shapes[p71] or nil
 end
 
-function m22.f25(r50, t15, n31, m45)
+function m22.f25(r50, t15, q31, m45)
 	local p65 = r50
 	while p65 and p65 ~= workspace do
 		if t15:HasTag(p65, "EchoOrb") then
 			return p65, "Echo Orb"
 		end
 		local p54 = p65.Parent
-		local q31 = p54 and p54.Name == "Harvest" and p54.Parent == workspace
+		local v31 = p54 and p54.Name == "Harvest" and p54.Parent == workspace
 		local q22 = p54 and p54.Name == "Dropped" and p54.Parent and p54.Parent.Name == "World" and p54.Parent.Parent == workspace
 		local q38 = p65:GetAttribute("Type")
 		local k42 = p65:GetAttribute("Interactable") and ({Sack = true, Chest = true, Sen = true, Coin = true, Trinket = true, DroppedItem = true})[q38]
-		if (q31 or q22 or k42) and (p65:IsA("Model") or p65:IsA("BasePart") or p65:IsA("Tool")) then
+		if (v31 or q22 or k42) and (p65:IsA("Model") or p65:IsA("BasePart") or p65:IsA("Tool")) then
 			local n47 = tostring(p65:GetAttribute("ItemName") or p65:GetAttribute("DisplayName") or p65.Name)
-			local t25 = n31.Trinkets and n31.Trinkets[n47] or n31.Plants and n31.Plants[n47]
+			local t25 = q31.Trinkets and q31.Trinkets[n47] or q31.Plants and q31.Plants[n47]
 			if t25 and t25.name then
 				return p65, m22.f17(t25.name)
 			elseif n47 == "Sen" then
@@ -1782,18 +1782,18 @@ function m22.f13(r70, v16, q42)
 	local r66 = game:GetService("RunService")
 	local m63 = game:GetService("ReplicatedStorage")
 	local p46 = m63.Dictionaries:FindFirstChild("Harvestables")
-	local n31 = if p46 then require(p46) else {}
-	local r61 = m22.f3c(n31)
-	local m30 = Instance.new("ScreenGui")
-	m30.Name = "JBGESP"
-	m30.IgnoreGuiInset = true
-	m30.ScreenInsets = Enum.ScreenInsets.None
-	m30.ResetOnSpawn = false
-	m30.DisplayOrder = 140
-	m30.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	m30.Parent = q42:WaitForChild("PlayerGui")
+	local q31 = if p46 then require(p46) else {}
+	local r61 = m22.f3c(q31)
+	local k30 = Instance.new("ScreenGui")
+	k30.Name = "JBGESP"
+	k30.IgnoreGuiInset = true
+	k30.ScreenInsets = Enum.ScreenInsets.None
+	k30.ResetOnSpawn = false
+	k30.DisplayOrder = 140
+	k30.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	k30.Parent = q42:WaitForChild("PlayerGui")
 	local k12 = {}
-	local k37 = {}
+	local n37 = {}
 	local p77 = {}
 	local k49 = nil
 	local t46 = {Names = {}, Shapes = {}}
@@ -1803,10 +1803,10 @@ function m22.f13(r70, v16, q42)
 	local function p50(r50)
 		local n12 = if r50:IsA("Humanoid") then r50.Parent elseif r50:IsA("Model") then r50 else nil
 		if n12 and n12:IsA("Model") and n12 ~= q42.Character then
-			local r35 = n12:FindFirstChildOfClass("Humanoid")
+			local t35 = n12:FindFirstChildOfClass("Humanoid")
 			local t56 = q56:GetPlayerFromCharacter(n12)
 			local q38 = if t56 then "PlayerESP" elseif n12:GetAttribute("MobType") then "MobESP" else nil
-			if r35 and q38 and r70[q38] then
+			if t35 and q38 and r70[q38] then
 				local n62 = k12[n12]
 				if not n62 then
 					local v8 = Instance.new("Frame")
@@ -1814,7 +1814,7 @@ function m22.f13(r70, v16, q42)
 					v8.BackgroundTransparency = 1
 					v8.BorderSizePixel = 0
 					v8.Visible = false
-					v8.Parent = m30
+					v8.Parent = k30
 					local v70 = Instance.new("UIStroke")
 					v70.Thickness = 3
 					v70.Color = Color3.new(0, 0, 0)
@@ -1834,19 +1834,19 @@ function m22.f13(r70, v16, q42)
 					n47.AnchorPoint = Vector2.new(0.5, 0)
 					n47.Position = UDim2.new(0.5, 0, 1, 4)
 					n47.Size = UDim2.fromOffset(200, 19)
-					local t32 = Instance.new("Frame")
-					t32.Name = "Health"
-					t32.AnchorPoint = Vector2.new(0.5, 1)
-					t32.Position = UDim2.fromOffset(0, -6)
-					t32.BackgroundColor3 = Color3.fromRGB(30, 12, 16)
-					t32.BorderColor3 = Color3.new(0, 0, 0)
-					t32.Parent = v8
-					local r27 = Instance.new("Frame")
-					r27.Name = "Fill"
-					r27.BorderSizePixel = 0
-					r27.BackgroundColor3 = Color3.fromRGB(235, 55, 65)
-					r27.Size = UDim2.fromScale(1, 1)
-					r27.Parent = t32
+					local m31 = Instance.new("Frame")
+					m31.Name = "Health"
+					m31.AnchorPoint = Vector2.new(0.5, 1)
+					m31.Position = UDim2.fromOffset(0, -6)
+					m31.BackgroundColor3 = Color3.fromRGB(30, 12, 16)
+					m31.BorderColor3 = Color3.new(0, 0, 0)
+					m31.Parent = v8
+					local t27 = Instance.new("Frame")
+					t27.Name = "Fill"
+					t27.BorderSizePixel = 0
+					t27.BackgroundColor3 = Color3.fromRGB(235, 55, 65)
+					t27.Size = UDim2.fromScale(1, 1)
+					t27.Parent = m31
 					local t50 = t78(v8, "NumericalHP")
 					t50.AnchorPoint = Vector2.new(0.5, 1)
 					t50.Size = UDim2.fromOffset(180, 17)
@@ -1854,10 +1854,10 @@ function m22.f13(r70, v16, q42)
 					local n21 = t78(v8, "Distance")
 					n21.AnchorPoint = Vector2.new(0.5, 0)
 					n21.Size = UDim2.fromOffset(120, 17)
-					n62 = {Box = v8, Shadow = v70, Outline = q52, Name = n47, Health = t32, Fill = r27, NumericalHP = t50, Distance = n21}
+					n62 = {Box = v8, Shadow = v70, Outline = q52, Name = n47, Health = m31, Fill = t27, NumericalHP = t50, Distance = n21}
 					k12[n12] = n62
 				end
-				n62.Humanoid = r35
+				n62.Humanoid = t35
 				n62.Player = t56
 				n62.Kind = q38
 			end
@@ -1872,7 +1872,7 @@ function m22.f13(r70, v16, q42)
 				q6.Size = UDim2.fromOffset(220, 40)
 				q6.StudsOffsetWorldSpace = Vector3.new(0, 2.5, 0)
 				q6.Enabled = false
-				q6.Parent = m30
+				q6.Parent = k30
 				local n47 = t78(q6, "Name")
 				n47.Size = UDim2.fromOffset(220, 20)
 				n47.TextColor3 = Color3.fromRGB(155, 230, 185)
@@ -1883,8 +1883,8 @@ function m22.f13(r70, v16, q42)
 			end
 		end
 		if r70.TrinketESP then
-			local p65, n47 = m22.f25(r50, t15, n31)
-			if p65 and not k37[p65] then
+			local p65, n47 = m22.f25(r50, t15, q31)
+			if p65 and not n37[p65] then
 				local v54 = p2(p65)
 				if v54 then
 					local q6 = Instance.new("BillboardGui")
@@ -1894,16 +1894,16 @@ function m22.f13(r70, v16, q42)
 					q6.MaxDistance = 0
 					q6.Size = UDim2.fromOffset(200, 24)
 					q6.StudsOffsetWorldSpace = Vector3.new(0, 1.8, 0)
-					q6.Parent = m30
+					q6.Parent = k30
 					local m38 = t78(q6, "Name")
 					m38.Size = UDim2.fromScale(1, 1)
 					m38.Text = n47
 					m38.TextColor3 = if n47 == "Echo Orb" then Color3.fromRGB(255, 65, 65) else Color3.fromRGB(255, 220, 135)
-					k37[p65] = {Gui = q6, Label = m38, ModelDirty = true}
+					n37[p65] = {Gui = q6, Label = m38, ModelDirty = true}
 				end
 			end
-			if p65 and k37[p65] then
-				k37[p65].ModelDirty = true
+			if p65 and n37[p65] then
+				n37[p65].ModelDirty = true
 			end
 		end
 	end
@@ -1918,7 +1918,7 @@ function m22.f13(r70, v16, q42)
 			end
 		end
 		if r70.TrinketESP then
-			t46 = m22.f26(m63, n31)
+			t46 = m22.f26(m63, q31)
 		end
 		for n12, n62 in k12 do
 			if not r70[n62.Kind] then
@@ -1927,9 +1927,9 @@ function m22.f13(r70, v16, q42)
 			end
 		end
 		if not r70.TrinketESP then
-			for p65, n62 in k37 do
+			for p65, n62 in n37 do
 				n62.Gui:Destroy()
-				k37[p65] = nil
+				n37[p65] = nil
 			end
 		end
 		if r70.PlayerESP or r70.MobESP or r70.NPCESP or r70.TrinketESP then
@@ -1947,7 +1947,7 @@ function m22.f13(r70, v16, q42)
 				table.insert(v41, p61)
 			end
 		end
-		for p65 in k37 do
+		for p65 in n37 do
 			local p61 = m22.f3b(p65, "", r61)
 			if not table.find(v41, p61) then
 				table.insert(v41, p61)
@@ -1958,17 +1958,17 @@ function m22.f13(r70, v16, q42)
 
 	v16(workspace.DescendantAdded, p50)
 	v16(workspace.DescendantRemoving, function(r50)
-		local p65 = m22.f25(r50, t15, n31)
-		if p65 and k37[p65] then
-			k37[p65].ModelDirty = true
+		local p65 = m22.f25(r50, t15, q31)
+		if p65 and n37[p65] then
+			n37[p65].ModelDirty = true
 		end
 		if k12[r50] then
 			k12[r50].Box:Destroy()
 			k12[r50] = nil
 		end
-		if k37[r50] then
-			k37[r50].Gui:Destroy()
-			k37[r50] = nil
+		if n37[r50] then
+			n37[r50].Gui:Destroy()
+			n37[r50] = nil
 		end
 		if p77[r50] then
 			p77[r50].Gui:Destroy()
@@ -1978,10 +1978,10 @@ function m22.f13(r70, v16, q42)
 	for p87, r77 in {"EchoOrb", "Interactable"} do
 		v16(t15:GetInstanceAddedSignal(r77), p50)
 		v16(t15:GetInstanceRemovedSignal(r77), function(r50)
-			local p65 = m22.f25(r50, t15, n31)
-			if k37[r50] and p65 ~= r50 then
-				k37[r50].Gui:Destroy()
-				k37[r50] = nil
+			local p65 = m22.f25(r50, t15, q31)
+			if n37[r50] and p65 ~= r50 then
+				n37[r50].Gui:Destroy()
+				n37[r50] = nil
 			end
 		end)
 	end
@@ -2017,8 +2017,8 @@ function m22.f13(r70, v16, q42)
 		for n12, n62 in k12 do
 			n62.Box.Visible = false
 			if n12 ~= q42.Character and n62.Humanoid.Parent == n12 and n62.Humanoid.Health > 0 and r70[n62.Kind] and (not n62.Player or n62.Player.Character == n12) and n12:FindFirstChild("HumanoidRootPart") then
-				local p31 = n12.HumanoidRootPart
-				local t57, p8 = m22.fb(k9, p31.CFrame, p31.Size)
+				local r31 = n12.HumanoidRootPart
+				local t57, p8 = m22.fb(k9, r31.CFrame, r31.Size)
 				if t57 then
 					n62.Box.Position = UDim2.fromOffset(t57.X, t57.Y)
 					n62.Box.Size = UDim2.fromOffset(p8.X, p8.Y)
@@ -2038,7 +2038,7 @@ function m22.f13(r70, v16, q42)
 					n62.Distance.Visible = r70[q38 .. "Distance"] and v42 ~= nil
 					n62.Distance.Position = UDim2.new(0.5, 0, 1, if n62.Name.Visible then 23 else 4)
 					if v42 then
-						n62.Distance.Text = string.format("%.0f m", (v42.CFrame.Position - p31.CFrame.Position).Magnitude * 0.28)
+						n62.Distance.Text = string.format("%.0f m", (v42.CFrame.Position - r31.CFrame.Position).Magnitude * 0.28)
 					end
 				end
 			end
@@ -2053,7 +2053,7 @@ function m22.f13(r70, v16, q42)
 			else
 				local v7 = k49.body(p65)
 				local v54 = v7:FindFirstChild("Head") or p2(v7)
-				local r35 = v7:FindFirstChildOfClass("Humanoid")
+				local t35 = v7:FindFirstChildOfClass("Humanoid")
 				n62.Gui.Enabled = false
 				if v54 and v54:IsA("BasePart") then
 					n62.Gui.Adornee = v54
@@ -2063,20 +2063,20 @@ function m22.f13(r70, v16, q42)
 					end
 				end
 				n62.Name.Visible = r70.NPCNametag
-				n62.Name.Text = if r35 and r35.DisplayName ~= "" then string.split(r35.DisplayName, "\n")[1] else tostring(p65:GetAttribute("Dialogue") or p65.Name)
+				n62.Name.Text = if t35 and t35.DisplayName ~= "" then string.split(t35.DisplayName, "\n")[1] else tostring(p65:GetAttribute("Dialogue") or p65.Name)
 				n62.Distance.Visible = r70.NPCDistance and v42 ~= nil
 				n62.Distance.Position = UDim2.fromOffset(0, if r70.NPCNametag then 20 else 0)
 			end
 		end
-		for p65, n62 in k37 do
+		for p65, n62 in n37 do
 			if n62.ModelDirty then
 				n62.ModelName = m22.f2e(p65, t46)
 				n62.ModelDirty = false
 			end
-			local q37, n47 = m22.f25(p65, t15, n31, n62.ModelName)
-			if q37 ~= p65 or not p65:IsDescendantOf(workspace) then
+			local v37, n47 = m22.f25(p65, t15, q31, n62.ModelName)
+			if v37 ~= p65 or not p65:IsDescendantOf(workspace) then
 				n62.Gui:Destroy()
-				k37[p65] = nil
+				n37[p65] = nil
 			else
 				n62.Gui.Adornee = p2(p65)
 				n62.Gui.Enabled = r70.TrinketESP and not r70.HiddenRarities[m22.f3b(p65, n47, r61)] and n62.Gui.Adornee ~= nil
@@ -2112,9 +2112,9 @@ function m22.f13(r70, v16, q42)
 			q16:Disconnect()
 			r56[t56] = nil
 		end
-		m30:Destroy()
+		k30:Destroy()
 		table.clear(k12)
-		table.clear(k37)
+		table.clear(n37)
 		table.clear(p77)
 	end
 	k64.f40()
@@ -2128,17 +2128,17 @@ end)()
 local p16 = (function()
 local p16 = {}
 
-function p16.f13(t56, v29, r70, k34, t27)
-	local q74 = {Available = type(t27.Read) == "function" and type(t27.Write) == "function" and type(t27.Exists) == "function"}
+function p16.f13(t56, p29, r70, n34, m26)
+	local q74 = {Available = type(m26.Read) == "function" and type(m26.Write) == "function" and type(m26.Exists) == "function"}
 	if not q74.Available then
 		return q74
 	end
-	q74.Path = "JBG_HUB_" .. tostring(v29) .. "_" .. tostring(t56.UserId) .. ".json"
+	q74.Path = "JBG_HUB_" .. tostring(p29) .. "_" .. tostring(t56.UserId) .. ".json"
 	function q74.f2a()
-		if not t27.Exists(q74.Path) then
+		if not m26.Exists(q74.Path) then
 			return
 		end
-		local v19 = k34:JSONDecode(t27.Read(q74.Path))
+		local v19 = n34:JSONDecode(m26.Read(q74.Path))
 		if type(v19) ~= "table" then
 			return
 		end
@@ -2189,7 +2189,7 @@ function p16.f13(t56, v29, r70, k34, t27)
 				v19[n47] = t83
 			end
 		end
-		t27.Write(q74.Path, k34:JSONEncode(v19))
+		m26.Write(q74.Path, n34:JSONEncode(v19))
 	end
 	return q74
 end
@@ -2240,10 +2240,10 @@ function n57.f13(t56, n42, r74, r14)
 	local p49 = 0
 	function p51.f42()
 		if n12 and t56.Character == n12 and t58 and t58.Parent == t56:FindFirstChildOfClass("Backpack") then
-			local n32 = n12:FindFirstChildOfClass("Tool")
-			local r35 = n12:FindFirstChildOfClass("Humanoid")
-			if r35 and (not n32 or n57.f22(n32)) then
-				r35:EquipTool(t58)
+			local q32 = n12:FindFirstChildOfClass("Tool")
+			local t35 = n12:FindFirstChildOfClass("Humanoid")
+			if t35 and (not q32 or n57.f22(q32)) then
+				t35:EquipTool(t58)
 			end
 		end
 		r55 = nil
@@ -2259,9 +2259,9 @@ function n57.f13(t56, n42, r74, r14)
 			t58 = nil
 			n12 = t56.Character
 		end
-		local r35 = n12 and n12:FindFirstChildOfClass("Humanoid")
+		local t35 = n12 and n12:FindFirstChildOfClass("Humanoid")
 		local t6 = t56:FindFirstChildOfClass("Backpack")
-		if not r35 or r35.Health <= 0 or not t6 or n12:GetAttribute("Knocked") then
+		if not t35 or t35.Health <= 0 or not t6 or n12:GetAttribute("Knocked") then
 			return
 		end
 		if r55 then
@@ -2280,8 +2280,8 @@ function n57.f13(t56, n42, r74, r14)
 		if n49 < p49 then
 			return
 		end
-		local n32 = n12:FindFirstChildOfClass("Tool")
-		local v57 = if n32 and n57.f22(n32) then n32 else nil
+		local q32 = n12:FindFirstChildOfClass("Tool")
+		local v57 = if q32 and n57.f22(q32) then q32 else nil
 		if not v57 then
 			for p87, t80 in t6:GetChildren() do
 				if n57.f22(t80) then
@@ -2295,15 +2295,15 @@ function n57.f13(t56, n42, r74, r14)
 			p49 = n49 + 1
 			return
 		end
-		if n32 and not n57.f22(n32) then
-			if t58 and t58 ~= n32 then
+		if q32 and not n57.f22(q32) then
+			if t58 and t58 ~= q32 then
 				r74()
 				return
 			end
-			t58 = n32
+			t58 = q32
 		end
 		if v57.Parent ~= n12 then
-			r35:EquipTool(v57)
+			t35:EquipTool(v57)
 			p49 = n49 + 0.25
 			return
 		end
@@ -2327,13 +2327,13 @@ end)()
 local m8 = (function()
 local m8 = {}
 
-function m8.f13(t56, k36, m36, n71, p10)
+function m8.f13(t56, n36, k36, n71, p10)
 	local n59 = {}
-	local n32 = {}
-	local function p35()
-		if m36.Hushed then
-			for p87, r38 in m36.Hushed do
-				if k36:IsKeyDown(r38) then
+	local q32 = {}
+	local function r35()
+		if k36.Hushed then
+			for p87, r38 in k36.Hushed do
+				if n36:IsKeyDown(r38) then
 					return true
 				end
 			end
@@ -2341,30 +2341,30 @@ function m8.f13(t56, k36, m36, n71, p10)
 		return false
 	end
 	function n59.f42()
-		table.clear(n32)
+		table.clear(q32)
 	end
 	function n59.f38(r38, n49)
 		local n12 = t56.Character
-		if not n12 or r38.Name == "R" or r38.Name == "Unknown" or r38.Name == "MouseLeftButton" or not m36.KeyMap[r38] or p35() then
+		if not n12 or r38.Name == "R" or r38.Name == "Unknown" or r38.Name == "MouseLeftButton" or not k36.KeyMap[r38] or r35() then
 			return
 		end
-		n32[r38] = {Character = n12, Skills = m36.KeyMap[r38], NextAt = n49 + 0.01}
+		q32[r38] = {Character = n12, Skills = k36.KeyMap[r38], NextAt = n49 + 0.01}
 	end
 	function n59.f41(r38)
-		if n32[r38] then
-			n32[r38] = nil
+		if q32[r38] then
+			q32[r38] = nil
 		end
 	end
 	function n59.f4e(n49, m1)
 		local n12 = t56.Character
-		local r35 = n12 and n12:FindFirstChildOfClass("Humanoid")
-		if not m1 or not r35 or r35.Health <= 0 or p35() then
+		local t35 = n12 and n12:FindFirstChildOfClass("Humanoid")
+		if not m1 or not t35 or t35.Health <= 0 or r35() then
 			n59.f42()
 			return
 		end
-		for r38, n73 in n32 do
-			if n12 ~= n73.Character or not k36:IsKeyDown(r38) or m36.KeyMap[r38] ~= n73.Skills then
-				n32[r38] = nil
+		for r38, n73 in q32 do
+			if n12 ~= n73.Character or not n36:IsKeyDown(r38) or k36.KeyMap[r38] ~= n73.Skills then
+				q32[r38] = nil
 			elseif n49 >= n73.NextAt and p10(n12) then
 				n73.NextAt = n49 + 0.01
 				n71.pressed(r38)
@@ -2380,14 +2380,14 @@ end)()
 
 local n45 = (function()
 local n45 = {}
-local k25 = {[12884901889] = true, [922356003] = true, [782367068] = true}
+local m37 = 2
 
 function n45.f24(t44)
 	if not t44.IsMember then
 		return false
 	end
 	for p87, r65 in t44.Roles do
-		if not k25[r65.Id] then
+		if r65.Rank > m37 then
 			return true, r65.Name
 		end
 	end
@@ -2395,20 +2395,20 @@ function n45.f24(t44)
 end
 
 function n45.f13(q56, q42, v16, t43, n42)
-	local n30 = game:GetService("GroupService") :: any
+	local q30 = game:GetService("GroupService") :: any
 	local q81 = game:GetService("TweenService")
-	local m30 = Instance.new("ScreenGui")
-	m30.Name = "JBGModAlerts"
-	m30.DisplayOrder = 160
-	m30.ResetOnSpawn = false
-	m30.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
-	local t86 = t43(m30)
+	local k30 = Instance.new("ScreenGui")
+	k30.Name = "JBGModAlerts"
+	k30.DisplayOrder = 160
+	k30.ResetOnSpawn = false
+	k30.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
+	local t86 = t43(k30)
 	local m72 = Instance.new("Sound")
 	m72.Name = "ModeratorAlert"
 	m72.SoundId = "rbxassetid://114249536254028"
 	m72.Volume = 10
-	m72.Parent = m30
-	m30.Parent = q42.PlayerGui
+	m72.Parent = k30
+	k30.Parent = q42.PlayerGui
 	local v1 = {}
 	local v85 = {}
 	local n59 = {}
@@ -2423,7 +2423,7 @@ function n45.f13(q56, q42, v16, t43, n42)
 		v85[t56] = t25
 		task.spawn(function()
 			local p75, t44 = pcall(function()
-				return n30:GetRolesInGroupAsync(t56.UserId, 888077587)
+				return q30:GetRolesInGroupAsync(t56.UserId, 888077587)
 			end)
 			if not k1 or v85[t56] ~= t25 then
 				return
@@ -2484,7 +2484,7 @@ function n45.f13(q56, q42, v16, t43, n42)
 		end
 		table.clear(v85)
 		table.clear(n59)
-		m30:Destroy()
+		k30:Destroy()
 	end
 	return v1
 end
@@ -2551,7 +2551,7 @@ function n74.f13(p56, r70, v16)
 		v3(r50, t25)
 	end
 
-	local function p28(r50)
+	local function r28(r50)
 		local t25 = r39[r50]
 		if t25 then
 			t25.Connection:Disconnect()
@@ -2561,7 +2561,7 @@ function n74.f13(p56, r70, v16)
 	end
 
 	local t1 = v16(p56.DescendantAdded, k84)
-	local n63 = v16(p56.DescendantRemoving, p28)
+	local n63 = v16(p56.DescendantRemoving, r28)
 	for p87, r50 in p56:GetDescendants() do
 		k84(r50)
 	end
@@ -2576,7 +2576,7 @@ function n74.f13(p56, r70, v16)
 			t1:Disconnect()
 			n63:Disconnect()
 			for r50 in r39 do
-				p28(r50)
+				r28(r50)
 			end
 		end,
 	}
@@ -2952,8 +2952,8 @@ function r3.f13(t56, q86, r70, v19, n41, v16, n42, q56, m64)
 		return v12[#v12]
 	end
 	local function n64(q38)
-		for r36 = #v12, 1, -1 do
-			local t25 = v12[r36]
+		for t36 = #v12, 1, -1 do
+			local t25 = v12[t36]
 			if not q38 or t25.Kind == q38 then
 				if t25.Property == "Parent" or t25.Object.Parent then
 					r1 = true
@@ -2966,13 +2966,13 @@ function r3.f13(t56, q86, r70, v19, n41, v16, n42, q56, m64)
 					end
 					r1 = false
 				end
-				table.remove(v12, r36)
+				table.remove(v12, t36)
 			end
 		end
-		for r36 = #n14, 1, -1 do
-			if not q38 or n14[r36].Kind == q38 then
-				n14[r36].Object:Destroy()
-				table.remove(n14, r36)
+		for t36 = #n14, 1, -1 do
+			if not q38 or n14[t36].Kind == q38 then
+				n14[t36].Object:Destroy()
+				table.remove(n14, t36)
 			end
 		end
 		if not q38 or q38 == "Race" then
@@ -3017,7 +3017,7 @@ function r3.f13(t56, q86, r70, v19, n41, v16, n42, q56, m64)
 			end)
 		end
 	end
-	local function n29()
+	local function q29()
 		if not r4 then
 			r4 = n41(v19.Encoded)
 			assert(r4 and r4:FindFirstChild("Races") and r4:FindFirstChild("Outfits"), "The appearance asset bundle could not be loaded.")
@@ -3033,15 +3033,15 @@ function r3.f13(t56, q86, r70, v19, n41, v16, n42, q56, m64)
 		return q17
 	end
 	local function v4(t73)
-		local t28 = n12:FindFirstChild("JBGAppearance")
-		if not t28 then
-			t28 = Instance.new("Folder")
-			t28.Name = "JBGAppearance"
-			t28:SetAttribute("JBGRacialCopy", true)
-			t28.Parent = n12
-			table.insert(n14, {Object = t28, Kind = "Race"})
+		local m27 = n12:FindFirstChild("JBGAppearance")
+		if not m27 then
+			m27 = Instance.new("Folder")
+			m27.Name = "JBGAppearance"
+			m27:SetAttribute("JBGRacialCopy", true)
+			m27.Parent = n12
+			table.insert(n14, {Object = m27, Kind = "Race"})
 		end
-		local q17 = q(t73, t28, "Race")
+		local q17 = q(t73, m27, "Race")
 		local m62 = q17:GetAttribute("JBGHeadSize")
 		if m62 then
 			local n67 = n12.Head.Size.X / m62.X
@@ -3075,8 +3075,8 @@ function r3.f13(t56, q86, r70, v19, n41, v16, n42, q56, m64)
 		local q46 = false
 		for p87, t38 in q17:GetDescendants() do
 			if t38:IsA("JointInstance") then
-				local v26 = t38.Part0 and t38.Part0 ~= q17 and not t38.Part0:IsDescendantOf(q17)
-				local n47 = t38:GetAttribute("JBGMount") or (v26 and t38.Part0.Name) or (not t38.Part0 and "Head")
+				local p26 = t38.Part0 and t38.Part0 ~= q17 and not t38.Part0:IsDescendantOf(q17)
+				local n47 = t38:GetAttribute("JBGMount") or (p26 and t38.Part0.Name) or (not t38.Part0 and "Head")
 				if not n47 then
 					if t38.Part1 and t38.Part1 ~= q17 and not t38.Part1:IsDescendantOf(q17) then
 						local v77 = n12:FindFirstChild(t38.Part1.Name) or n12:FindFirstChild(n46[t38.Part1.Name] or t38.Part1.Name)
@@ -3101,7 +3101,7 @@ function r3.f13(t56, q86, r70, v19, n41, v16, n42, q56, m64)
 					t38.Part0 = v77
 					t38.Part1.CFrame = v77.CFrame * t38.C0 * t38.C1:Inverse()
 					q46 = true
-				elseif v26 then
+				elseif p26 then
 					t38:Destroy()
 				end
 			elseif t38:IsA("WeldConstraint") then
@@ -3122,9 +3122,9 @@ function r3.f13(t56, q86, r70, v19, n41, v16, n42, q56, m64)
 				end
 			end
 		end
-		local v31 = if q17:IsA("BasePart") then q17 else q17:FindFirstChild("Handle") or q17:FindFirstChildWhichIsA("BasePart", true)
-		if v31 and not q46 then
-			local q4 = v31:FindFirstChildWhichIsA("Attachment")
+		local p31 = if q17:IsA("BasePart") then q17 else q17:FindFirstChild("Handle") or q17:FindFirstChildWhichIsA("BasePart", true)
+		if p31 and not q46 then
+			local q4 = p31:FindFirstChildWhichIsA("Attachment")
 			local q77 = q4 and n12:FindFirstChild(q4.Name, true)
 			if q77 and q77:IsDescendantOf(q17) then
 				q77 = nil
@@ -3140,16 +3140,16 @@ function r3.f13(t56, q86, r70, v19, n41, v16, n42, q56, m64)
 			if v77 then
 				local k85 = Instance.new("Weld")
 				k85.Part0 = v77
-				k85.Part1 = v31
+				k85.Part1 = p31
 				k85.C0 = if q77 then q77.CFrame else m64.offset(n12, v46)
 				if t73:GetAttribute("JBGPlacement") == "Crown" then
 					k85.C0 *= CFrame.new(0, v77.Size.Y / 2, 0)
 				elseif t73:GetAttribute("JBGPlacement") == "Mask" then
-					k85.C0 *= CFrame.new(0, 0, -(v77.Size.Z + v31.Size.Z) / 2)
+					k85.C0 *= CFrame.new(0, 0, -(v77.Size.Z + p31.Size.Z) / 2)
 				end
 				k85.C1 = if q4 then q4.CFrame else CFrame.identity
-				v31.CFrame = v77.CFrame * k85.C0 * k85.C1:Inverse()
-				k85.Parent = v31
+				p31.CFrame = v77.CFrame * k85.C0 * k85.C1:Inverse()
+				k85.Parent = p31
 			end
 		end
 	end
@@ -3203,7 +3203,7 @@ function r3.f13(t56, q86, r70, v19, n41, v16, n42, q56, m64)
 				end
 			end
 		end
-		local m77 = n29().Races:FindFirstChild(n47)
+		local m77 = q29().Races:FindFirstChild(n47)
 		assert(m77, "This native race needs a matching character loaded nearby: " .. n47)
 		return m77, false
 	end
@@ -3226,7 +3226,7 @@ function r3.f13(t56, q86, r70, v19, n41, v16, n42, q56, m64)
 			end
 		end
 		local m77, q41 = v60(n47)
-		local k73 = if v19.Templates[n47] then n29().Races:FindFirstChild(n47) else nil
+		local k73 = if v19.Templates[n47] then q29().Races:FindFirstChild(n47) else nil
 		n64("Race")
 		v68 = n47
 		local p72 = m77:FindFirstChild("SkinColor")
@@ -3243,15 +3243,15 @@ function r3.f13(t56, q86, r70, v19, n41, v16, n42, q56, m64)
 		for p87, r50 in n12:GetDescendants() do
 			v75(r50)
 		end
-		local k31 = n12:FindFirstChild("Head")
-		local q26 = if q41 then m77.Head:FindFirstChildOfClass("Decal") else m77:FindFirstChild("FaceDecal")
-		if k31 and q26 then
-			for p87, n19 in k31:GetChildren() do
+		local n31 = n12:FindFirstChild("Head")
+		local v26 = if q41 then m77.Head:FindFirstChildOfClass("Decal") else m77:FindFirstChild("FaceDecal")
+		if n31 and v26 then
+			for p87, n19 in n31:GetChildren() do
 				if n19:IsA("Decal") then
 					r12(n19, "Transparency", 1, "Race")
 				end
 			end
-			q(q26, k31, "Race")
+			q(v26, n31, "Race")
 		end
 		local n55 = if q41 then m77:FindFirstChild("RaceParts") else m77
 		local function m(n55)
@@ -3293,21 +3293,21 @@ function r3.f13(t56, q86, r70, v19, n41, v16, n42, q56, m64)
 		if not n12 then
 			return
 		end
-		local m77 = if n47 ~= "Original" then n29().Outfits:FindFirstChild(n47) else nil
+		local m77 = if n47 ~= "Original" then q29().Outfits:FindFirstChild(n47) else nil
 		assert(n47 == "Original" or m77, "Unknown clothing look: " .. n47)
 		n64("Outfit")
 		if not m77 then
 			return
 		end
 		for p87, k13 in {"Shirt", "Pants"} do
-			local q37 = m77:FindFirstChildOfClass(k13)
-			if q37 then
+			local v37 = m77:FindFirstChildOfClass(k13)
+			if v37 then
 				local p52 = n12:FindFirstChildOfClass(k13)
 				local v59 = k13 .. "Template"
 				if p52 then
-					r12(p52, v59, q37[v59], "Outfit")
+					r12(p52, v59, v37[v59], "Outfit")
 				else
-					q(q37, n12, "Outfit")
+					q(v37, n12, "Outfit")
 				end
 			end
 		end
@@ -3420,54 +3420,54 @@ function k75.f16(t56, r53)
 	return table.concat(p41, "\n")
 end
 
-function k75.f13(t56, r70, k36, v16, t67, q18)
-	local m30 = Instance.new("ScreenGui")
-	m30.Name = "JBGSurge"
-	m30.ResetOnSpawn = false
-	m30.DisplayOrder = 145
-	m30.ScreenInsets = Enum.ScreenInsets.None
-	m30.Enabled = false
-	m30.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	local t86 = q18(m30)
-	local m28 = t86.Frame
-	m28.Active = true
-	m28.AnchorPoint = Vector2.zero
-	m28.Position = if #r70.SurgePosition == 4 then UDim2.new(table.unpack(r70.SurgePosition)) else UDim2.new(0.5, -116, 0.72, 0)
+function k75.f13(t56, r70, n36, v16, t67, q18)
+	local k30 = Instance.new("ScreenGui")
+	k30.Name = "JBGSurge"
+	k30.ResetOnSpawn = false
+	k30.DisplayOrder = 145
+	k30.ScreenInsets = Enum.ScreenInsets.None
+	k30.Enabled = false
+	k30.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	local t86 = q18(k30)
+	local k28 = t86.Frame
+	k28.Active = true
+	k28.AnchorPoint = Vector2.zero
+	k28.Position = if #r70.SurgePosition == 4 then UDim2.new(table.unpack(r70.SurgePosition)) else UDim2.new(0.5, -116, 0.72, 0)
 
 	local t22 = nil
 	local t57 = nil
-	v16(m28.InputBegan, function(q25)
+	v16(k28.InputBegan, function(q25)
 		if q25.UserInputType == Enum.UserInputType.MouseButton1 then
 			t22 = q25.Position
-			t57 = m28.Position
+			t57 = k28.Position
 		end
 	end)
-	v16(k36.InputChanged, function(q25)
+	v16(n36.InputChanged, function(q25)
 		if t22 and q25.UserInputType == Enum.UserInputType.MouseMovement then
 			local p20 = q25.Position - t22
-			m28.Position = UDim2.new(t57.X.Scale, t57.X.Offset + p20.X, t57.Y.Scale, t57.Y.Offset + p20.Y)
+			k28.Position = UDim2.new(t57.X.Scale, t57.X.Offset + p20.X, t57.Y.Scale, t57.Y.Offset + p20.Y)
 		end
 	end)
-	v16(k36.InputEnded, function(q25)
+	v16(n36.InputEnded, function(q25)
 		if t22 and q25.UserInputType == Enum.UserInputType.MouseButton1 then
 			t22 = nil
-			local t57 = m28.Position
+			local t57 = k28.Position
 			r70.SurgePosition = {t57.X.Scale, t57.X.Offset, t57.Y.Scale, t57.Y.Offset}
 			t67()
 		end
 	end)
-	v16(k36.WindowFocusReleased, function()
+	v16(n36.WindowFocusReleased, function()
 		t22 = nil
 	end)
-	m30.Parent = t56:WaitForChild("PlayerGui")
+	k30.Parent = t56:WaitForChild("PlayerGui")
 	return {f53 = function(n73)
-		m30.Enabled = r70.SurgeBar and t56.Character ~= nil
+		k30.Enabled = r70.SurgeBar and t56.Character ~= nil
 		t86.Fill.Size = UDim2.fromScale(n73.Fill, 1)
 		t86.Fill.BackgroundColor3 = Color3.fromHex(if n73.Active then "d65c68" else "c4a878")
 		t86.Charge.Text = "Surge · " .. n73.Charge
 		t86.Cooldown.Text = "Surge CD: " .. n73.Cooldown
 	end, f15 = function()
-		m30:Destroy()
+		k30:Destroy()
 	end}
 end
 
@@ -3486,11 +3486,11 @@ function m17.f54(t57, v71)
 end
 
 function m17.f34(t78)
-	local k59, p29, k5 = t78:match("^%s*(%d+)%s*,%s*(%d+)%s*,%s*(%d+)%s*$")
-	if not k59 or tonumber(k59) > 255 or tonumber(p29) > 255 or tonumber(k5) > 255 then
+	local k59, r29, k5 = t78:match("^%s*(%d+)%s*,%s*(%d+)%s*,%s*(%d+)%s*$")
+	if not k59 or tonumber(k59) > 255 or tonumber(r29) > 255 or tonumber(k5) > 255 then
 		return nil
 	end
-	return Color3.fromRGB(tonumber(k59), tonumber(p29), tonumber(k5))
+	return Color3.fromRGB(tonumber(k59), tonumber(r29), tonumber(k5))
 end
 
 function m17.f3d(t83)
@@ -3604,12 +3604,12 @@ return {AssetFile = "JBGColorWheel_0defef16f8cc.png", Encoded = "iVBORw0KGgoAAAA
 
 end)()
 
-local v37 = (function()
-local q36 = "09090c"
-local m37 = "f2eee5"
+local p37 = (function()
+local v36 = "09090c"
+local k37 = "f2eee5"
 local t78 = "ded9d1"
 local k8 = "82745e"
-local p33 = "ddcfb3"
+local r33 = "ddcfb3"
 local r47 = "bfb7b3"
 
 
@@ -3620,20 +3620,20 @@ local function t49(q38, p54, n47)
 	return r50
 end
 
-local function p30(p54, k15, v2, k80)
+local function r30(p54, k15, v2, k80)
 	local p74 = {}
 	local r2 = {}
 	local k64 = t49("UIGradient", p54, "Light")
 	k64.Rotation = v2
 	if k15 then
-		for r36, t83 in k15 do
-			table.insert(p74, ColorSequenceKeypoint.new((r36 - 1) / (#k15 - 1), Color3.fromHex(t83)))
+		for t36, t83 in k15 do
+			table.insert(p74, ColorSequenceKeypoint.new((t36 - 1) / (#k15 - 1), Color3.fromHex(t83)))
 		end
 		k64.Color = ColorSequence.new(p74)
 	end
 	if k80 then
-		for r36, t83 in k80 do
-			table.insert(r2, NumberSequenceKeypoint.new((r36 - 1) / (#k80 - 1), t83))
+		for t36, t83 in k80 do
+			table.insert(r2, NumberSequenceKeypoint.new((t36 - 1) / (#k80 - 1), t83))
 		end
 		k64.Transparency = NumberSequence.new(r2)
 	end
@@ -3645,7 +3645,7 @@ local function r15(r50, t83)
 		r50:AddTag("Enamel")
 	elseif type(t83) == "table" then
 		r50.BackgroundColor3 = Color3.new(1, 1, 1)
-		p30(r50, t83, 90)
+		r30(r50, t83, 90)
 	elseif t83 then
 		r50.BackgroundColor3 = Color3.fromHex(t83)
 	else
@@ -3653,9 +3653,9 @@ local function r15(r50, t83)
 	end
 end
 
-local function v8(p54, n47, m86, t87, v84, r31, t83, r87, q38)
+local function v8(p54, n47, m86, t87, v84, t31, t83, r87, q38)
 	local v54 = t49(q38 or "Frame", p54, n47)
-	v54.Size = UDim2.fromOffset(v84, r31)
+	v54.Size = UDim2.fromOffset(v84, t31)
 	v54.Position = UDim2.fromOffset(m86, t87)
 	v54.BorderSizePixel = 0
 	if r87 then
@@ -3685,33 +3685,33 @@ local function m74(v54, t83, r86, k80)
 	end
 	if type(t83) == "table" then
 		q23.Color = Color3.new(1, 1, 1)
-		p30(q23, t83, 72)
+		r30(q23, t83, 72)
 	else
 		q23.Color = Color3.fromHex(t83)
 	end
 	return q23
 end
 
-local function r78(p54, n47, m86, t87, v84, r31, k54, v79, k80, r87)
-	local m39 = v8(p54, n47, m86, t87, v84, r31, nil, r87, "ImageLabel")
+local function r78(p54, n47, m86, t87, v84, t31, k54, v79, k80, r87)
+	local m39 = v8(p54, n47, m86, t87, v84, t31, nil, r87, "ImageLabel")
 	m39.Image = "rbxasset://textures/" .. k54
 	m39.ImageColor3 = Color3.fromHex(v79)
 	m39.ImageTransparency = k80
 	return m39
 end
 
-local function v30(p54, r86, v32, t51)
-	local q49 = r78(p54, "Grain", 0, 0, r86, v32, "noise.dds", "d9c6ac", 1-t51, 4)
+local function p30(p54, r86, p32, t51)
+	local q49 = r78(p54, "Grain", 0, 0, r86, p32, "noise.dds", "d9c6ac", 1-t51, 4)
 	q49.ScaleType = Enum.ScaleType.Tile
 	q49.TileSize = UDim2.fromOffset(45, 45)
 end
 
 local function k54(p54, n47, k56, v79, v78, m39, m86, t87, n66, k66)
 	local q70 = t49("Path2D", p54, n47)
-	local v84, r31 = p54.Size.X.Offset, p54.Size.Y.Offset
+	local v84, t31 = p54.Size.X.Offset, p54.Size.Y.Offset
 	local t17 = {}
 	for p87, n56 in k56 do
-		table.insert(t17, Path2DControlPoint.new(UDim2.fromScale((m86 + n66 * n56[1]) / v84, (t87 + k66 * n56[2]) / r31), UDim2.fromScale(n66 * (n56[3] or 0) / v84, k66 * (n56[4] or 0) / r31), UDim2.fromScale(n66 * (n56[5] or 0) / v84, k66 * (n56[6] or 0) / r31)))
+		table.insert(t17, Path2DControlPoint.new(UDim2.fromScale((m86 + n66 * n56[1]) / v84, (t87 + k66 * n56[2]) / t31), UDim2.fromScale(n66 * (n56[3] or 0) / v84, k66 * (n56[4] or 0) / t31), UDim2.fromScale(n66 * (n56[5] or 0) / v84, k66 * (n56[6] or 0) / t31)))
 	end
 	q70:SetControlPoints(t17)
 	q70.Thickness = v78
@@ -3721,21 +3721,21 @@ local function k54(p54, n47, k56, v79, v78, m39, m86, t87, n66, k66)
 	return q70
 end
 
-local function n84(p54, n47, m86, t87, v84, r31, p78, m53, r2, m39)
-	return r78(p54, n47, m86, t87, v84, r31, "particles/" .. p78 .. ".dds", m53, r2, m39)
+local function n84(p54, n47, m86, t87, v84, t31, p78, m53, r2, m39)
+	return r78(p54, n47, m86, t87, v84, t31, "particles/" .. p78 .. ".dds", m53, r2, m39)
 end
 
 local function k56(t41)
 	local m79 = string.split(t41, " ")
-	local r36 = 1
+	local t36 = 1
 	local k64 = {}
 	local function n61()
-		r36 += 1
-		return tonumber(m79[r36-1])
+		t36 += 1
+		return tonumber(m79[t36-1])
 	end
-	while r36 <= #m79 do
-		local n47 = m79[r36]
-		r36 += 1
+	while t36 <= #m79 do
+		local n47 = m79[t36]
+		t36 += 1
 		local q39 = k64[#k64]
 		if n47 == "C" then
 			local k38, n76, k59, k5, m86, t87 = n61(), n61(), n61(), n61(), n61(), n61()
@@ -3753,15 +3753,15 @@ local function k56(t41)
 	return k64
 end
 
-local function q3(m86, t87, t, k5, v2, t29, n79)
+local function q3(m86, t87, t, k5, v2, m28, n79)
 	local k64 = {}
 	local p81 = math.rad(v2)
 	local p9, q66 = math.cos(p81), math.sin(p81)
-	local r18 = math.ceil(math.abs(n79-t29)/42)
-	local t74 = math.rad(n79-t29)/r18
+	local r18 = math.ceil(math.abs(n79-m28)/42)
+	local t74 = math.rad(n79-m28)/r18
 	local q40 = 4/3*math.tan(t74/4)
-	for r36 = 0, r18 do
-		local p55 = math.rad(t29)+r36*t74
+	for t36 = 0, r18 do
+		local p55 = math.rad(m28)+t36*t74
 		local m81, k82 = math.cos(p55), math.sin(p55)
 		local r19 = (-t*k82*p9-k5*m81*q66)*q40
 		local p19 = (-t*k82*q66+k5*m81*p9)*q40
@@ -3771,39 +3771,39 @@ local function q3(m86, t87, t, k5, v2, t29, n79)
 end
 
 local function t55(p54, m86, t87, n66, k66)
-	return function(n47, t41, k32, r86, r87)
-		return k54(p54, n47, if type(t41) == "string" then k56(t41) else t41, k32, r86, r87, m86, t87, n66, k66)
+	return function(n47, t41, n32, r86, r87)
+		return k54(p54, n47, if type(t41) == "string" then k56(t41) else t41, n32, r86, r87, m86, t87, n66, k66)
 	end
 end
 
-local function m18(p22, n47, t41, k32, r86, r87)
-	p22(n47.."Shadow", t41, q36, r86+2.25, r87)
-	p22(n47, t41, k32, r86, r87+1)
+local function m18(p22, n47, t41, n32, r86, r87)
+	p22(n47.."Shadow", t41, v36, r86+2.25, r87)
+	p22(n47, t41, n32, r86, r87+1)
 end
 
-local function q83(p54, n47, m86, t87, v84, r31, k32, n76, r87)
-	local m39 = v8(p54, n47, m86, t87, v84, r31, nil, r87, "ImageLabel")
+local function q83(p54, n47, m86, t87, v84, t31, n32, n76, r87)
+	local m39 = v8(p54, n47, m86, t87, v84, t31, nil, r87, "ImageLabel")
 	m39.Image = "rbxasset://sky/cloudDetail.dds"
-	m39.ImageColor3 = Color3.fromHex(k32)
+	m39.ImageColor3 = Color3.fromHex(n32)
 	m39.ImageTransparency = n76
 	return m39
 end
 
-local function k86(p54, v84, r31, m66)
-	local m55 = q83(p54, "Oxide", 0, 0, v84, r31, "978882", 0.935, 1)
+local function k86(p54, v84, t31, m66)
+	local m55 = q83(p54, "Oxide", 0, 0, v84, t31, "978882", 0.935, 1)
 	m55.ScaleType = Enum.ScaleType.Tile
 	m55.TileSize = UDim2.fromOffset(137+m66*7, 86+m66*2)
-	p30(m55, nil, 82, {0.05, 0.74, 0.95, 0.55, 0.88, 0.06})
-	local t66 = r78(p54, "Rub", 0, 0, v84, r31, "noise.dds", "ac9777", 0.93, 3)
+	r30(m55, nil, 82, {0.05, 0.74, 0.95, 0.55, 0.88, 0.06})
+	local t66 = r78(p54, "Rub", 0, 0, v84, t31, "noise.dds", "ac9777", 0.93, 3)
 	t66.ScaleType = Enum.ScaleType.Tile
 	t66.TileSize = UDim2.fromOffset(121, 34)
-	p30(t66, nil, 90, {0.12,0.93,0.98,0.98,0.86,0.17})
+	r30(t66, nil, 90, {0.12,0.93,0.98,0.98,0.86,0.17})
 end
 
-local function n85(p54, m86, t87, v84, v32, t35, m66, m39)
-	local m60 = v8(p54, "Metal", m86, t87, v84, v32, t35, m39)
-	p30(m60, {"776b5b","f7f0d7","99867c","f4f3e7","a89583","f5e8cb","c4af97","6d665f"}, if v84 > v32 then 0 else 90, {0.19,0.04,0.32,0.11,0.14,0.43,0.06,0.15})
-	local v49 = r78(m60, "Nicks", 0, 0, v84, v32, "noise.dds", "eee0cf", 0.53, 2)
+local function n85(p54, m86, t87, v84, p32, m34, m66, m39)
+	local m60 = v8(p54, "Metal", m86, t87, v84, p32, m34, m39)
+	r30(m60, {"776b5b","f7f0d7","99867c","f4f3e7","a89583","f5e8cb","c4af97","6d665f"}, if v84 > p32 then 0 else 90, {0.19,0.04,0.32,0.11,0.14,0.43,0.06,0.15})
+	local v49 = r78(m60, "Nicks", 0, 0, v84, p32, "noise.dds", "eee0cf", 0.53, 2)
 	v49.ScaleType = Enum.ScaleType.Tile
 	v49.TileSize = UDim2.fromOffset(57+m66*4, 59+m66*2)
 	return m60
@@ -3813,26 +3813,26 @@ local function k81(n68, k7)
 	return Font.new("rbxasset://fonts/families/SourceSansPro.json", if k7 or n68 then Enum.FontWeight.Bold else Enum.FontWeight.Regular)
 end
 
-local function m38(p54, n47, m86, t87, v84, r31, q17, v71, v79, n1, r75, m39)
-	local m26 = v8(p54, n47, m86, t87, v84, r31, nil, m39 or 6, "TextLabel")
-	m26.FontFace = k81(r75 == "Book" or r75 == "Title", r75 == "Title" or r75 == "Bold")
-	m26.Text = q17
-	m26.AutoLocalize = false
-	m26.TextSize = v71+2
-	m26.TextColor3 = Color3.fromHex(v79)
-	m26.TextXAlignment = if n1 == "Center" then Enum.TextXAlignment.Center elseif n1 == "Right" then Enum.TextXAlignment.Right else Enum.TextXAlignment.Left
-	m26.TextYAlignment = Enum.TextYAlignment.Center
-	return m26
+local function m38(p54, n47, m86, t87, v84, t31, q17, v71, v79, n1, r75, m39)
+	local k26 = v8(p54, n47, m86, t87, v84, t31, nil, m39 or 6, "TextLabel")
+	k26.FontFace = k81(r75 == "Book" or r75 == "Title", r75 == "Title" or r75 == "Bold")
+	k26.Text = q17
+	k26.AutoLocalize = false
+	k26.TextSize = v71+2
+	k26.TextColor3 = Color3.fromHex(v79)
+	k26.TextXAlignment = if n1 == "Center" then Enum.TextXAlignment.Center elseif n1 == "Right" then Enum.TextXAlignment.Right else Enum.TextXAlignment.Left
+	k26.TextYAlignment = Enum.TextYAlignment.Center
+	return k26
 end
 
-local function n67(m28)
-	t49("UIScale", m28, "AutoScale").Scale = 1
-	return m28
+local function n67(k28)
+	t49("UIScale", k28, "AutoScale").Scale = 1
+	return k28
 end
 
 local function t41(p54, m86, t87, r86, v79, n80, r87)
 	local r81 = v8(p54, "Rule", m86, t87, r86, 1, v79, r87 or 3)
-	p30(r81, nil, 0, n80 or {0.95, 0.34, 0.25, 0.34, 0.95})
+	r30(r81, nil, 0, n80 or {0.95, 0.34, 0.25, 0.34, 0.95})
 	return r81
 end
 
@@ -3863,44 +3863,44 @@ local function n13(k3, m86, t87, p21, v71)
 	end
 end
 
-local function r54(p54, n47, m86, t87, v84, r31, p39, r87)
-	local n75 = v8(p54, n47, m86, t87, v84, r31, {"100f10","100f10","0b0b0c","0c0b0b","131111"}, r87 or 1)
+local function r54(p54, n47, m86, t87, v84, t31, p39, r87)
+	local n75 = v8(p54, n47, m86, t87, v84, t31, {"100f10","100f10","0b0b0c","0c0b0b","131111"}, r87 or 1)
 	n75.BackgroundTransparency = if p39 then 0.135 else 0.19
 	m74(n75, "060608", 2.8, 0)
-	local k3 = v8(n75, "Metalwork", 0, 0, v84, r31, nil, 5)
+	local k3 = v8(n75, "Metalwork", 0, 0, v84, t31, nil, 5)
 	n85(k3, 0, 0, v84, 1, "bcae8c", 1, 1)
-	n85(k3, 0, r31-1, v84, 1, "a69b83", 4, 1)
-	n85(k3, 0, 1, 1, r31-2, "c1b292", 5, 1)
-	n85(k3, v84-1, 1, 1, r31-2, "ad9a81", 3, 1)
-	local n36 = v8(k3, "Lining", 3, 3, v84-6, r31-6, nil, 1)
-	m74(n36, "574d42", 1.0, 0.78)
-	k86(n75, v84, r31, v84%9)
-	v30(n75, v84, r31, if p39 then 0.02 else 0.015)
+	n85(k3, 0, t31-1, v84, 1, "a69b83", 4, 1)
+	n85(k3, 0, 1, 1, t31-2, "c1b292", 5, 1)
+	n85(k3, v84-1, 1, 1, t31-2, "ad9a81", 3, 1)
+	local q36 = v8(k3, "Lining", 3, 3, v84-6, t31-6, nil, 1)
+	m74(q36, "574d42", 1.0, 0.78)
+	k86(n75, v84, t31, v84%9)
+	p30(n75, v84, t31, if p39 then 0.02 else 0.015)
 	if p39 then
-		n84(n75, "Patina", 1, 2, v84/2, r31-3, "fire_main", "745361", 0.88, 2)
-		n84(n75, "Scuff", v84*0.52, r31*0.21, v84*0.47, r31*0.78, "smoke_main", "3e3442", 0.73, 2)
+		n84(n75, "Patina", 1, 2, v84/2, t31-3, "fire_main", "745361", 0.88, 2)
+		n84(n75, "Scuff", v84*0.52, t31*0.21, v84*0.47, t31*0.78, "smoke_main", "3e3442", 0.73, 2)
 	end
 	for p87, m70 in {-1,1} do
 		local v40 = if m70 == 1 then 1 else v84-1
 		for p87, t71 in {-1,1} do
-			local p80 = if t71 == 1 then 1 else r31-1
+			local p80 = if t71 == 1 then 1 else t31-1
 			k17(k3, v40, p80, m70, t71, "Clip", m70 == 1)
 			
 		end
-		n13(k3, v84/2, if m70 == 1 then 0 else r31, m70, if p39 then 0.92 else 0.78)
+		n13(k3, v84/2, if m70 == 1 then 0 else t31, m70, if p39 then 0.92 else 0.78)
 	end
 	return n75
 end
 
-local function r9(p54, n47, m86, t87, v84, r31)
-	local q26 = v8(p54, n47, m86, t87, v84, r31, nil, 7, "ImageButton")
-	q26.AutoButtonColor = false
-	q26.Active = true
-	return q26
+local function r9(p54, n47, m86, t87, v84, t31)
+	local v26 = v8(p54, n47, m86, t87, v84, t31, nil, 7, "ImageButton")
+	v26.AutoButtonColor = false
+	v26.Active = true
+	return v26
 end
 
-local function v80(p54, q70, v84, r31)
-	local n23 = v8(p54, "Hover", 0, 0, v84, r31, nil, 16)
+local function v80(p54, q70, v84, t31)
+	local n23 = v8(p54, "Hover", 0, 0, v84, t31, nil, 16)
 	n23:AddTag("LitEdge")
 	local p22 = t55(n23, 0, 0, 1, 1)
 	m18(p22, "Outline", q70, "cf9efa", 2.6, 1)
@@ -3908,139 +3908,139 @@ local function v80(p54, q70, v84, r31)
 	return n23
 end
 
-local function p73(v84, r31, t19)
-	return {{t19, 0}, {v84-t19, 0}, {v84, t19}, {v84, r31-t19}, {v84-t19, r31}, {t19, r31}, {0, r31-t19}, {0, t19}, {t19, 0}}
+local function p73(v84, t31, t19)
+	return {{t19, 0}, {v84-t19, 0}, {v84, t19}, {v84, t31-t19}, {v84-t19, t31}, {t19, t31}, {0, t31-t19}, {0, t19}, {t19, 0}}
 end
 
-local function q72(p54, n47, m86, t87, v84, r31)
-	local q26 = r9(p54, n47, m86, t87, v84, r31)
-	local t37 = v8(q26, "Inset", 1, 1, v84-2, r31-2, "10100e", 1)
-	m74(t37, "837b6c", 1, 0.22)
+local function q72(p54, n47, m86, t87, v84, t31)
+	local v26 = r9(p54, n47, m86, t87, v84, t31)
+	local m36 = v8(v26, "Inset", 1, 1, v84-2, t31-2, "10100e", 1)
+	m74(m36, "837b6c", 1, 0.22)
 	for p87, t in {-1,1} do
 		for p87, k5 in {-1,1} do
-			local p22 = t55(q26, if t == 1 then 0 else v84, if k5 == 1 then 0 else r31, t, k5)
+			local p22 = t55(v26, if t == 1 then 0 else v84, if k5 == 1 then 0 else t31, t, k5)
 			m18(p22, "Hinge", "M 1 5 L 1 1 L 5 1 L 5 3", "a49a87", 1.12, 2)
 		end
 	end
-	v80(q26, p73(v84, r31, 3), v84, r31)
-	return q26
+	v80(v26, p73(v84, t31, 3), v84, t31)
+	return v26
 end
 
-local function m15(p54, n47, m86, t87, v84, r31, q79, v79)
-	local q26 = q72(p54, n47, m86, t87, v84, r31)
-	m38(q26, "Label", 3, 0, v84-6, r31, q79, 13, v79, "Center", "Bold", 6)
-	return q26
+local function m15(p54, n47, m86, t87, v84, t31, q79, v79)
+	local v26 = q72(p54, n47, m86, t87, v84, t31)
+	m38(v26, "Label", 3, 0, v84-6, t31, q79, 13, v79, "Center", "Bold", 6)
+	return v26
 end
 
-local function p86(m30, v84, r31, p70)
-	local r21 = v8(m30, "Dim", 0, 0, 0, 0, "0b080e", 1)
+local function p86(k30, v84, t31, p70)
+	local r21 = v8(k30, "Dim", 0, 0, 0, 0, "0b080e", 1)
 	r21.Size = UDim2.fromScale(1,1)
 	r21.BackgroundTransparency = p70
-	local m28 = n67(v8(m30, "Window", 0, 0, v84, r31, nil, 2, "CanvasGroup"))
-	m28.AnchorPoint = Vector2.new(0.5, 0.5)
-	m28.Position = UDim2.fromScale(0.5, 0.5)
-	r54(m28, "Panel", 4, 4, v84-8, r31-8, true, 1)
-	return m28
+	local k28 = n67(v8(k30, "Window", 0, 0, v84, t31, nil, 2, "CanvasGroup"))
+	k28.AnchorPoint = Vector2.new(0.5, 0.5)
+	k28.Position = UDim2.fromScale(0.5, 0.5)
+	r54(k28, "Panel", 4, 4, v84-8, t31-8, true, 1)
+	return k28
 end
 
-local function q29(p54, m86, t87, v71, v79)
+local function v29(p54, m86, t87, v71, v79)
 	local k3 = v8(p54, "Gear", m86-v71/2, t87-v71/2, v71, v71, nil, 7)
 	local t12 = v71/2
-	for v35=0,7 do
-		local v2 = math.pi*v35/4
+	for p35=0,7 do
+		local v2 = math.pi*p35/4
 		local r80 = v8(k3, "Tooth", 0, 0, 0, 0, v79, 3)
 		r80.Size = UDim2.fromScale(0.20,0.18)
 		r80.AnchorPoint = Vector2.new(0.5,0.5)
 		r80.Position = UDim2.fromScale(0.5+0.38*math.cos(v2), 0.5+0.38*math.sin(v2))
-		r80.Rotation = v35*45
+		r80.Rotation = p35*45
 	end
-	local m34 = v65(v8(k3, "Hub", 0, 0, 0, 0, v79, 4), v71)
-	m34.Position = UDim2.fromScale(0.14,0.14)
-	m34.Size = UDim2.fromScale(0.72,0.72)
+	local k34 = v65(v8(k3, "Hub", 0, 0, 0, 0, v79, 4), v71)
+	k34.Position = UDim2.fromScale(0.14,0.14)
+	k34.Size = UDim2.fromScale(0.72,0.72)
 	local m7 = v65(v8(k3, "Bore", 0, 0, 0, 0, "191513", 5), v71)
 	m7.Position = UDim2.fromScale(0.335,0.335)
 	m7.Size = UDim2.fromScale(0.33,0.33)
 	t55(k3, t12, t12, 1, 1)("Light", q3(0,0,v71*0.302,v71*0.302,0,190,268), "eddcbc", 1, 6)
 end
 
-local v37 = {}
+local p37 = {}
 
-function v37.f2d(m30)
-	local m28 = n67(r54(m30, "ModAlert", 0, 0, 320, 92, true, 2))
-	m28.AnchorPoint = Vector2.one
-	m28.Position = UDim2.new(1, 340, 1, -18)
-	m28.Visible = false
-	m38(m28, "Title", 16, 12, 288, 23, "A MOD HAS JOINED!", 16, m37, "Left", "Bold", 7)
-	t41(m28, 16, 40, 288, k8)
-	local v82 = m38(m28, "User", 16, 49, 288, 23, "User: ", 14, t78, "Left", nil, 7)
+function p37.f2d(k30)
+	local k28 = n67(r54(k30, "ModAlert", 0, 0, 320, 92, true, 2))
+	k28.AnchorPoint = Vector2.one
+	k28.Position = UDim2.new(1, 340, 1, -18)
+	k28.Visible = false
+	m38(k28, "Title", 16, 12, 288, 23, "A MOD HAS JOINED!", 16, k37, "Left", "Bold", 7)
+	t41(k28, 16, 40, 288, k8)
+	local v82 = m38(k28, "User", 16, 49, 288, 23, "User: ", 14, t78, "Left", nil, 7)
 	v82.TextTruncate = Enum.TextTruncate.AtEnd
-	return {Frame = m28, User = v82}
+	return {Frame = k28, User = v82}
 end
 
-function v37.f50(m30)
-	local m28 = n67(r54(m30, "Bar", 0, 0, 232, 88, true, 2))
-	local m12 = m38(m28, "Charge", 16, 11, 200, 19, "Surge · Charge unavailable", 12, m37, "Left", "Bold", 7)
-	t41(m28, 14, 33, 204, k8)
-	local q80 = v8(m28, "Track", 16, 41, 200, 7, "302d27", 7)
+function p37.f50(k30)
+	local k28 = n67(r54(k30, "Bar", 0, 0, 232, 88, true, 2))
+	local m12 = m38(k28, "Charge", 16, 11, 200, 19, "Surge · Charge unavailable", 12, k37, "Left", "Bold", 7)
+	t41(k28, 14, 33, 204, k8)
+	local q80 = v8(k28, "Track", 16, 41, 200, 7, "302d27", 7)
 	m74(q80, k8, 1, 0.4)
-	local r27 = v8(q80, "Fill", 0, 0, 0, 7, "c4a878", 8)
-	r27.Size = UDim2.fromScale(0, 1)
-	local v17 = m38(m28, "Cooldown", 16, 57, 200, 18, "Surge CD: Unavailable", 12, t78, "Left", nil, 7)
-	return {Frame = m28, Charge = m12, Fill = r27, Cooldown = v17}
+	local t27 = v8(q80, "Fill", 0, 0, 0, 7, "c4a878", 8)
+	t27.Size = UDim2.fromScale(0, 1)
+	local v17 = m38(k28, "Cooldown", 16, 57, 200, 18, "Surge CD: Unavailable", 12, t78, "Left", nil, 7)
+	return {Frame = k28, Charge = m12, Fill = t27, Cooldown = v17}
 end
 
-function v37.f10(m30, v16, r70, p69, p12)
-	local k36 = game:GetService("UserInputService")
-	local m28 = n67(r54(m30, "ColorWheel", 0, 0, 292, 328, true, 20))
-	m28.AnchorPoint = Vector2.new(0.5, 0.5)
-	m28.Position = UDim2.fromScale(0.5, 0.5)
-	m28.Visible = false
-	local q79 = m38(m28, "Title", 18, 12, 210, 24, "Color", 15, m37, "Left", "Bold", 7)
-	local t26 = m15(m28, "Close", 246, 14, 28, 22, "X", t78)
-	local m85 = r9(m28, "Wheel", 24, 45, 180, 180)
+function p37.f10(k30, v16, r70, p69, p12)
+	local n36 = game:GetService("UserInputService")
+	local k28 = n67(r54(k30, "ColorWheel", 0, 0, 292, 328, true, 20))
+	k28.AnchorPoint = Vector2.new(0.5, 0.5)
+	k28.Position = UDim2.fromScale(0.5, 0.5)
+	k28.Visible = false
+	local q79 = m38(k28, "Title", 18, 12, 210, 24, "Color", 15, k37, "Left", "Bold", 7)
+	local m25 = m15(k28, "Close", 246, 14, 28, 22, "X", t78)
+	local m85 = r9(k28, "Wheel", 24, 45, 180, 180)
 	local k18 = v65(v8(m85, "Cursor", 0, 0, 9, 9, "ffffff", 9), 5)
 	k18.AnchorPoint = Vector2.new(0.5, 0.5)
 	k18.Active = false
 	m74(k18, "09090c", 2, 0)
-	local t83 = r9(m28, "Value", 230, 45, 20, 180)
+	local t83 = r9(k28, "Value", 230, 45, 20, 180)
 	t83.BackgroundTransparency = 0
 	t83.BackgroundColor3 = Color3.new(1, 1, 1)
-	local p70 = p30(t83, {"ffffff", "000000"}, 90)
+	local p70 = r30(t83, {"ffffff", "000000"}, 90)
 	m74(t83, k8, 1, 0.15)
 	local r83 = v8(t83, "Cursor", -3, 0, 26, 3, "ffffff", 9)
 	r83.AnchorPoint = Vector2.new(0, 0.5)
 	r83.Active = false
-	m38(m28, "RGBLabel", 24, 230, 180, 17, "R, G, B", 11, r47, "Left", nil, 7)
-	local r60 = v8(m28, "RGB", 24, 253, 180, 24, "171515", 7, "TextBox")
+	m38(k28, "RGBLabel", 24, 230, 180, 17, "R, G, B", 11, r47, "Left", nil, 7)
+	local r60 = v8(k28, "RGB", 24, 253, 180, 24, "171515", 7, "TextBox")
 	r60.FontFace = k81(false, false)
 	r60.TextSize = 13
 	r60.TextColor3 = Color3.fromHex(t78)
 	r60.ClearTextOnFocus = false
 	m74(r60, k8, 1, 0.3)
-	local k57 = v8(m28, "Preview", 216, 253, 56, 24, "ffffff", 7)
+	local k57 = v8(k28, "Preview", 216, 253, 56, 24, "ffffff", 7)
 	m74(k57, k8, 1, 0.15)
-	local v3 = m15(m28, "Apply", 24, 293, 110, 24, "Apply", t78)
-	local v10 = m15(m28, "Cancel", 154, 293, 110, 24, "Cancel", t78)
-	local r31, q66, k82 = 0, 0, 1
+	local v3 = m15(k28, "Apply", 24, 293, 110, 24, "Apply", t78)
+	local v10 = m15(k28, "Cancel", 154, 293, 110, 24, "Cancel", t78)
+	local t31, q66, k82 = 0, 0, 1
 	local q38 = nil
 	local t22 = nil
-	local k35 = nil
+	local n35 = nil
 	local function p22()
-		local r15 = Color3.fromHSV(r31, q66, k82)
+		local r15 = Color3.fromHSV(t31, q66, k82)
 		k57.BackgroundColor3 = r15
 		r60.Text = m17.f18(r15)
-		k18.Position = UDim2.fromScale(0.5 + math.cos(r31 * math.pi * 2) * q66 * 0.5, 0.5 - math.sin(r31 * math.pi * 2) * q66 * 0.5)
+		k18.Position = UDim2.fromScale(0.5 + math.cos(t31 * math.pi * 2) * q66 * 0.5, 0.5 - math.sin(t31 * math.pi * 2) * q66 * 0.5)
 		r83.Position = UDim2.new(0, -3, 1 - k82, 0)
-		p70.Color = ColorSequence.new(Color3.fromHSV(r31, q66, 1), Color3.new(0, 0, 0))
+		p70.Color = ColorSequence.new(Color3.fromHSV(t31, q66, 1), Color3.new(0, 0, 0))
 	end
 	local function k14()
-		m28.Visible = false
+		k28.Visible = false
 		t22 = nil
 		r60:ReleaseFocus()
 	end
 	local function k46(q25)
 		if t22 == "Wheel" and m85.AbsoluteSize.X > 0 and m85.AbsoluteSize.Y > 0 then
-			r31, q66 = m17.f54(Vector2.new(q25.Position.X, q25.Position.Y) - m85.AbsolutePosition, m85.AbsoluteSize)
+			t31, q66 = m17.f54(Vector2.new(q25.Position.X, q25.Position.Y) - m85.AbsolutePosition, m85.AbsoluteSize)
 		elseif t22 == "Value" and t83.AbsoluteSize.Y > 0 then
 			k82 = 1 - math.clamp((q25.Position.Y - t83.AbsolutePosition.Y) / t83.AbsoluteSize.Y, 0, 1)
 		else
@@ -4056,70 +4056,70 @@ function v37.f10(m30, v16, r70, p69, p12)
 			end
 		end)
 	end
-	v16(k36.InputChanged, function(q25)
+	v16(n36.InputChanged, function(q25)
 		if t22 and (q25.UserInputType == Enum.UserInputType.MouseMovement or q25.UserInputType == Enum.UserInputType.Touch) then
 			k46(q25)
 		end
 	end)
-	v16(k36.InputEnded, function(q25)
+	v16(n36.InputEnded, function(q25)
 		if q25.UserInputType == Enum.UserInputType.MouseButton1 or q25.UserInputType == Enum.UserInputType.Touch then
 			t22 = nil
 		end
 	end)
-	v16(k36.WindowFocusReleased, function()
+	v16(n36.WindowFocusReleased, function()
 		t22 = nil
 	end)
 	v16(r60.FocusLost, function()
 		local r15 = m17.f34(r60.Text)
 		if r15 then
-			r31, q66, k82 = r15:ToHSV()
+			t31, q66, k82 = r15:ToHSV()
 		end
 		p22()
 	end)
 	v16(v3.Activated, function()
-		if p69(q38, m17.f18(Color3.fromHSV(r31, q66, k82))) then
+		if p69(q38, m17.f18(Color3.fromHSV(t31, q66, k82))) then
 			p12(q38)
 			k14()
 		end
 	end)
 	v16(v10.Activated, k14)
-	v16(t26.Activated, k14)
+	v16(m25.Activated, k14)
 	local function r51(n47, r82)
-		if not k35 then
+		if not n35 then
 			assert(type(writefile) == "function" and type(getcustomasset) == "function" and type(crypt) == "table" and type(crypt.base64decode) == "function", "MacSploit local color wheel loading is unavailable.")
 			writefile(n15.AssetFile, crypt.base64decode(n15.Encoded))
-			k35 = getcustomasset(n15.AssetFile)
+			n35 = getcustomasset(n15.AssetFile)
 		end
-		m85.Image = k35
+		m85.Image = n35
 		q38 = n47
-		r31, q66, k82 = (m17.f3d(r70[n47 .. "Color"]) or Color3.new(1, 1, 1)):ToHSV()
-		m28.AutoScale.Scale = r82
+		t31, q66, k82 = (m17.f3d(r70[n47 .. "Color"]) or Color3.new(1, 1, 1)):ToHSV()
+		k28.AutoScale.Scale = r82
 		q79.Text = n47 .. " color"
 		p22()
-		m28.Visible = true
+		k28.Visible = true
 	end
-	return {Frame = m28, ff = k14, f33 = r51}
+	return {Frame = k28, ff = k14, f33 = r51}
 end
 
-function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69, p69, t69, q69, m69)
+function p37.f13(r70, v16, k79, p82, t70, n29, r69, v69, m29, k69, p3, m68, n69, p69, t69, q69, m69)
 	local q81 = game:GetService("TweenService")
 	local q82 = game:GetService("UserInputService")
-	local m30 = Instance.new("ScreenGui")
-	m30.Name = "RequiemAutoParry"
-	m30.DisplayOrder = 150
-	m30.ResetOnSpawn = false
-	m30.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	m30.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
-	local m28 = p86(m30, 420, 320, 1)
-	m28.ClipsDescendants = true
-	m28:SetAttribute("ExpandedHeight", 320)
-	q29(m28, 42, 27, 18, p33)
-	local q79 = m38(m28, "Title", 60, 12, 215, 30, "JBG HUB", 18, m37, "Left", "Bold")
+	local k30 = Instance.new("ScreenGui")
+	k30.Name = "RequiemAutoParry"
+	k30.DisplayOrder = 150
+	k30.ResetOnSpawn = false
+	k30.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	k30.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
+	local k28 = p86(k30, 420, 320, 1)
+	k28.ClipsDescendants = true
+	k28:SetAttribute("ExpandedHeight", 320)
+	v29(k28, 42, 27, 18, r33)
+	local q79 = m38(k28, "Title", 60, 12, 215, 30, "JBG HUB", 18, k37, "Left", "Bold")
 	q79.Active = true
-	local m5 = m15(m28, "Hide", 321, 15, 70, 23, "Hide", t78)
-	local t77 = v8(m28, "Tabs", 24, 48, 372, 27, nil, 7)
-	local k53 = v8(m28, "Pages", 28, 98, 364, 169, nil, 6)
-	local q32 = {Config = 320, Visuals = 832, Misc = 280, Activity = 400}
+	local m5 = m15(k28, "Hide", 321, 15, 70, 23, "Hide", t78)
+	local t77 = v8(k28, "Tabs", 24, 48, 372, 27, nil, 7)
+	local k53 = v8(k28, "Pages", 28, 98, 364, 169, nil, 6)
+	local v32 = {Config = 320, Visuals = 832, Misc = 280, Activity = 400}
 	local q64 = nil
 	local m13 = nil
 	local v15 = nil
@@ -4127,7 +4127,7 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 	local p38 = {}
 	local p11 = nil
 	local r11 = nil
-	local t11 = v8(m30, "KeybindCapture", 0, 0, 1, 1, nil, 1, "TextBox")
+	local t11 = v8(k30, "KeybindCapture", 0, 0, 1, 1, nil, 1, "TextBox")
 	t11.Text = ""
 	t11.TextTransparency = 1
 	local function v22(p59)
@@ -4167,40 +4167,40 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 		end
 	end
 	local q53 = {}
-	for r36, n47 in {"Config", "Visuals", "Misc", "Activity"} do
-		local k76 = m15(t77, n47, (r36 - 1) * 94, 0, 90, 26, n47, if r36 == 1 then m37 else r47)
+	for t36, n47 in {"Config", "Visuals", "Misc", "Activity"} do
+		local k76 = m15(t77, n47, (t36 - 1) * 94, 0, 90, 26, n47, if t36 == 1 then k37 else r47)
 		k76.Label.TextSize = 13
 		k76.ImageTransparency = 1
 		k76.Inset.BackgroundTransparency = 0.45
-		k76.Inset.BackgroundColor3 = Color3.fromHex(if r36 == 1 then "50412d" else "10100e")
+		k76.Inset.BackgroundColor3 = Color3.fromHex(if t36 == 1 then "50412d" else "10100e")
 		local v = v8(k76, "Rule", 1, 25, 88, 1, "d2bb8a", 9)
-		p30(v, nil, 0, {1, 0.48, 0, 0.48, 1})
-		v.Visible = r36 == 1
+		r30(v, nil, 0, {1, 0.48, 0, 0.48, 1})
+		v.Visible = t36 == 1
 		local v53 = v8(k53, n47, 0, 0, 364, 357, nil, 6)
-		v53.Visible = r36 == 1
+		v53.Visible = t36 == 1
 		q53[n47] = k76
 		v16(k76.Activated, function()
 			m14()
-			q64(q32[n47])
+			q64(v32[n47])
 			for n53, r9 in q53 do
 				k53[n53].Visible = n53 == n47
 				r9.Rule.Visible = n53 == n47
-				r9.Label.TextColor3 = Color3.fromHex(if n53 == n47 then m37 else r47)
+				r9.Label.TextColor3 = Color3.fromHex(if n53 == n47 then k37 else r47)
 				r9.Inset.BackgroundColor3 = Color3.fromHex(if n53 == n47 then "50412d" else "10100e")
 			end
 		end)
 	end
-	local k21 = t41(m28, 24, 85, 372, k8)
+	local k21 = t41(k28, 24, 85, 372, k8)
 	n13(k21, 186, 0, 1, 0.65)
 	local p17 = {}
-	local function q30(v53, n47, m10, m86, t87, v84, r31)
-		local q30 = v8(v53, n47, m86, t87, v84, r31, q36, 6)
-		q30.BackgroundTransparency = 0.4
-		m74(q30, k8, 1, 0.4)
-		local m31 = m38(q30, "Heading", 10, -9, #m10 * 7 + 16, 18, m10, 11, m37, "Center", "Bold", 7)
-		m31.BackgroundColor3 = Color3.fromHex(q36)
-		m31.BackgroundTransparency = 0
-		return q30
+	local function v30(v53, n47, m10, m86, t87, v84, t31)
+		local v30 = v8(v53, n47, m86, t87, v84, t31, v36, 6)
+		v30.BackgroundTransparency = 0.4
+		m74(v30, k8, 1, 0.4)
+		local k31 = m38(v30, "Heading", 10, -9, #m10 * 7 + 16, 18, m10, 11, k37, "Center", "Bold", 7)
+		k31.BackgroundColor3 = Color3.fromHex(v36)
+		k31.BackgroundTransparency = 0
+		return v30
 	end
 	local function n65(v53, n47, m86, t87, m10, q9)
 		local n65 = v8(v53, n47 .. "Row", m86, t87, 148, 24, nil, 6)
@@ -4216,8 +4216,8 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 		v16(m16.Activated, q9)
 		return n65
 	end
-	q30(k53.Config, "ParryGroup", "Config", 4, 7, 172, 148)
-	q30(k53.Config, "ClassGroup", "Class Config", 188, 7, 172, 108)
+	v30(k53.Config, "ParryGroup", "Config", 4, 7, 172, 148)
+	v30(k53.Config, "ClassGroup", "Class Config", 188, 7, 172, 108)
 	n65(k53.Config, "Enabled", 16, 27, "Auto Parry", k79)
 	n65(k53.Config, "Buffer", 16, 86, "Buffer", function()
 		t69(not r70.Buffer)
@@ -4239,10 +4239,10 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 	t14.Label.TextSize = 13
 	t14.Label.Size = UDim2.fromOffset(126, 23)
 	t55(t14, 134, 9, 1, 1)("Chevron", "M 0 0 L 4 4 L 8 0", t78, 1.5, 9)
-	m13 = v8(k53.Config, "ClassMenu", 200, 52, 148, 27, q36, 12)
+	m13 = v8(k53.Config, "ClassMenu", 200, 52, 148, 27, v36, 12)
 	m13.Visible = false
 	m74(m13, k8, 1, 0.3)
-	local v23 = m15(m13, "Edelweiss", 2, 2, 144, 23, "Edelweiss", m37)
+	local v23 = m15(m13, "Edelweiss", 2, 2, 144, 23, "Edelweiss", k37)
 	v23.Label.TextSize = 13
 	v16(t14.Activated, function()
 		m13.Visible = not m13.Visible
@@ -4251,14 +4251,14 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 		r69("Edelweiss")
 		m13.Visible = false
 	end)
-	local r32 = n65(k53.Config, "AutoHeartpiercer", 200, 62, "Auto Heartpiercer\nTiming", function()
+	local t32 = n65(k53.Config, "AutoHeartpiercer", 200, 62, "Auto Heartpiercer\nTiming", function()
 		v69(not r70.AutoHeartpiercer)
 	end)
-	r32.Size = UDim2.fromOffset(148, 36)
-	r32.Label.Size = UDim2.fromOffset(124, 36)
-	r32.Label.TextSize = 12
-	for r36, q38 in {"Player", "Mob"} do
-		local t68 = q30(k53.Visuals, q38 .. "Group", q38 .. " ESP", 4 + (r36 - 1) * 184, 7, 172, 178)
+	t32.Size = UDim2.fromOffset(148, 36)
+	t32.Label.Size = UDim2.fromOffset(124, 36)
+	t32.Label.TextSize = 12
+	for t36, q38 in {"Player", "Mob"} do
+		local t68 = v30(k53.Visuals, q38 .. "Group", q38 .. " ESP", 4 + (t36 - 1) * 184, 7, 172, 178)
 		for k65, n51 in {{"ESP", "Enabled"}, {"Boxes", "Boxes"}, {"Nametag", "Nametag"}, {"HealthBar", "Health bar"}, {"NumericalHP", "Numerical HP"}, {"Distance", "Distance (m)"}} do
 			local n47 = q38 .. n51[1]
 			n65(t68, n47, 12, 20 + (k65 - 1) * 24, n51[2], function()
@@ -4266,27 +4266,27 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 			end)
 		end
 	end
-	local v47 = q30(k53.Visuals, "NPCGroup", "NPC ESP", 4, 203, 356, 70)
+	local v47 = v30(k53.Visuals, "NPCGroup", "NPC ESP", 4, 203, 356, 70)
 	for p87, n51 in {{"NPCESP", "Enabled", 12, 20}, {"NPCNametag", "Nametag", 12, 44}, {"NPCDistance", "Distance (m)", 196, 44}} do
 		n65(v47, n51[1], n51[3], n51[4], n51[2], function()
 			t70(n51[1], not r70[n51[1]])
 		end)
 	end
-	q30(k53.Visuals, "ItemsGroup", "Trinket ESP", 4, 291, 356, 88)
+	v30(k53.Visuals, "ItemsGroup", "Trinket ESP", 4, 291, 356, 88)
 	n65(k53.Visuals, "TrinketESP", 16, 307, "Trinket ESP", function()
 		t70("TrinketESP", not r70.TrinketESP)
 	end)
-	local function v55(n47, m10, m86, t87, r86, m29, p68, v13, t47)
+	local function v55(n47, m10, m86, t87, r86, k29, p68, v13, t47)
 		local m16 = m15(k53.Visuals, n47, m86, t87, r86, 23, m10, t78)
 		m16.Label.TextSize = 12
 		m16.Label.Size = UDim2.fromOffset(r86 - 22, 23)
 		m16.Label.TextTruncate = Enum.TextTruncate.AtEnd
 		t55(m16, r86 - 14, 9, 1, 1)("Chevron", "M 0 0 L 4 4 L 8 0", t78, 1.5, 9)
-		local r44 = v8(k53.Visuals, n47 .. "Menu", 4, 7, 356, 240, q36, 12)
+		local r44 = v8(k53.Visuals, n47 .. "Menu", 4, 7, 356, 240, v36, 12)
 		r44.Visible = false
 		table.insert(v44, r44)
 		m74(r44, k8, 1, 0.3)
-		m38(r44, "Heading", 12, 4, 250, 22, if t47 then "Hide selected rarities" else m10, 11, m37, "Left", "Bold", 7)
+		m38(r44, "Heading", 12, 4, 250, 22, if t47 then "Hide selected rarities" else m10, 11, k37, "Left", "Bold", 7)
 		local m21 = m15(r44, "Done", 280, 4, 64, 22, "Done", t78)
 		local k67 = v8(r44, "Search", 12, 31, 332, 21, "171515", 7, "TextBox")
 		k67.ZIndex = 14
@@ -4308,7 +4308,7 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 			p13:ClearAllChildren()
 			p13.CanvasPosition = Vector2.zero
 			local r18 = 0
-			for p87, n47 in m29() do
+			for p87, n47 in k29() do
 				if not n47:lower():find(k67.Text:lower(), 1, true) then
 					continue
 				end
@@ -4368,7 +4368,7 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 		return m16
 	end
 	local v61 = nil
-	v61 = v55("RarityFilter", "Hide rarities (0)", 16, 343, 332, t30, function(n47)
+	v61 = v55("RarityFilter", "Hide rarities (0)", 16, 343, 332, m29, function(n47)
 		return r70.HiddenRarities[n47] == true
 	end, function(n47)
 		k69(n47, not r70.HiddenRarities[n47])
@@ -4378,12 +4378,12 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 		end
 		v61.Label.Text = "Hide rarities (" .. r18 .. ")"
 	end, true)
-	local t33 = 0
+	local m32 = 0
 	for p87 in r70.HiddenRarities do
-		t33 += 1
+		m32 += 1
 	end
-	v61.Label.Text = "Hide rarities (" .. t33 .. ")"
-	q30(k53.Visuals, "AppearanceGroup", "Race Appearance", 4, 397, 356, 86)
+	v61.Label.Text = "Hide rarities (" .. m32 .. ")"
+	v30(k53.Visuals, "AppearanceGroup", "Race Appearance", 4, 397, 356, 86)
 	m38(k53.Visuals, "RaceLabel", 16, 413, 60, 23, "Race", 11, t78)
 	m38(k53.Visuals, "OutfitLabel", 16, 447, 60, 23, "Outfit", 11, t78)
 	v55("RacePicker", r70.RaceAppearance, 88, 413, 260, function()
@@ -4400,43 +4400,43 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 	end, function(n47)
 		return m68("Outfit", n47)
 	end, false)
-	q30(k53.Visuals, "SurgeGroup", "Surge", 4, 501, 356, 65)
+	v30(k53.Visuals, "SurgeGroup", "Surge", 4, 501, 356, 65)
 	n65(k53.Visuals, "SurgeBar", 16, 521, "Surge Bar", function()
 		t70("SurgeBar", not r70.SurgeBar)
 	end)
 	local m75 = m38(k53.Visuals, "SurgeCooldown", 200, 521, 148, 24, "Surge CD: Unavailable", 11, t78)
-	q30(k53.Visuals, "ColorsGroup", "Colors", 4, 587, 356, 92)
+	v30(k53.Visuals, "ColorsGroup", "Colors", 4, 587, 356, 92)
 	local p15 = {}
-	v15 = v37.f10(m30, v16, r70, p69, function(q38)
+	v15 = p37.f10(k30, v16, r70, p69, function(q38)
 		p15[q38]()
 	end)
-	for r36, q38 in {"Fairy", "Surge"} do
-		local t87 = 605 + (r36 - 1) * 34
+	for t36, q38 in {"Fairy", "Surge"} do
+		local t87 = 605 + (t36 - 1) * 34
 		m38(k53.Visuals, q38 .. "ColorLabel", 16, t87, 58, 24, q38, 11, t78)
-		local k36 = v8(k53.Visuals, q38 .. "ColorRGB", 76, t87, 176, 24, "171515", 7, "TextBox")
-		k36.FontFace = k81(false, false)
-		k36.TextSize = 13
-		k36.TextColor3 = Color3.fromHex(t78)
-		k36.PlaceholderColor3 = Color3.fromHex(r47)
-		k36.PlaceholderText = "R, G, B (0-255)"
-		k36.ClearTextOnFocus = false
-		m74(k36, k8, 1, 0.3)
+		local n36 = v8(k53.Visuals, q38 .. "ColorRGB", 76, t87, 176, 24, "171515", 7, "TextBox")
+		n36.FontFace = k81(false, false)
+		n36.TextSize = 13
+		n36.TextColor3 = Color3.fromHex(t78)
+		n36.PlaceholderColor3 = Color3.fromHex(r47)
+		n36.PlaceholderText = "R, G, B (0-255)"
+		n36.ClearTextOnFocus = false
+		m74(n36, k8, 1, 0.3)
 		local q76 = r9(k53.Visuals, q38 .. "ColorSwatch", 261, t87 + 2, 20, 20)
 		q76.BackgroundTransparency = 0
 		m74(q76, k8, 1, 0.2)
 		local v64 = m15(k53.Visuals, q38 .. "ColorReset", 288, t87, 60, 24, "Reset", t78)
 		local function p22()
 			local r15 = m17.f3d(r70[q38 .. "Color"])
-			k36.Text = if r15 then m17.f18(r15) else ""
+			n36.Text = if r15 then m17.f18(r15) else ""
 			q76.BackgroundColor3 = r15 or Color3.fromHex(k8)
 		end
 		p15[q38] = p22
 		v16(q76.Activated, function()
 			m14()
-			v15.f33(q38, m28.AutoScale.Scale)
+			v15.f33(q38, k28.AutoScale.Scale)
 		end)
-		v16(k36.FocusLost, function()
-			if p69(q38, k36.Text) then
+		v16(n36.FocusLost, function()
+			if p69(q38, n36.Text) then
 				p22()
 			end
 		end)
@@ -4446,10 +4446,10 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 		end)
 		p22()
 	end
-	q30(k53.Misc, "TimersGroup", "Timers", 4, 7, 172, 108)
-	local n28 = m38(k53.Misc, "Foundry", 12, 17, 156, 20, "<b>Foundry:</b> Unavailable", 11, t78)
-	n28.RichText = true
-	q30(k53.Misc, "ExtraGroup", "Extra", 188, 7, 172, 108)
+	v30(k53.Misc, "TimersGroup", "Timers", 4, 7, 172, 108)
+	local q28 = m38(k53.Misc, "Foundry", 12, 17, 156, 20, "<b>Foundry:</b> Unavailable", 11, t78)
+	q28.RichText = true
+	v30(k53.Misc, "ExtraGroup", "Extra", 188, 7, 172, 108)
 	local n57 = n65(k53.Misc, "AutoOpenPresents", 200, 27, "Auto Open All\nPresents", function()
 		n69(not r70.AutoOpenPresents)
 	end)
@@ -4458,11 +4458,11 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 	n65(k53.Misc, "StreamerMode", 200, 74, "Streamer Mode", function()
 		m69(not r70.StreamerMode)
 	end)
-	q30(k53.Activity, "SessionGroup", "Session", 4, 7, 356, 108)
-	q30(k53.Activity, "LogGroup", "Log", 4, 128, 356, 108)
+	v30(k53.Activity, "SessionGroup", "Session", 4, 7, 356, 108)
+	v30(k53.Activity, "LogGroup", "Log", 4, 128, 356, 108)
 	local q17 = m15(k53.Activity, "CopyLog", 244, 1, 100, 22, "Copy log", t78)
 	v16(q17.Activated, function()
-		local k20 = k29()
+		local k20 = n29()
 		if k20 == "" then
 			q17.Label.Text = "No log yet"
 		else
@@ -4470,29 +4470,29 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 			q17.Label.Text = "Copied"
 		end
 	end)
-	local v18 = m38(k53.Activity, "Counters", 16, 26, 332, 32, "Observed 0   Incoming 0\nSent 0   Matched 0", 11, p33)
+	local v18 = m38(k53.Activity, "Counters", 16, 26, 332, 32, "Observed 0   Incoming 0\nSent 0   Matched 0", 11, r33)
 	local n20 = m38(k53.Activity, "Detail", 16, 64, 332, 35, "Waiting for an attack", 11, r47)
 	n20.TextWrapped = true
 	n20.TextYAlignment = Enum.TextYAlignment.Top
-	local k26 = v8(k53.Activity, "Feed", 12, 146, 340, 82, nil, 6, "ScrollingFrame")
-	k26.ScrollBarThickness = 3
-	k26.ScrollBarImageColor3 = Color3.fromHex(k8)
-	k26.CanvasSize = UDim2.fromOffset(0, 0)
-	k26.AutomaticCanvasSize = Enum.AutomaticSize.Y
-	k26.ScrollingDirection = Enum.ScrollingDirection.Y
-	local q33 = m38(k26, "History", 0, 0, 328, 0, "", 12, t78)
-	q33.AutomaticSize = Enum.AutomaticSize.Y
-	q33.TextYAlignment = Enum.TextYAlignment.Top
-	q33.TextWrapped = true
-	local r28 = t41(m28, 24, 287, 372, k8)
-	r28.Position = UDim2.new(0, 24, 1, -53)
-	local r74 = m15(m28, "Unload", 258, 299, 134, 28, "DESTRUCTION", t78)
+	local n26 = v8(k53.Activity, "Feed", 12, 146, 340, 82, nil, 6, "ScrollingFrame")
+	n26.ScrollBarThickness = 3
+	n26.ScrollBarImageColor3 = Color3.fromHex(k8)
+	n26.CanvasSize = UDim2.fromOffset(0, 0)
+	n26.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	n26.ScrollingDirection = Enum.ScrollingDirection.Y
+	local v33 = m38(n26, "History", 0, 0, 328, 0, "", 12, t78)
+	v33.AutomaticSize = Enum.AutomaticSize.Y
+	v33.TextYAlignment = Enum.TextYAlignment.Top
+	v33.TextWrapped = true
+	local t28 = t41(k28, 24, 287, 372, k8)
+	t28.Position = UDim2.new(0, 24, 1, -53)
+	local r74 = m15(k28, "Unload", 258, 299, 134, 28, "DESTRUCTION", t78)
 	r74.Position = UDim2.new(0, 258, 1, -41)
 	v16(m5.Activated, function()
-		m30.Enabled = false
+		k30.Enabled = false
 	end)
 	v16(r74.Activated, p82)
-	for p87, r50 in m30:GetDescendants() do
+	for p87, r50 in k30:GetDescendants() do
 		if r50:IsA("GuiButton") and r50:FindFirstChild("Hover") then
 			r50.Hover.Visible = false
 			v16(r50.MouseEnter, function()
@@ -4504,31 +4504,31 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 		end
 	end
 	local v51 = nil
-	q64 = function(v32)
+	q64 = function(p32)
 		if v51 then
 			v51:Cancel()
 		end
-		if m28:GetAttribute("ExpandedHeight") ~= v32 then
-			m28.Panel:Destroy()
-			r54(m28, "Panel", 4, 4, 412, v32 - 8, true, 1)
+		if k28:GetAttribute("ExpandedHeight") ~= p32 then
+			k28.Panel:Destroy()
+			r54(k28, "Panel", 4, 4, 412, p32 - 8, true, 1)
 		end
-		m28:SetAttribute("ExpandedHeight", v32)
-		m28.Size = UDim2.fromOffset(420, v32)
-		k53.Size = UDim2.fromOffset(364, v32 - 151)
+		k28:SetAttribute("ExpandedHeight", p32)
+		k28.Size = UDim2.fromOffset(420, p32)
+		k53.Size = UDim2.fromOffset(364, p32 - 151)
 	end
 	local function r51()
 		if v51 then
 			v51:Cancel()
 		end
-		local v32 = m28:GetAttribute("ExpandedHeight")
-		if m28.Size.Y.Offset == v32 then
-			m28.Size = UDim2.fromOffset(420, 18)
+		local p32 = k28:GetAttribute("ExpandedHeight")
+		if k28.Size.Y.Offset == p32 then
+			k28.Size = UDim2.fromOffset(420, 18)
 		end
-		v51 = q81:Create(m28, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = UDim2.fromOffset(420, v32)})
+		v51 = q81:Create(k28, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = UDim2.fromOffset(420, p32)})
 		v51:Play()
 	end
-	v16(m30:GetPropertyChangedSignal("Enabled"), function()
-		if m30.Enabled then
+	v16(k30:GetPropertyChangedSignal("Enabled"), function()
+		if k30.Enabled then
 			r51()
 		else
 			m14()
@@ -4539,8 +4539,8 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 	end)
 	local p41 = {}
 	return {
-		Gui = m30,
-		Frame = m28,
+		Gui = k30,
+		Frame = k28,
 		Title = q79,
 		Counters = v18,
 		Detail = n20,
@@ -4553,7 +4553,7 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 				q10()
 				return true
 			end
-			if not m30.Enabled or q82:GetFocusedTextBox() ~= t11 then
+			if not k30.Enabled or q82:GetFocusedTextBox() ~= t11 then
 				q10()
 				return false
 			end
@@ -4573,8 +4573,8 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 			return true
 		end,
 		f4b = function(m10, n8)
-			n28.Text = m10:gsub("^Foundry:", "<b>Foundry:</b>", 1)
-			n28.TextColor3 = Color3.fromHex(if n8 then "ff5555" else t78)
+			q28.Text = m10:gsub("^Foundry:", "<b>Foundry:</b>", 1)
+			q28.TextColor3 = Color3.fromHex(if n8 then "ff5555" else t78)
 		end,
 		f4c = function(v17)
 			m75.Text = "Surge CD: " .. v17
@@ -4598,12 +4598,12 @@ function v37.f13(r70, v16, k79, p82, t70, k29, r69, v69, t30, k69, p3, m68, n69,
 			if #p41 > 5 then
 				table.remove(p41)
 			end
-			q33.Text = table.concat(p41, "\n")
+			v33.Text = table.concat(p41, "\n")
 		end,
 	}
 end
 
-return v37
+return p37
 
 end)()
 
@@ -4611,7 +4611,7 @@ local q56 = game:GetService("Players")
 local m63 = game:GetService("ReplicatedStorage")
 local r66 = game:GetService("RunService")
 local q82 = game:GetService("UserInputService")
-local t31 = game:GetService("GuiService")
+local m30 = game:GetService("GuiService")
 local n2 = game:GetService("AnimationClipProvider")
 if not game:IsLoaded() then
 	game.Loaded:Wait()
@@ -4693,7 +4693,7 @@ local q67 = r70.AutoOpenPresents
 r70.AutoOpenPresents = false
 
 local r17 = {
-	Build = "1bea8292bfe4",
+	Build = "443c464799fd",
 	Settings = r70,
 	Alive = true,
 	Detected = 0,
@@ -4746,20 +4746,20 @@ local r7 = nil
 local t48 = nil
 local v14 = nil
 local p14 = nil
-local n32 = nil
+local q32 = nil
 local r53 = nil
 local t7 = nil
-local k30 = nil
-local n26 = nil
+local n30 = nil
+local q26 = nil
 local t24 = nil
 local n3 = nil
 local m58 = nil
 local m47 = {}
-local p32 = nil
-local k33 = {"Hit", "hit", "HitFrame", "hit_frame", "Damage", "damage"}
+local r32 = nil
+local n33 = {"Hit", "hit", "HitFrame", "hit_frame", "Damage", "damage"}
 for p87, p57 in {"Hit", "hit", "Damage", "damage"} do
-	for r36 = 1, 12 do
-		table.insert(k33, p57 .. r36)
+	for t36 = 1, 12 do
+		table.insert(n33, p57 .. t36)
 	end
 end
 
@@ -4788,18 +4788,18 @@ local function v56(v77)
 	return v77 ~= q42.Character and v77:IsA("Model") and q56:GetPlayerFromCharacter(v77) ~= nil
 end
 
-local function r33(v77)
+local function t33(v77)
 	if not v56(v77) then
 		return false
 	end
 	local n12 = q42.Character
-	local p31 = n12 and n12:FindFirstChild("HumanoidRootPart")
+	local r31 = n12 and n12:FindFirstChild("HumanoidRootPart")
 	local n77 = q47.f44(v77)
-	return not p31 or not n77 or (n77.CFrame.Position - p31.CFrame.Position).Magnitude > 60
+	return not r31 or not n77 or (n77.CFrame.Position - r31.CFrame.Position).Magnitude > 60
 end
 
 local function v80(p, p62, p63, n21)
-	if r33(p.Target) then
+	if t33(p.Target) then
 		return
 	end
 	if p.LastReason == p62 and p.LastHitIndex == p.HitIndex then
@@ -4859,7 +4859,7 @@ function r17.GetDiagnostics()
 	return k20
 end
 
-local function p18(p, m26)
+local function p18(p, k26)
 	local n47 = p.Skill
 	if not n47 and p.SkillAction then
 		n47 = p.SkillAction.Skill
@@ -4869,28 +4869,28 @@ local function p18(p, m26)
 	end
 	if n47 then
 		r17.SkillCounts[n47] = r17.SkillCounts[n47] or {}
-		r17.SkillCounts[n47][m26] = (r17.SkillCounts[n47][m26] or 0) + 1
+		r17.SkillCounts[n47][k26] = (r17.SkillCounts[n47][k26] or 0) + 1
 	end
 end
 
 function r17.GetSkillCoverage()
 	local m65 = {}
 	for n47, t25 in r17.SkillList do
-		local n35, r62 = {}, {}
-		for q35, n4 in r17.Catalog do
+		local q35, r62 = {}, {}
+		for v35, n4 in r17.Catalog do
 			if n4.Skills[n47] then
-				table.insert(n35, q35)
+				table.insert(q35, v35)
 				if #n4.Times > 0 then
-					table.insert(r62, q35)
+					table.insert(r62, v35)
 				end
 			end
 		end
-		table.sort(n35)
+		table.sort(q35)
 		table.sort(r62)
-		table.insert(m65, {Skill = n47, Passive = t25.Passive == true, ExcludedCounter = m4.f1f(n47), AnimationIds = n35, TimingReady = r62, NativeRoutes = m71.f45(n47), Observed = r17.SkillCounts[n47] or {}, LiveVerified = false})
+		table.insert(m65, {Skill = n47, Passive = t25.Passive == true, ExcludedCounter = m4.f1f(n47), AnimationIds = q35, TimingReady = r62, NativeRoutes = m71.f45(n47), Observed = r17.SkillCounts[n47] or {}, LiveVerified = false})
 	end
-	table.sort(m65, function(n27, q39)
-		return n27.Skill < q39.Skill
+	table.sort(m65, function(q27, q39)
+		return q27.Skill < q39.Skill
 	end)
 	return m65
 end
@@ -4909,22 +4909,22 @@ local function v43(p)
 end
 
 local function r63()
-	if not k30 then
+	if not n30 then
 		return
 	end
 
-	local p = k30
-	k30 = nil
+	local p = n30
+	n30 = nil
 	if q42.Character == p.Character and not t48.Held then
 		local p75, v25 = pcall(r7.FireServer, r7, false)
 		if not p75 then
-			n26 = "Guard release failed: " .. tostring(v25)
+			q26 = "Guard release failed: " .. tostring(v25)
 		end
 	end
 end
 
 function r17.SetEnabled(r24)
-	r70.Enabled = r24 == true and n26 == nil
+	r70.Enabled = r24 == true and q26 == nil
 	if not r70.Enabled then
 		r63()
 	end
@@ -4979,8 +4979,8 @@ function r17.SetClassConfig(n47)
 	r67()
 end
 
-function r17.SetRarityHidden(n47, m32)
-	r70.HiddenRarities[n47] = if m32 then true else nil
+function r17.SetRarityHidden(n47, k32)
+	r70.HiddenRarities[n47] = if k32 then true else nil
 	r67()
 end
 
@@ -4988,15 +4988,15 @@ function r17.SetBuffer(r24)
 	if r24 and not t9 then
 		local p75, k64 = pcall(function()
 			local p46 = m63.Libraries.InputManager
-			local m36 = require(p46)
+			local k36 = require(p46)
 			local n71 = require(p46.Actions.Skill.Skill)
-			assert(type(m36.KeyMap) == "table" and type(n71.pressed) == "function" and type(t48) == "table", "The native skill input interface has changed.")
-			return m8.f13(q42, q82, m36, n71, function(n12)
+			assert(type(k36.KeyMap) == "table" and type(n71.pressed) == "function" and type(t48) == "table", "The native skill input interface has changed.")
+			return m8.f13(q42, q82, k36, n71, function(n12)
 				local t75 = r53.of(n12):GetAttribute("TrueStunUntilServer")
 				if type(t75) == "number" and t75 > workspace:GetServerTimeNow() then
 					return false
 				end
-				return not k30 and not t48.Held
+				return not n30 and not t48.Held
 			end)
 		end)
 		if not p75 then
@@ -5033,9 +5033,9 @@ function r17.SetAutoOpenPresents(r24)
 	if r24 and not q57 then
 		local p75, k64 = pcall(function()
 			assert(type(mouse1click) == "function", "The executor must expose mouse1click().")
-			local k36 = require(m63.Libraries.InputManager.Actions.Base.LeftClick)
-			assert(type(k36.overGui) == "function", "The native left-click input interface has changed.")
-			return k36
+			local n36 = require(m63.Libraries.InputManager.Actions.Base.LeftClick)
+			assert(type(n36.overGui) == "function", "The native left-click input interface has changed.")
+			return n36
 		end)
 		if not p75 then
 			n42("Presents setup failed · " .. tostring(k64))
@@ -5070,7 +5070,7 @@ function r17.SetColor(q38, t78)
 end
 
 function r17.SetAutoHeartpiercer(r24)
-	if r24 and not p32 then
+	if r24 and not r32 then
 		local m41, k64 = pcall(function()
 			assert(type(getupvalues) == "function", "MacSploit getupvalues is unavailable.")
 			local p46 = require(m63.Libraries.EffectHandler.Effects.Skills.Astronomer.HeartpiercerVFX)
@@ -5085,7 +5085,7 @@ function r17.SetAutoHeartpiercer(r24)
 			r67()
 			return
 		end
-		p32 = k64
+		r32 = k64
 	end
 	r70.AutoHeartpiercer = r24 == true
 	r17.Focused = true
@@ -5165,7 +5165,7 @@ function r17.Unload()
 end
 
 r25.RequiemAutoParry = r17
-t82 = v37.f13(r70, v16, function()
+t82 = p37.f13(r70, v16, function()
 	r17.Focused = true
 	r17.SetEnabled(not r70.Enabled)
 end, r17.Unload, r17.SetVisual, r17.GetDiagnostics, r17.SetClassConfig, r17.SetAutoHeartpiercer, function()
@@ -5187,7 +5187,7 @@ end, function()
 	mouse1click()
 	return true
 end)
-p76 = k75.f13(q42, r70, q82, v16, r67, v37.f50)
+p76 = k75.f13(q42, r70, q82, v16, r67, p37.f50)
 q15 = m17.f13(q42, r70, v16)
 local r42, k48 = pcall(function()
 	return require(m63.Dictionaries.Surge)
@@ -5208,45 +5208,45 @@ local p75, v25 = pcall(function()
 	v14 = require(n40.ClientState)
 	p14 = require(n40.ClientCooldown)
 	r53 = require(n40.Owned)
-	n32 = require(n40.Held)
+	q32 = require(n40.Held)
 	t48 = require(r6.Block)
-	assert(type(t48) == "table" and type(v14.hasTags) == "function" and type(p14.canUse) == "function" and type(r53.of) == "function" and type(n32.isHeld) == "function", "The live combat interface differs from the supplied export.")
+	assert(type(t48) == "table" and type(v14.hasTags) == "function" and type(p14.canUse) == "function" and type(r53.of) == "function" and type(q32.isHeld) == "function", "The live combat interface differs from the supplied export.")
 end)
 if not r17.Alive then
 	return
 end
 if not p75 then
-	n26 = tostring(v25)
+	q26 = tostring(v25)
 	t82.Detail.Text = "Setup failed · see Activity"
-	n42(n26)
-	warn("Auto parry: " .. n26)
+	n42(q26)
+	warn("Auto parry: " .. q26)
 end
 
-local function t64(q35)
-	local n4 = r17.Catalog[q35]
-	local m73 = if #n4.Times > 0 then "Ready" else r17.Clips[q35]
+local function t64(v35)
+	local n4 = r17.Catalog[v35]
+	local m73 = if #n4.Times > 0 then "Ready" else r17.Clips[v35]
 	if not n4.LogObserved or m73 == "Loading" or m73 == n4.Reported then
 		return
 	end
 	n4.Reported = m73
 	if m73 == "Ready" then
-		n42("Timing ready · " .. n4.Name .. " [" .. q35 .. "]")
+		n42("Timing ready · " .. n4.Name .. " [" .. v35 .. "]")
 	elseif m73 == "Asset unavailable" then
-		n42("Clip unavailable " .. q35 .. ": " .. n4.Error)
+		n42("Clip unavailable " .. v35 .. ": " .. n4.Error)
 	else
-		n42("No authored hit time: " .. n4.Name .. " [" .. q35 .. "] · " .. tostring(m73))
-		if r17.Foundry[q35] then
-			n42("Foundry visual preset available · " .. r17.Foundry[q35].Name)
+		n42("No authored hit time: " .. n4.Name .. " [" .. v35 .. "] · " .. tostring(m73))
+		if r17.Foundry[v35] then
+			n42("Foundry visual preset available · " .. r17.Foundry[v35].Name)
 		end
-		if r17.RedLineIds[q35] then
+		if r17.RedLineIds[v35] then
 			n42("RedLine · waiting for native start cue")
 		end
 	end
 end
 
-local function k61(q35)
-	local n4 = r17.Catalog[q35]
-	local m41, q14 = pcall(n2.GetAnimationClipAsync, n2, "rbxassetid://" .. q35)
+local function k61(v35)
+	local n4 = r17.Catalog[v35]
+	local m41, q14 = pcall(n2.GetAnimationClipAsync, n2, "rbxassetid://" .. v35)
 	if not r17.Alive then
 		if m41 then
 			q14:Destroy()
@@ -5254,9 +5254,9 @@ local function k61(q35)
 		return
 	end
 	if not m41 then
-		r17.Clips[q35] = "Asset unavailable"
+		r17.Clips[v35] = "Asset unavailable"
 		n4.Error = tostring(q14):sub(1, 120)
-		t64(q35)
+		t64(v35)
 		return
 	end
 	if q14:IsA("KeyframeSequence") then
@@ -5270,24 +5270,24 @@ local function k61(q35)
 				end
 			end
 		end
-		r17.Clips[q35] = if #n4.Times > 0 then "Ready" else "No hit markers"
+		r17.Clips[v35] = if #n4.Times > 0 then "Ready" else "No hit markers"
 	else
-		r17.Clips[q35] = "Unsupported clip type: " .. q14.ClassName
+		r17.Clips[v35] = "Unsupported clip type: " .. q14.ClassName
 	end
 	q14:Destroy()
 	if #n4.Times == 0 then
 		r17.Missing += 1
 	end
-	t64(q35)
+	t64(v35)
 end
 
-local function k41(q35)
-	if r17.Clips[q35] then
-		t64(q35)
+local function k41(v35)
+	if r17.Clips[v35] then
+		t64(v35)
 		return
 	end
-	r17.Clips[q35] = "Loading"
-	task.spawn(k61, q35)
+	r17.Clips[v35] = "Loading"
+	task.spawn(k61, v35)
 end
 
 local function q63(q2)
@@ -5340,22 +5340,22 @@ local function m84(v77, q2)
 		r17.PendingAnimations[q2] = v77
 		return
 	end
-	local q35 = m4.f1d(q2.Animation.AnimationId)
+	local v35 = m4.f1d(q2.Animation.AnimationId)
 	local t80 = v77:FindFirstChildOfClass("Tool")
 	local p25 = v77:GetAttribute("ActiveSkill") or (t80 and (t80:GetAttribute("SkillName") or t80:GetAttribute("SpellName")))
-	local n4 = m4.f43(r17, q35, q2.Animation.Name, p25)
+	local n4 = m4.f43(r17, v35, q2.Animation.Name, p25)
 	if not n4 then
-		if not r33(v77) and not r17.KnownAnimations[q35] and not r17.Unlisted[q35] then
-			r17.Unlisted[q35] = true
-			n42("Unlisted animation · " .. v77.Name .. " [" .. q35 .. "]")
+		if not t33(v77) and not r17.KnownAnimations[v35] and not r17.Unlisted[v35] then
+			r17.Unlisted[v35] = true
+			n42("Unlisted animation · " .. v77.Name .. " [" .. v35 .. "]")
 		end
 		return
 	end
-	local m52 = r70.Overrides[q35]
+	local m52 = r70.Overrides[v35]
 	if m52 and m52.Disabled then
 		return
 	end
-	local q80: {[string]: any} = {Target = v77, Animation = q2, Id = q35, Data = n4, Consumed = {}, Contacts = {}, Connections = {}, LastPosition = q2.TimePosition, Probed = false, WeaponTimes = r57.f32(n4)}
+	local q80: {[string]: any} = {Target = v77, Animation = q2, Id = v35, Data = n4, Consumed = {}, Contacts = {}, Connections = {}, LastPosition = q2.TimePosition, Probed = false, WeaponTimes = r57.f32(n4)}
 	r17.Tracks[q2] = q80
 	r17.Detected += 1
 	if n4.Kind == "Skill" then
@@ -5370,8 +5370,8 @@ local function m84(v77, q2)
 	do
 		local function k16(n47, t83)
 			if r17.Tracks[q2] == q80 and q2.IsPlaying and r57.f20(n47, t83) then
-				for p87, m25 in q80.Contacts do
-					if math.abs(m25.Time - q2.TimePosition) < 0.0001 then
+				for p87, k25 in q80.Contacts do
+					if math.abs(k25.Time - q2.TimePosition) < 0.0001 then
 						return
 					end
 				end
@@ -5386,7 +5386,7 @@ local function m84(v77, q2)
 				p18(q80, "Markers")
 			end
 		end
-		for p87, n47 in k33 do
+		for p87, n47 in n33 do
 			table.insert(q80.Connections, q2:GetMarkerReachedSignal(n47):Connect(function(t83)
 				k16(n47, t83)
 			end))
@@ -5401,9 +5401,9 @@ local function m84(v77, q2)
 		end))
 	end
 	n4.Observed = true
-	if not r33(v77) then
+	if not t33(v77) then
 		n4.LogObserved = true
-		n42("Detected " .. n4.Kind .. " · " .. n4.Name .. " [" .. q35 .. "]")
+		n42("Detected " .. n4.Kind .. " · " .. n4.Name .. " [" .. v35 .. "]")
 	end
 	table.insert(q80.Connections, q2.Stopped:Connect(function()
 		q63(q2)
@@ -5424,7 +5424,7 @@ local function m84(v77, q2)
 		table.clear(q80.Contacts)
 		q80.Incoming = false
 	end))
-	k41(q35)
+	k41(v35)
 end
 
 local function t85(t3)
@@ -5464,12 +5464,12 @@ local function k6(n12)
 	if not n12 or not r53 then
 		return
 	end
-	local r34 = r53.of(n12)
-	t7 = r34:GetAttributeChangedSignal("ParryFeedbackStamp"):Connect(function()
+	local t34 = r53.of(n12)
+	t7 = t34:GetAttributeChangedSignal("ParryFeedbackStamp"):Connect(function()
 		if q42.Character ~= n12 then
 			return
 		end
-		local n78 = r34:GetAttribute("ParryTier")
+		local n78 = t34:GetAttribute("ParryTier")
 		if type(n78) ~= "string" then
 			return
 		end
@@ -5491,14 +5491,14 @@ local function k6(n12)
 				r64.NativeInputOverlap = r64.NativeInputOverlap or t48.Held == true
 				r64.Confirmed = true
 				r17.Confirmed += 1
-				if not r33(r64.Target) then
+				if not t33(r64.Target) then
 					n42("Feedback matched " .. n78 .. " · " .. r64.Name)
 				end
 				if r64.Trace then
 					v80(r64, "Native feedback match " .. n78 .. " · pending candidates " .. k10 .. (if r64.NativeInputOverlap then " · native input overlapped" else ""))
 					p18(r64.Trace, "CorrelatedConfirmations")
 				end
-				if k30 and k30.Request == r64 then
+				if n30 and n30.Request == r64 then
 					r63()
 				end
 				return
@@ -5514,23 +5514,23 @@ local function q59(n12)
 end
 
 local function t10(n12, k63)
-	if not r70.Enabled or not r17.Focused or n26 then
+	if not r70.Enabled or not r17.Focused or q26 then
 		return false, "Disabled / unfocused"
 	end
-	if q82:GetFocusedTextBox() or t31.MenuIsOpen then
+	if q82:GetFocusedTextBox() or m30.MenuIsOpen then
 		return false, "Typing / Roblox menu"
 	end
 	if not n12 or not n12.Parent then
 		return false, "Waiting for character"
 	end
-	local r35 = n12:FindFirstChildOfClass("Humanoid")
-	if not r35 or r35.Health <= 0 or not n12:FindFirstChild("HumanoidRootPart") then
+	local t35 = n12:FindFirstChildOfClass("Humanoid")
+	if not t35 or t35.Health <= 0 or not n12:FindFirstChild("HumanoidRootPart") then
 		return false, "Character unavailable"
 	end
 	if q59(n12) then
 		return false, "Safe zone / forcefield"
 	end
-	if n12:GetAttribute("Purgatory") or n32.isHeld(n12) then
+	if n12:GetAttribute("Purgatory") or q32.isHeld(n12) then
 		return false, "Character held"
 	end
 	if t48.Held then
@@ -5542,7 +5542,7 @@ local function t10(n12, k63)
 	if v14.hasTags("Parrying") then
 		return false, "Guard already active: Parrying"
 	end
-	if k30 and not k63 then
+	if n30 and not k63 then
 		return false, "Previous parry input still held"
 	end
 	for p87, r77 in {"Parried", "Ragdolled", "Knocked", "KnockedBack", "Guard Broken", "Light Attacking", "RunningAttack", "Critical Attacking", "UsingSkill", "Lunging", "Rolling", "Dashing", "Executing", "BeingExecuted", "ParryWhiff", "ParryGuard", "Climbing", "LedgeHold", "Landing", "Gliding", "Spectating", "ArenaIntro", "TimeStopped"} do
@@ -5563,28 +5563,28 @@ local function t10(n12, k63)
 	return true, "Watching attacks"
 end
 
-local function p64(q80, m33, p63, n49)
+local function p64(q80, k33, p63, n49)
 	local n12 = q42.Character
 	local r62, p62 = t10(n12)
 	if not r62 then
 		v80(q80, p62, p63)
 		return
 	end
-	q80.Consumed[m33] = true
+	q80.Consumed[k33] = true
 	if q80.Multi then
 		q80.Owner = "Cue"
 	end
-	k30 = {Character = n12, Target = q80.Target, Track = q80, Projectile = q80.Projectile, Animation = q80.Animation, Cue = q80.Cue and q80, Contact = m33, ContactAt = n49 + math.max(p63, 0), NextContact = q80.NextContact, Until = n49 + math.max(p63, 0) + 0.06}
+	n30 = {Character = n12, Target = q80.Target, Track = q80, Projectile = q80.Projectile, Animation = q80.Animation, Cue = q80.Cue and q80, Contact = k33, ContactAt = n49 + math.max(p63, 0), NextContact = q80.NextContact, Until = n49 + math.max(p63, 0) + 0.06}
 	if q80.Animation and v56(q80.Target) then
-		k30.Player = true
-		k30.Until = n49 + 0.4
+		n30.Player = true
+		n30.Until = n49 + 0.4
 	end
 	local q68, v25 = pcall(r7.FireServer, r7, true)
 	if not q68 then
-		k30 = nil
-		n26 = tostring(v25)
+		n30 = nil
+		q26 = tostring(v25)
 		r17.SetEnabled(false)
-		n42("Request failed: " .. n26)
+		n42("Request failed: " .. q26)
 		return
 	end
 	r17.Sent += 1
@@ -5603,24 +5603,24 @@ local function p64(q80, m33, p63, n49)
 	local n77 = q47.f44(q80.Target)
 	v80(q80, "Sent", p63, if q80.Data.Kind == "Weapon" and n77 then (n77.Position - n12.HumanoidRootPart.Position).Magnitude else nil)
 	local r64 = {Character = n12, Name = q80.TimingName or q80.Data.Name, Target = q80.Target, Data = q80.Data, TimingName = q80.TimingName, HitIndex = q80.HitIndex, HitCount = q80.HitCount, Sent = n49, Deadline = n49 + math.max(p63, 0) + r17.Ping + 0.5, Confirmed = false, Trace = q80}
-	k30.Request = r64
+	n30.Request = r64
 	table.insert(r17.Requests, r64)
-	if not r33(q80.Target) then
+	if not t33(q80.Target) then
 		n42("Sent · " .. (q80.TimingName or q80.Data.Name) .. " · " .. math.round(p63 * 1000) .. " ms · " .. q80.TimingSource)
 	end
 end
 
-local function v27(m80, v77, q35)
+local function p27(m80, v77, v35)
 	for p87, p in r17.Projectiles do
-		if p.Active and p.Transport == m80 and p.ProjectileId == q35 and (m80 == "Carrier" or p.Target == v77) then
+		if p.Active and p.Transport == m80 and p.ProjectileId == v35 and (m80 == "Carrier" or p.Target == v77) then
 			return p
 		end
 	end
 	return nil
 end
 
-local function v50(m44, q35, q38, v77, m28, r73, r26, r84, q73, p53, q11)
-	local t58 = v27("Carrier", nil, q35)
+local function v50(m44, v35, q38, v77, k28, r73, t26, r84, q73, p53, q11)
+	local t58 = p27("Carrier", nil, v35)
 	if m44 == "End" or m44 == "Cull" then
 		if t58 then
 			t58.Active = false
@@ -5643,14 +5643,14 @@ local function v50(m44, q35, q38, v77, m28, r73, r26, r84, q73, p53, q11)
 		end
 	end
 	if not v77 then
-		n42("Unresolved skill projectile · " .. tostring(q38) .. " [" .. tostring(q35) .. "]")
+		n42("Unresolved skill projectile · " .. tostring(q38) .. " [" .. tostring(v35) .. "]")
 		return
 	end
 	if v77 == q42.Character then
 		return
 	end
 	local k68 = workspace:GetServerTimeNow()
-	local p = t59.fe(q35, q38, v77, m28, r73, r26, if type(q73) == "number" then q73 else k68, os.clock(), k68)
+	local p = t59.fe(v35, q38, v77, k28, r73, t26, if type(q73) == "number" then q73 else k68, os.clock(), k68)
 	if p then
 		p.Skill = m71.Carriers[q38]
 		table.insert(r17.Projectiles, p)
@@ -5662,10 +5662,10 @@ local function m6(v63)
 	if v63.Name == "SkillCarrierReliable" and v63:IsA("RemoteEvent") then
 		v16(v63.OnClientEvent, v50)
 	elseif v63.Name == "SkillCarrierCorrection" and v63:IsA("UnreliableRemoteEvent") then
-		v16(v63.OnClientEvent, function(q35, m28, q73)
-			local p = v27("Carrier", nil, q35)
+		v16(v63.OnClientEvent, function(v35, k28, q73)
+			local p = p27("Carrier", nil, v35)
 			if p then
-				t59.f12(p, m28, q73, os.clock(), workspace:GetServerTimeNow())
+				t59.f12(p, k28, q73, os.clock(), workspace:GetServerTimeNow())
 			end
 		end)
 	end
@@ -5743,9 +5743,9 @@ local function q50(v9: {[number]: any}, q73: number?)
 				break
 			end
 		end
-		for q35, q58 in r17.NPCs do
-			local m52 = r70.Overrides[q35]
-			if q58.NativeDash and (not p.Id or p.Id == q35) and m52 and (m52.Disabled or m52.HitTimes) then
+		for v35, q58 in r17.NPCs do
+			local m52 = r70.Overrides[v35]
+			if q58.NativeDash and (not p.Id or p.Id == v35) and m52 and (m52.Disabled or m52.HitTimes) then
 				v80(p, "Onigiri animation override active")
 				return
 			end
@@ -5780,7 +5780,7 @@ local function q50(v9: {[number]: any}, q73: number?)
 	if n47 == "PuppetRunnerVFX" or n47 == "PuppetPounceVFX" then
 		local n22 = if (n47 == "PuppetPounceVFX" and v9[2] == "Pounce") or (n47 == "PuppetRunnerVFX" and v9[2] == "Drop") then v9[4] else v9[3]
 		if n22 then
-			local p = n28.f3a(n47, v9, r17.PuppetCues[n22], os.clock(), workspace:GetServerTimeNow())
+			local p = q28.f3a(n47, v9, r17.PuppetCues[n22], os.clock(), workspace:GetServerTimeNow())
 			if p then
 				r17.PuppetCues[n22] = p
 				v80(p, if p.Active then "Native puppet clock" else "Puppet canceled")
@@ -5799,18 +5799,18 @@ local function q50(v9: {[number]: any}, q73: number?)
 			end
 		end
 	end
-	local v33 = m71.f1c(n47, v9, os.clock(), workspace:GetServerTimeNow(), q73)
-	if v33 and v33.Target ~= q42.Character and not (n47 == "SakuraDanceVFX" and v33.Target:GetAttribute("MobType") == "SixArmPuppet") then
-		if v33.Predictive then
+	local p33 = m71.f1c(n47, v9, os.clock(), workspace:GetServerTimeNow(), q73)
+	if p33 and p33.Target ~= q42.Character and not (n47 == "SakuraDanceVFX" and p33.Target:GetAttribute("MobType") == "SixArmPuppet") then
+		if p33.Predictive then
 			for p87, n18 in r17.SkillCues do
-				if n18.Effect == v33.Effect and n18.Target == v33.Target and (v33.Key == nil or n18.Key == v33.Key) then
+				if n18.Effect == p33.Effect and n18.Target == p33.Target and (p33.Key == nil or n18.Key == p33.Key) then
 					n18.Active = false
 				end
 			end
 		end
-		table.insert(r17.SkillCues, v33)
-		p18(v33, "NativeContacts")
-		v80(v33, "Native skill contact")
+		table.insert(r17.SkillCues, p33)
+		p18(p33, "NativeContacts")
+		v80(p33, "Native skill contact")
 	end
 	if n47 == "HeartPathVFX" and v9[2] == "GlassEnd" then
 		for p87, p in r17.Projectiles do
@@ -5825,7 +5825,7 @@ local function q50(v9: {[number]: any}, q73: number?)
 		return
 	end
 	if n47 == "SpiritFireVFX" and v9[2] == "Launch" then
-		if not v27("SpiritFirePhysical", v77, v9[4]) then
+		if not p27("SpiritFirePhysical", v77, v9[4]) then
 			local p = t59.f35(v77, v9[4], os.clock())
 			if p then
 				table.insert(r17.Projectiles, p)
@@ -5837,14 +5837,14 @@ local function q50(v9: {[number]: any}, q73: number?)
 	end
 	local n71 = m71.ProjectileEffects[n47]
 	if n71 then
-		local q35 = if n47 == "EchoVFX" then "ring" elseif n47 == "SamsaraWheelVFX" then "wheel" else v9[4]
-		local t58 = v27(n71, v77, q35)
+		local v35 = if n47 == "EchoVFX" then "ring" elseif n47 == "SamsaraWheelVFX" then "wheel" else v9[4]
+		local t58 = p27(n71, v77, v35)
 		if not t58 and (n47 == "EchoVFX" or n47 == "SamsaraWheelVFX") then
-			t58 = v27(n71, v77, if n47 == "EchoVFX" then "ring" else "wheel")
+			t58 = p27(n71, v77, if n47 == "EchoVFX" then "ring" else "wheel")
 		end
 		if m71.Stop[n47] and m71.Stop[n47][v9[2]] then
 			for p87, p in r17.Projectiles do
-				if p.Transport == n71 and p.Target == v77 and (p.ProjectileId == q35 or v9[2] == "Clear" or n47 == "SamsaraWheelVFX" or n47 == "EchoVFX") then
+				if p.Transport == n71 and p.Target == v77 and (p.ProjectileId == v35 or v9[2] == "Clear" or n47 == "SamsaraWheelVFX" or n47 == "EchoVFX") then
 					p.Active = false
 				end
 			end
@@ -5865,7 +5865,7 @@ local function q50(v9: {[number]: any}, q73: number?)
 		end
 	end
 	if n47 == "ArrowVFX" then
-		local t58 = v27("Arrow", v77, v9[4])
+		local t58 = p27("Arrow", v77, v9[4])
 		if v9[2] == "Fade" then
 			if t58 then
 				t58.Active = false
@@ -5915,7 +5915,7 @@ local function q50(v9: {[number]: any}, q73: number?)
 						end
 					end
 				end
-				local p = if v9[2] == "Pounce" then n28.f27(v77, v9[4], v9[5], os.clock(), workspace:GetServerTimeNow(), q73) else n28.f4d(v77, v9[4], v9[6], os.clock(), workspace:GetServerTimeNow(), q73)
+				local p = if v9[2] == "Pounce" then q28.f27(v77, v9[4], v9[5], os.clock(), workspace:GetServerTimeNow(), q73) else q28.f4d(v77, v9[4], v9[6], os.clock(), workspace:GetServerTimeNow(), q73)
 				if p then
 					p.Id = m4.f1d(r17.BossAnimations[p.Move])
 					r17.BossCues[v77] = p
@@ -5927,9 +5927,9 @@ local function q50(v9: {[number]: any}, q73: number?)
 	elseif (n47 == "IchimonjiVFX" or n47 == "SakuraDanceVFX") and v77:GetAttribute("MobType") == "SixArmPuppet" then
 		local p = nil
 		if n47 == "IchimonjiVFX" and v9[2] == "Start" and (v9[4] == "Single" or v9[4] == "Double") then
-			p = n28.f4d(v77, if v9[4] == "Double" then "DoubleIchimonji" else "Ichimonji", 1, os.clock(), workspace:GetServerTimeNow(), q73)
+			p = q28.f4d(v77, if v9[4] == "Double" then "DoubleIchimonji" else "Ichimonji", 1, os.clock(), workspace:GetServerTimeNow(), q73)
 		elseif n47 == "SakuraDanceVFX" and v9[2] == "Slash" then
-			p = n28.f11(v77, "SakuraDance", os.clock(), workspace:GetServerTimeNow(), q73)
+			p = q28.f11(v77, "SakuraDance", os.clock(), workspace:GetServerTimeNow(), q73)
 		end
 		if p then
 			if r17.BossCues[v77] then
@@ -5975,22 +5975,22 @@ local function q50(v9: {[number]: any}, q73: number?)
 	end
 end
 
-if not n26 then
+if not q26 then
 	local m41, k64 = pcall(function()
 		local m2 = require(m63.Dictionaries.Animations)
 		m4.f0(r17, m2, "")
 		local t60 = require(m63.Dictionaries.Animations.R15Map)
-		r17.Foundry = n28.fc(m2.Mobs, t60)
+		r17.Foundry = q28.fc(m2.Mobs, t60)
 		r17.NPCs = q47.fc(m2.Mobs, t60)
 		r17.BossAnimations = m2.Mobs.SixArmPuppet or {}
 		for p87, q8 in {m2.Skills.Ashina or {}, r17.BossAnimations} do
 			for n47, m3 in q8 do
 				if n47 == "Marksmen" or n47 == "MarksmenEncore" then
-					local q35 = m4.f1d(m3)
-					if q35 then
-						r17.Launchers[q35] = true
-						if t60[tonumber(q35)] then
-							r17.Launchers[tostring(t60[tonumber(q35)])] = true
+					local v35 = m4.f1d(m3)
+					if v35 then
+						r17.Launchers[v35] = true
+						if t60[tonumber(v35)] then
+							r17.Launchers[tostring(t60[tonumber(v35)])] = true
 						end
 					end
 				end
@@ -5998,14 +5998,14 @@ if not n26 then
 		end
 		m4.f2(r17, t60)
 		r17.RedLineIds = k62.f5(m2.Skills, t60)
-		local v36 = m63:FindFirstChild("SkillInfoData")
-		if v36 and v36:IsA("StringValue") and v36.Value ~= "" then
-			r17.SkillList = game:GetService("HttpService"):JSONDecode(v36.Value)
+		local p36 = m63:FindFirstChild("SkillInfoData")
+		if p36 and p36:IsA("StringValue") and p36.Value ~= "" then
+			r17.SkillList = game:GetService("HttpService"):JSONDecode(p36.Value)
 			m4.f51(r17, r17.SkillList, m71.Aliases)
-			for q35, n4 in r17.Catalog do
+			for v35, n4 in r17.Catalog do
 				for n71 in n4.Skills do
 					if m71.Launchers[n71] then
-						r17.Launchers[q35] = true
+						r17.Launchers[v35] = true
 					end
 				end
 			end
@@ -6015,8 +6015,8 @@ if not n26 then
 		return
 	end
 	if not m41 then
-		n26 = tostring(k64)
-		n42("Animation catalog failed: " .. n26)
+		q26 = tostring(k64)
+		n42("Animation catalog failed: " .. q26)
 	else
 		for p87, n47 in {"Rig", "HeartPathFlow", "SamsaraWheelPath"} do
 			local p46 = m63.Libraries:FindFirstChild(n47)
@@ -6027,18 +6027,18 @@ if not n26 then
 				end
 			end
 		end
-		local p37 = m63.Dictionaries:FindFirstChild("Instruments")
-		if p37 then
-			local q5, r37 = pcall(require, p37)
+		local r37 = m63.Dictionaries:FindFirstChild("Instruments")
+		if r37 then
+			local q5, t37 = pcall(require, r37)
 			if q5 then
-				m47.Instruments = r37
+				m47.Instruments = t37
 			end
 		end
-		local v34 = m63.Libraries:FindFirstChild("ArrowHoming")
-		if v34 then
-			local q5, q34 = pcall(require, v34)
+		local p34 = m63.Libraries:FindFirstChild("ArrowHoming")
+		if p34 then
+			local q5, v34 = pcall(require, p34)
 			if q5 then
-				n3 = q34
+				n3 = v34
 			end
 		end
 		local q86 = workspace:FindFirstChild("World")
@@ -6117,26 +6117,26 @@ end
 
 local r22 = nil
 local v86 = nil
-v16(t82.Title.InputBegan, function(k36)
-	if k36.UserInputType == Enum.UserInputType.MouseButton1 then
-		r22 = k36.Position
+v16(t82.Title.InputBegan, function(n36)
+	if n36.UserInputType == Enum.UserInputType.MouseButton1 then
+		r22 = n36.Position
 		v86 = t82.Frame.Position
 	end
 end)
-v16(q82.InputChanged, function(k36)
-	if k36.UserInputType ~= Enum.UserInputType.MouseMovement then
+v16(q82.InputChanged, function(n36)
+	if n36.UserInputType ~= Enum.UserInputType.MouseMovement then
 		return
 	end
 	if r22 then
-		local p20 = k36.Position - r22
+		local p20 = n36.Position - r22
 		t82.Frame.Position = UDim2.new(v86.X.Scale, v86.X.Offset + p20.X, v86.Y.Scale, v86.Y.Offset + p20.Y)
 	end
 end)
-v16(q82.InputEnded, function(k36)
+v16(q82.InputEnded, function(n36)
 	if t9 then
-		t9.f41(k36.KeyCode)
+		t9.f41(n36.KeyCode)
 	end
-	if k36.UserInputType == Enum.UserInputType.MouseButton1 then
+	if n36.UserInputType == Enum.UserInputType.MouseButton1 then
 		if r22 then
 			local t57 = t82.Frame.Position
 			r70.WindowPosition = {t57.X.Scale, t57.X.Offset, t57.Y.Scale, t57.Y.Offset}
@@ -6145,20 +6145,20 @@ v16(q82.InputEnded, function(k36)
 		r22 = nil
 	end
 end)
-v16(q82.InputBegan, function(k36, v58)
+v16(q82.InputBegan, function(n36, v58)
 	r17.Focused = true
-	if t82.f1b(k36, t31.MenuIsOpen) then
+	if t82.f1b(n36, m30.MenuIsOpen) then
 		return
 	end
 	if v58 or q82:GetFocusedTextBox() then
 		return
 	end
-	if k36.KeyCode == r70.MenuKey then
+	if n36.KeyCode == r70.MenuKey then
 		t82.Gui.Enabled = not t82.Gui.Enabled
-	elseif k36.KeyCode == r70.ToggleKey then
+	elseif n36.KeyCode == r70.ToggleKey then
 		r17.SetEnabled(not r70.Enabled)
-	elseif r70.Buffer and t9 and not t31.MenuIsOpen then
-		t9.f38(k36.KeyCode, os.clock())
+	elseif r70.Buffer and t9 and not m30.MenuIsOpen then
+		t9.f38(n36.KeyCode, os.clock())
 	end
 end)
 v16(q82.WindowFocused, function()
@@ -6180,56 +6180,56 @@ v16(r66.Heartbeat, function(v20)
 		r46.f4e(n49)
 	end
 	if t9 then
-		t9.f4e(n49, r70.Buffer and r17.Focused and not q82:GetFocusedTextBox() and not t31.MenuIsOpen)
+		t9.f4e(n49, r70.Buffer and r17.Focused and not q82:GetFocusedTextBox() and not m30.MenuIsOpen)
 	end
 	if r70.AutoOpenPresents then
-		p51.f4e(n49, r17.Focused and v14 ~= nil and v14.canAct("Light Attacking") and not q82:GetFocusedTextBox() and not t31.MenuIsOpen and not k30)
+		p51.f4e(n49, r17.Focused and v14 ~= nil and v14.canAct("Light Attacking") and not q82:GetFocusedTextBox() and not m30.MenuIsOpen and not n30)
 	end
-	if r70.AutoHeartpiercer and r70.ClassConfig == "Edelweiss" and r17.Focused and not q82:GetFocusedTextBox() and not t31.MenuIsOpen then
-		local q68, n32 = r32.f4e(p32, getupvalues, q42.Character, n49)
+	if r70.AutoHeartpiercer and r70.ClassConfig == "Edelweiss" and r17.Focused and not q82:GetFocusedTextBox() and not m30.MenuIsOpen then
+		local q68, q32 = t32.f4e(r32, getupvalues, q42.Character, n49)
 		if q68 then
-			v80({Target = q42.Character, Data = {Name = "Heartpiercer"}}, "Queued perfect release · held " .. math.round(n32 * 1000) .. " ms")
+			v80({Target = q42.Character, Data = {Name = "Heartpiercer"}}, "Queued perfect release · held " .. math.round(q32 * 1000) .. " ms")
 		end
 	end
-	if k30 and q59(k30.Character) then
+	if n30 and q59(n30.Character) then
 		r63()
 	end
-	local r10 = not k30 or not k30.Player or t10(q42.Character, true)
-	if k30 and k30.NextContact and r10 then
-		local t57 = if k30.Animation then k30.Animation.TimePosition else n49
-		local r73 = if k30.Animation then k30.Animation.Speed else 1
-		if r73 > 0 and t57 >= k30.Contact and (k30.NextContact - t57) / r73 <= r70.LeadMs / 1000 + r17.Ping / 2 + math.min(v20, 0.05) then
+	local r10 = not n30 or not n30.Player or t10(q42.Character, true)
+	if n30 and n30.NextContact and r10 then
+		local t57 = if n30.Animation then n30.Animation.TimePosition else n49
+		local r73 = if n30.Animation then n30.Animation.Speed else 1
+		if r73 > 0 and t57 >= n30.Contact and (n30.NextContact - t57) / r73 <= r70.LeadMs / 1000 + r17.Ping / 2 + math.min(v20, 0.05) then
 			r63()
 		end
 	end
-	if k30 and (n49 >= k30.Until or not r17.Focused or not r70.Enabled or q82:GetFocusedTextBox() or t31.MenuIsOpen or not k30.Character.Parent or (not k30.Projectile and not k30.Target:IsDescendantOf(workspace)) or (k30.Animation and not k30.Animation.IsPlaying) or (k30.Cue and not k30.Cue.Active)) then
+	if n30 and (n49 >= n30.Until or not r17.Focused or not r70.Enabled or q82:GetFocusedTextBox() or m30.MenuIsOpen or not n30.Character.Parent or (not n30.Projectile and not n30.Target:IsDescendantOf(workspace)) or (n30.Animation and not n30.Animation.IsPlaying) or (n30.Cue and not n30.Cue.Active)) then
 		r63()
 	end
 	if n49 >= k55 then
 		k55 = n49 + 1
 		r17.Ping = math.clamp(q42:GetNetworkPing(), 0, 1)
 	end
-	for r36 = #r17.Requests, 1, -1 do
-		local r64 = r17.Requests[r36]
+	for t36 = #r17.Requests, 1, -1 do
+		local r64 = r17.Requests[t36]
 		if n49 > r64.Deadline then
 			if r64.Trace and not r64.Confirmed then
 				v80(r64, "No matching native confirmation" .. (if r64.NativeInputOverlap then " · native input overlapped" else ""))
 			end
-			table.remove(r17.Requests, r36)
+			table.remove(r17.Requests, t36)
 		elseif not r64.Confirmed and t48 and t48.Held then
 			r64.NativeInputOverlap = true
 		end
 	end
 	local n12 = q42.Character
 	local r62, p62 = false, "Setup failed"
-	if not n26 then
+	if not q26 then
 		r62, p62 = t10(n12)
 	end
 	local t23 = nil
 	local r23 = math.huge
 	local p23 = nil
-	local t36 = nil
-	local p31 = n12 and n12:FindFirstChild("HumanoidRootPart")
+	local m35 = nil
+	local r31 = n12 and n12:FindFirstChild("HumanoidRootPart")
 	for q2, v77 in r17.PendingAnimations do
 		if not q2.IsPlaying or not v77:IsDescendantOf(workspace) then
 			r17.PendingAnimations[q2] = nil
@@ -6244,13 +6244,13 @@ v16(r66.Heartbeat, function(v20)
 			continue
 		end
 		local n77 = q47.f44(v77)
-		if not p.Track and p31 and n77 and q47.f4(v77) then
-			local m35, p27 = r57.f1e(n77.CFrame, p31.Position, n77.AssemblyLinearVelocity, p31.AssemblyLinearVelocity, 0, r70.Range, r70.Height, r70.Cone)
-			if m35 then
+		if not p.Track and r31 and n77 and q47.f4(v77) then
+			local k35, r27 = r57.f1e(n77.CFrame, r31.Position, n77.AssemblyLinearVelocity, r31.AssemblyLinearVelocity, 0, r70.Range, r70.Height, r70.Cone)
+			if k35 then
 				v43(p)
-				t36 = "Incoming · " .. v77.Name .. " · " .. p.Skill .. " · waiting for contact timing"
+				m35 = "Incoming · " .. v77.Name .. " · " .. p.Skill .. " · waiting for contact timing"
 			else
-				v80(p, "Filtered: " .. p27)
+				v80(p, "Filtered: " .. r27)
 			end
 		end
 	end
@@ -6283,9 +6283,9 @@ v16(r66.Heartbeat, function(v20)
 		end
 		if not q80.Probed and q2.Length > 0 then
 			q80.Probed = true
-			for p87, n47 in k33 do
-				local q28, k78 = pcall(q2.GetTimeOfKeyframe, q2, n47)
-				if q28 then
+			for p87, n47 in n33 do
+				local v28, k78 = pcall(q2.GetTimeOfKeyframe, q2, n47)
+				if v28 then
 					r57.f3e(q80.Data, n47, k78)
 				end
 			end
@@ -6303,17 +6303,17 @@ v16(r66.Heartbeat, function(v20)
 		end
 		local t61 = if m52 and m52.Range then m52.Range else r70.Range
 		local t16 = if m52 and m52.Cone then m52.Cone else r70.Cone
-		local v32 = if m52 and m52.Height then m52.Height else r70.Height
-		local n7 = if p31 and q80.Data.Kind == "Weapon" and v56(q80.Target) then p31.Size else nil
+		local p32 = if m52 and m52.Height then m52.Height else r70.Height
+		local n7 = if r31 and q80.Data.Kind == "Weapon" and v56(q80.Target) then r31.Size else nil
 		q80.FilterRange = t61
-		q80.FilterHeight = v32
+		q80.FilterHeight = p32
 		q80.FilterCone = t16
 		q80.BodySize = n7
-		if p31 and r57.f1e(n77.CFrame, p31.Position, n77.AssemblyLinearVelocity, p31.AssemblyLinearVelocity, 0, t61, v32, t16, n7) then
+		if r31 and r57.f1e(n77.CFrame, r31.Position, n77.AssemblyLinearVelocity, r31.AssemblyLinearVelocity, 0, t61, p32, t16, n7) then
 			v43(q80)
-			t36 = "Incoming · " .. q80.Target.Name .. " · " .. q80.Data.Name
+			m35 = "Incoming · " .. q80.Target.Name .. " · " .. q80.Data.Name
 			if #q80.Data.Times == 0 then
-				t36 ..= " · waiting for contact timing"
+				m35 ..= " · waiting for contact timing"
 			end
 		end
 		local n11 = q80.Target:GetAttribute("ActiveSkill")
@@ -6357,7 +6357,7 @@ v16(r66.Heartbeat, function(v20)
 			end
 			t8.Owner = "Animation"
 		end
-		local m78, p79, r79 = n28.f48(r17.Foundry, q80.Id, q80.Target:GetAttribute("MobType"), true, q80.Data.Times, m52 and m52.HitTimes, q80.Data.IndexedHits)
+		local m78, p79, r79 = q28.f48(r17.Foundry, q80.Id, q80.Target:GetAttribute("MobType"), true, q80.Data.Times, m52 and m52.HitTimes, q80.Data.IndexedHits)
 		if q80.Data.Kind == "Weapon" and #m78 == 0 and not (m52 and m52.HitTimes) then
 			m78 = q80.WeaponTimes
 			p79 = "Observed weapon hit markers"
@@ -6415,9 +6415,9 @@ v16(r66.Heartbeat, function(v20)
 				end
 			end
 		end
-		if p31 and q58 and q58.OpeningDash and q80.Target:GetAttribute("MobType") == "SixArmPuppet" and not (m52 and m52.HitTimes) and not (q80.Approach and q80.Approach.Sent) then
+		if r31 and q58 and q58.OpeningDash and q80.Target:GetAttribute("MobType") == "SixArmPuppet" and not (m52 and m52.HitTimes) and not (q80.Approach and q80.Approach.Sent) then
 			local t40 = r70.LeadMs / 1000 + r17.Ping / 2 + math.min(v20, 0.05)
-			local k16 = n28.f9(q58, q2, n77, p31, t40, r57)
+			local k16 = q28.f9(q58, q2, n77, r31, t40, r57)
 			if k16 and (not m58 or not workspace:Raycast(n77.Position, n77.AssemblyLinearVelocity * k16, m58)) then
 				if not q80.Approach then
 					q80.Approach = {Target = q80.Target, Id = q80.Id, Cue = true, Active = true, Consumed = {}, Data = {Name = q58.Name .. " dash", Kind = "NPC"}, TimingSource = "Foundry opening dash · observed body path"}
@@ -6426,7 +6426,7 @@ v16(r66.Heartbeat, function(v20)
 				p.At = n49 + k16
 				p.NextContact = if m78[1] then n49 + (m78[1] - q2.TimePosition) / q2.Speed else nil
 				v43(p)
-				if not r62 and not k30 then
+				if not r62 and not n30 then
 					v80(p, p62, k16)
 				elseif k16 < r23 then
 					v80(p, "Approaching dash", k16)
@@ -6437,8 +6437,8 @@ v16(r66.Heartbeat, function(v20)
 			end
 		end
 		local p58, r58 = q80.LastReason, q80.HitIndex
-		local r36, p63, v72 = r57.f31(m78, q80.Consumed, q2.TimePosition, q2.Speed, 0.025)
-		q80.TimingSource = if r36 and q61[m78[r36]] then "Live hit marker (reactive)" else p79
+		local t36, p63, v72 = r57.f31(m78, q80.Consumed, q2.TimePosition, q2.Speed, 0.025)
+		q80.TimingSource = if t36 and q61[m78[t36]] then "Live hit marker (reactive)" else p79
 		if v72 then
 			for p87, r45 in v72 do
 				q80.HitIndex = r45
@@ -6446,13 +6446,13 @@ v16(r66.Heartbeat, function(v20)
 				v80(q80, "Missed window · " .. (if r58 == r45 and p58 then p58 else "late observation"), (m78[r45] - q2.TimePosition) / q2.Speed)
 			end
 		end
-		if not r36 or not p63 then
+		if not t36 or not p63 then
 			v80(q80, if #m78 == 0 then "No contact timing" else "No pending contact")
 			continue
 		end
-		q80.HitIndex = r36
+		q80.HitIndex = t36
 		q80.HitCount = #m78
-		if (not r62 and not k30) or not p31 then
+		if (not r62 and not n30) or not r31 then
 			v80(q80, p62, p63)
 			continue
 		end
@@ -6465,31 +6465,31 @@ v16(r66.Heartbeat, function(v20)
 		if p63 >= r23 then
 			continue
 		end
-		local m35, p27, k50, v2 = r57.f1e(n77.CFrame, p31.Position, n77.AssemblyLinearVelocity, p31.AssemblyLinearVelocity, p63, t61, v32, t16, n7)
+		local k35, r27, k50, v2 = r57.f1e(n77.CFrame, r31.Position, n77.AssemblyLinearVelocity, r31.AssemblyLinearVelocity, p63, t61, p32, t16, n7)
 		q80.FilterOffset = k50
 		q80.FilterAngle = v2
-		q80.FilterHitIndex = r36
+		q80.FilterHitIndex = t36
 		if p47 and p47.NativeDash and p47.Distance and p79:find("NPC visual candidate", 1, true) then
-			m35 = false
-			p27 = "Observed dash path misses or is occluded"
-			local t29 = n77.Position + n77.AssemblyLinearVelocity * math.clamp(p63, 0, 0.2)
-			local n79 = t29 + n77.CFrame.LookVector * p47.Distance
+			k35 = false
+			r27 = "Observed dash path misses or is occluded"
+			local m28 = n77.Position + n77.AssemblyLinearVelocity * math.clamp(p63, 0, 0.2)
+			local n79 = m28 + n77.CFrame.LookVector * p47.Distance
 			for p87, v54 in n12:GetChildren() do
 				if v54:IsA("BasePart") then
-					local k28 = r57.f47(v54.CFrame + p31.AssemblyLinearVelocity * math.clamp(p63, 0, 0.2), v54.Size + n77.Size, t29, n79)
-					if k28 and (not m58 or not workspace:Raycast(t29, (n79 - t29) * k28, m58)) then
-						m35 = true
+					local n28 = r57.f47(v54.CFrame + r31.AssemblyLinearVelocity * math.clamp(p63, 0, 0.2), v54.Size + n77.Size, m28, n79)
+					if n28 and (not m58 or not workspace:Raycast(m28, (n79 - m28) * n28, m58)) then
+						k35 = true
 						break
 					end
 				end
 			end
 		end
-		if not m35 then
-			v80(q80, "Filtered: " .. p27, p63, (n77.Position - p31.Position).Magnitude)
+		if not k35 then
+			v80(q80, "Filtered: " .. r27, p63, (n77.Position - r31.Position).Magnitude)
 			continue
 		end
 		v43(q80)
-		q80.TimingSource = if q61[m78[r36]] then "Live hit marker (reactive)" else p79
+		q80.TimingSource = if q61[m78[t36]] then "Live hit marker (reactive)" else p79
 		q80.TimingName = r79
 		if p79:find("Skill visual candidate", 1, true) then
 			q80.SkillCandidate = {Times = p6, Source = p79, Name = r79}
@@ -6501,9 +6501,9 @@ v16(r66.Heartbeat, function(v20)
 			q80.Candidate = {Times = p6, Source = p79, Name = r79}
 		end
 		t23 = q80
-		p23 = m78[r36]
+		p23 = m78[t36]
 		r23 = p63
-		q80.NextContact = m78[r36 + 1]
+		q80.NextContact = m78[t36 + 1]
 	end
 	for v77, p in r17.NativeCues do
 		if not v77:IsDescendantOf(workspace) or n49 > p.Expires then
@@ -6515,8 +6515,8 @@ v16(r66.Heartbeat, function(v20)
 			continue
 		end
 		local k52 = false
-		for q35 in r17.RedLineIds do
-			if r70.Overrides[q35] and (r70.Overrides[q35].Disabled or r70.Overrides[q35].HitTimes) then
+		for v35 in r17.RedLineIds do
+			if r70.Overrides[v35] and (r70.Overrides[v35].Disabled or r70.Overrides[v35].HitTimes) then
 				k52 = true
 				break
 			end
@@ -6531,7 +6531,7 @@ v16(r66.Heartbeat, function(v20)
 			v80(p, "Missed native window", p63)
 			continue
 		end
-		if not p31 then
+		if not r31 then
 			continue
 		end
 		local n77 = v77:FindFirstChild("HumanoidRootPart")
@@ -6540,14 +6540,14 @@ v16(r66.Heartbeat, function(v20)
 			v80(p, "Target unavailable", p63)
 			continue
 		end
-		local m35, p27 = r57.f1e(n77.CFrame, p31.Position, n77.AssemblyLinearVelocity, p31.AssemblyLinearVelocity, p63, r70.Range, r70.Height, r70.Cone)
-		if not m35 then
-			v80(p, "Filtered: " .. p27, p63, (n77.Position - p31.Position).Magnitude)
+		local k35, r27 = r57.f1e(n77.CFrame, r31.Position, n77.AssemblyLinearVelocity, r31.AssemblyLinearVelocity, p63, r70.Range, r70.Height, r70.Cone)
+		if not k35 then
+			v80(p, "Filtered: " .. r27, p63, (n77.Position - r31.Position).Magnitude)
 			continue
 		end
 		v43(p)
-		t36 = "Incoming · " .. v77.Name .. " · Red Line · " .. math.round(p63 * 1000) .. " ms"
-		if not r62 and not k30 then
+		m35 = "Incoming · " .. v77.Name .. " · Red Line · " .. math.round(p63 * 1000) .. " ms"
+		if not r62 and not n30 then
 			v80(p, p62, p63)
 			continue
 		end
@@ -6583,37 +6583,37 @@ v16(r66.Heartbeat, function(v20)
 		if p.Owner == "Animation" then
 			continue
 		end
-		local r36, p63 = r57.f31(p.Hits, p.Consumed, n49, 1, 0.025)
-		if not r36 or not p63 or not p31 then
+		local t36, p63 = r57.f31(p.Hits, p.Consumed, n49, 1, 0.025)
+		if not t36 or not p63 or not r31 then
 			continue
 		end
 		local n77 = v77:FindFirstChild("HumanoidRootPart")
 		if not n77 then
 			continue
 		end
-		local m35, p27
+		local k35, r27
 		if p.ImpactPosition then
-			local k50 = p31.Position + p31.AssemblyLinearVelocity * math.clamp(p63, 0, 0.2) - p.ImpactPosition
-			m35 = math.abs(k50.Y) <= r70.Height and Vector3.new(k50.X, 0, k50.Z).Magnitude <= r70.Range
-			p27 = "Landing range"
+			local k50 = r31.Position + r31.AssemblyLinearVelocity * math.clamp(p63, 0, 0.2) - p.ImpactPosition
+			k35 = math.abs(k50.Y) <= r70.Height and Vector3.new(k50.X, 0, k50.Z).Magnitude <= r70.Range
+			r27 = "Landing range"
 		else
-			m35, p27 = r57.f1e(n77.CFrame, p31.Position, n77.AssemblyLinearVelocity, p31.AssemblyLinearVelocity, p63, r70.Range, r70.Height, r70.Cone)
+			k35, r27 = r57.f1e(n77.CFrame, r31.Position, n77.AssemblyLinearVelocity, r31.AssemblyLinearVelocity, p63, r70.Range, r70.Height, r70.Cone)
 		end
-		if not m35 then
-			v80(p, "Filtered: " .. p27, p63)
+		if not k35 then
+			v80(p, "Filtered: " .. r27, p63)
 			continue
 		end
 		v43(p)
-		t36 = "Incoming · " .. p.Data.Name .. " · " .. math.round(p63 * 1000) .. " ms"
-		if not r62 and not k30 then
+		m35 = "Incoming · " .. p.Data.Name .. " · " .. math.round(p63 * 1000) .. " ms"
+		if not r62 and not n30 then
 			v80(p, p62, p63)
 		elseif p63 > r70.LeadMs / 1000 + r17.Ping / 2 + math.min(v20, 0.05) then
 			v80(p, "Waiting for boss contact", p63)
 		elseif p63 < r23 then
 			t23 = p
-			p23 = p.Hits[r36]
+			p23 = p.Hits[t36]
 			r23 = p63
-			p.NextContact = p.Hits[r36 + 1]
+			p.NextContact = p.Hits[t36 + 1]
 		end
 	end
 	for n22, p in r17.PuppetCues do
@@ -6622,49 +6622,49 @@ v16(r66.Heartbeat, function(v20)
 			r17.PuppetCues[n22] = nil
 			continue
 		end
-		local r36, p63 = r57.f31(p.Hits, p.Consumed, n49, 1, 0.025)
-		if not r36 or not p63 or not p31 then
+		local t36, p63 = r57.f31(p.Hits, p.Consumed, n49, 1, 0.025)
+		if not t36 or not p63 or not r31 then
 			continue
 		end
 		local m83 = typeof(p.Victim) == "Instance" and p.Victim:FindFirstChild("HumanoidRootPart")
 		local t57 = p.Aim or (m83 and m83.Position) or p.ImpactPosition
-		local k50 = p31.Position + p31.AssemblyLinearVelocity * math.clamp(p63, 0, 0.2) - t57
+		local k50 = r31.Position + r31.AssemblyLinearVelocity * math.clamp(p63, 0, 0.2) - t57
 		if math.abs(k50.Y) > r70.Height or Vector3.new(k50.X, 0, k50.Z).Magnitude > r70.Range then
 			v80(p, "Filtered: explosion range", p63)
 			continue
 		end
 		v43(p)
-		t36 = "Incoming · " .. p.Data.Name .. " · " .. math.round(p63 * 1000) .. " ms"
-		if not r62 and not k30 then
+		m35 = "Incoming · " .. p.Data.Name .. " · " .. math.round(p63 * 1000) .. " ms"
+		if not r62 and not n30 then
 			v80(p, p62, p63)
 		elseif p63 > r70.LeadMs / 1000 + r17.Ping / 2 + math.min(v20, 0.05) then
 			v80(p, "Waiting for puppet explosion", p63)
 		elseif p63 < r23 then
 			t23 = p
-			p23 = p.Hits[r36]
+			p23 = p.Hits[t36]
 			r23 = p63
 		end
 	end
 	local v7 = {}
-	if n12 and p31 and (#r17.Projectiles > 0 or #r17.SkillCues > 0) then
+	if n12 and r31 and (#r17.Projectiles > 0 or #r17.SkillCues > 0) then
 		for p87, v54 in n12:GetChildren() do
 			if v54:IsA("BasePart") then
 				table.insert(v7, v54)
 			end
 		end
 	end
-	for r36 = #r17.SkillCues, 1, -1 do
-		local p = r17.SkillCues[r36]
+	for t36 = #r17.SkillCues, 1, -1 do
+		local p = r17.SkillCues[t36]
 		if p.DashTrack and p.DashTrack.Canceled then
 			p.Active = false
 		end
 		if not p.Active or n49 > p.Expires or not p.Target:IsDescendantOf(workspace) then
 			p.Active = false
-			table.remove(r17.SkillCues, r36)
+			table.remove(r17.SkillCues, t36)
 			continue
 		end
-		local n33, p63 = r57.f31(p.Hits, p.Consumed, n49, 1, 0.025)
-		if not n33 or not p63 or not p31 or p.Owner == "Animation" then
+		local q33, p63 = r57.f31(p.Hits, p.Consumed, n49, 1, 0.025)
+		if not q33 or not p63 or not r31 or p.Owner == "Animation" then
 			continue
 		end
 		local p5 = false
@@ -6680,67 +6680,67 @@ v16(r66.Heartbeat, function(v20)
 			end
 			continue
 		end
-		local m35 = false
-		local p27 = "Skill geometry"
+		local k35 = false
+		local r27 = "Skill geometry"
 		if p.Victim then
-			m35 = p.Victim == n12
-			p27 = "Different target"
+			k35 = p.Victim == n12
+			r27 = "Different target"
 		elseif p.BeamFrom then
 			for p87, v54 in v7 do
-				local k28 = r57.f47(v54.CFrame, v54.Size + (if p.SweepSize then p.SweepSize else Vector3.one * p.BeamWidth), p.BeamFrom, p.BeamTo)
-				if k28 and (not m58 or not workspace:Raycast(p.BeamFrom, (p.BeamTo - p.BeamFrom) * k28, m58)) then
-					m35 = true
+				local n28 = r57.f47(v54.CFrame, v54.Size + (if p.SweepSize then p.SweepSize else Vector3.one * p.BeamWidth), p.BeamFrom, p.BeamTo)
+				if n28 and (not m58 or not workspace:Raycast(p.BeamFrom, (p.BeamTo - p.BeamFrom) * n28, m58)) then
+					k35 = true
 					break
 				end
 			end
-			p27 = "Beam misses or is occluded"
+			r27 = "Beam misses or is occluded"
 		else
 			local n77 = p.Target:FindFirstChild("HumanoidRootPart")
 			if n77 then
-				m35, p27 = r57.f1e(n77.CFrame, p31.Position, n77.AssemblyLinearVelocity, p31.AssemblyLinearVelocity, p63, r70.Range, r70.Height, if p.Radial then 360 else r70.Cone)
+				k35, r27 = r57.f1e(n77.CFrame, r31.Position, n77.AssemblyLinearVelocity, r31.AssemblyLinearVelocity, p63, r70.Range, r70.Height, if p.Radial then 360 else r70.Cone)
 			end
 		end
-		if not m35 then
-			v80(p, "Filtered: " .. p27, p63)
+		if not k35 then
+			v80(p, "Filtered: " .. r27, p63)
 			continue
 		end
 		v43(p)
-		t36 = "Incoming · " .. p.Skill .. " · " .. math.round(p63 * 1000) .. " ms"
-		if not r62 and not k30 then
+		m35 = "Incoming · " .. p.Skill .. " · " .. math.round(p63 * 1000) .. " ms"
+		if not r62 and not n30 then
 			v80(p, p62, p63)
 		elseif p63 > r70.LeadMs / 1000 + r17.Ping / 2 + math.min(v20, 0.05) then
 			v80(p, "Waiting for skill contact", p63)
 		elseif p63 < r23 then
 			t23 = p
-			p23 = p.Hits[n33]
+			p23 = p.Hits[q33]
 			r23 = p63
-			p.NextContact = p.Hits[n33 + 1]
+			p.NextContact = p.Hits[q33 + 1]
 		end
 	end
-	for r36 = #r17.Projectiles, 1, -1 do
-		local p = r17.Projectiles[r36]
+	for t36 = #r17.Projectiles, 1, -1 do
+		local p = r17.Projectiles[t36]
 		if not p.Active or n49 >= p.Expires then
 			p.Active = false
-			table.remove(r17.Projectiles, r36)
+			table.remove(r17.Projectiles, t36)
 			continue
 		end
 		t59.f3(p, math.max(n49 - p.Started, 0), n49)
 		if not p.Active then
 			continue
 		end
-		if p.Sent or not p31 or #v7 == 0 then
+		if p.Sent or not r31 or #v7 == 0 then
 			continue
 		end
-		local p63, k64 = t59.f37(p, n49, v7, p31.AssemblyLinearVelocity, math.max(0.35, r70.LeadMs / 1000 + r17.Ping / 2 + math.min(v20, 0.05)), m58 and function(t29, n79)
-			return workspace:Raycast(t29, n79 - t29, m58) ~= nil
+		local p63, k64 = t59.f37(p, n49, v7, r31.AssemblyLinearVelocity, math.max(0.35, r70.LeadMs / 1000 + r17.Ping / 2 + math.min(v20, 0.05)), m58 and function(m28, n79)
+			return workspace:Raycast(m28, n79 - m28, m58) ~= nil
 		end)
 		if not p63 then
 			v80(p, k64)
 			continue
 		end
 		v43(p)
-		t36 = "Incoming · " .. p.Data.Name .. " · " .. math.round(p63 * 1000) .. " ms"
-		if not r62 and not k30 then
+		m35 = "Incoming · " .. p.Data.Name .. " · " .. math.round(p63 * 1000) .. " ms"
+		if not r62 and not n30 then
 			v80(p, p62, p63)
 		elseif p63 > r70.LeadMs / 1000 + r17.Ping / 2 + math.min(v20, 0.05) then
 			v80(p, "Waiting for projectile contact", p63)
@@ -6751,8 +6751,8 @@ v16(r66.Heartbeat, function(v20)
 		end
 	end
 	if t23 then
-		if k30 and (t23 ~= k30.Track or p23 ~= k30.Contact) then
-			local n54 = if k30.Animation then k30.Animation.TimePosition >= k30.Contact else n49 >= k30.ContactAt
+		if n30 and (t23 ~= n30.Track or p23 ~= n30.Contact) then
+			local n54 = if n30.Animation then n30.Animation.TimePosition >= n30.Contact else n49 >= n30.ContactAt
 			if n54 and r10 then
 				r63()
 			end
@@ -6767,7 +6767,7 @@ v16(r66.Heartbeat, function(v20)
 		p76.f53(v76)
 		t82.f4c(v76.Cooldown)
 		if not t23 then
-			t82.Detail.Text = t36 or (if r62 then "Watching for attacks" else p62)
+			t82.Detail.Text = m35 or (if r62 then "Watching for attacks" else p62)
 		end
 		t82.Counters.Text = string.format("Observed %d   Incoming %d\nSent %d   Matched %d", r17.Detected, r17.Incoming, r17.Sent, r17.Confirmed)
 		if workspace.CurrentCamera then
@@ -6792,5 +6792,5 @@ end
 if r17.Alive then
 	t82.Gui.Parent = p56
 	t82.f33()
-	r46 = n45.f13(q56, q42, v16, v37.f2d, n42)
+	r46 = n45.f13(q56, q42, v16, p37.f2d, n42)
 end
