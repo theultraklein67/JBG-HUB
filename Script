@@ -1692,212 +1692,6 @@ return m34
 
 end)()
 
-local m92 = (function()
-local m92 = {}
-
-function m92.f45(k40, k41, v93, q93, q92, r35, v16)
-	if #k40 < 4096 then
-		table.insert(k40, {k41, v93, q93, q92, r35, math.round(v16.R * 255), math.round(v16.G * 255), math.round(v16.B * 255)})
-	end
-end
-
-function m92.f5c(k40, v93, q93, r42)
-	if r42.Visible and r42.Text ~= "" and #k40 < 4096 then
-		local v16 = r42.TextColor3
-		local r84 = r42.Text:gsub("%c", " ")
-		local k26 = utf8.offset(r84, 257)
-		table.insert(k40, {"Text", v93, q93, if k26 then r84:sub(1, k26 - 1) else r84, math.round(v16.R * 255), math.round(v16.G * 255), math.round(v16.B * 255), r42.TextSize})
-	end
-end
-
-function m92.f15(v75, q37, t87, t13)
-	local v69 = {}
-	local q26 = false
-	local m1 = true
-	local p32 = 0
-	local m73 = nil
-	local v78 = nil
-	local r18 = {}
-	local k66 = false
-	local v9 = false
-	local q72 = false
-	local n59 = nil
-	local r53 = 0
-	local m42 = -math.huge
-	local q88 = type(t87.Connect) ~= "function"
-	local n37 = false
-	local q79 = "Off"
-	local function t75(r84)
-		if r84 ~= q79 then
-			q79 = r84
-			t13(r84)
-		end
-	end
-	local function m15()
-		for k93, t18 in r18 do
-			t18:Disconnect()
-		end
-		table.clear(r18)
-		local n62 = v78
-		v78 = nil
-		k66 = false
-		if n62 then
-			pcall(n62.Close, n62)
-		end
-	end
-	local function m14(n62)
-		if n62 and n37 and type(t87.Request) == "function" then
-			task.spawn(function()
-				pcall(t87.Request, {Url = "http://127.0.0.1:27931/jbg-esp/frame", Method = "POST", Headers = {["Content-Type"] = "application/json"}, Body = q37:JSONEncode({Type = "Clear", Version = 1, Session = n62})})
-			end)
-		end
-	end
-	local function v30()
-		if not m1 or not q26 or v9 or not n59 or os.clock() < r53 then
-			return
-		end
-		local t21 = p32
-		if not q88 and not v78 then
-			v9 = true
-			local p81, t18 = pcall(t87.Connect, "ws://127.0.0.1:27931/jbg-esp")
-			v9 = false
-			if not m1 or t21 ~= p32 then
-				if p81 then
-					pcall(t18.Close, t18)
-				end
-				return
-			end
-			if not p81 then
-				q88 = type(t87.Request) == "function"
-				r53 = os.clock() + 1
-				t75("Start the Windows overlay helper")
-				return
-			end
-			v78 = t18
-			table.insert(r18, t18.OnMessage:Connect(function(v48)
-				if not m1 or t21 ~= p32 then
-					return
-				end
-				local r22, k21 = pcall(q37.JSONDecode, q37, v48)
-				if r22 and type(k21) == "table" and k21.Version == 1 and k21.CaptureExcluded == true then
-					k66 = true
-					t75("Windows overlay connected")
-				else
-					m15()
-					r53 = os.clock() + 1
-					t75("Windows capture exclusion unavailable")
-				end
-			end))
-			table.insert(r18, t18.OnClose:Connect(function()
-				if m1 and t21 == p32 then
-					m15()
-					q88 = type(t87.Request) == "function"
-					r53 = os.clock() + 1
-					t75("Windows overlay disconnected")
-				end
-			end))
-			local q73 = pcall(t18.Send, t18, q37:JSONEncode({Type = "Hello", Version = 1}))
-			if not q73 then
-				m15()
-				q88 = type(t87.Request) == "function"
-				r53 = os.clock() + 1
-				t75("Start the Windows overlay helper")
-			end
-			return
-		end
-		if not q88 and not k66 then
-			return
-		end
-		if q88 and type(t87.Request) ~= "function" then
-			t75("Executor needs localhost HTTP or WebSocket")
-			return
-		end
-		if q88 and os.clock() - m42 < 1 / 30 then
-			return
-		end
-		local k57 = n59
-		n59 = nil
-		k57.Type = "Frame"
-		k57.Version = 1
-		k57.Session = m73
-		local n7 = q37:JSONEncode(k57)
-		m42 = os.clock()
-		if not q88 then
-			if not pcall(v78.Send, v78, n7) then
-				m15()
-				q88 = type(t87.Request) == "function"
-				r53 = os.clock() + 1
-				t75("Windows overlay disconnected")
-			end
-			return
-		end
-		v9 = true
-		n37 = true
-		local p81, r69 = pcall(t87.Request, {Url = "http://127.0.0.1:27931/jbg-esp/frame", Method = "POST", Headers = {["Content-Type"] = "application/json"}, Body = n7})
-		v9 = false
-		if not m1 or t21 ~= p32 then
-			m14(k57.Session)
-			return
-		end
-		local r22, k21 = false, nil
-		if p81 and type(r69) == "table" and r69.StatusCode == 200 and type(r69.Body) == "string" then
-			r22, k21 = pcall(q37.JSONDecode, q37, r69.Body)
-		end
-		if r22 and type(k21) == "table" and k21.Version == 1 and k21.CaptureExcluded == true then
-			t75("Windows overlay connected")
-		else
-			r53 = os.clock() + 1
-			t75("Start the Windows overlay helper")
-		end
-	end
-	function v69.f46()
-		if q26 == (v75.StreamproofESP == true) then
-			return
-		end
-		local n62 = m73
-		q26 = v75.StreamproofESP == true
-		p32 += 1
-		n59 = nil
-		r53 = 0
-		m42 = -math.huge
-		q88 = type(t87.Connect) ~= "function"
-		m15()
-		if not v9 then
-			m14(n62)
-		end
-		m73 = if q26 then q37:GenerateGUID(false) else nil
-		t75(if q26 then "Connecting to Windows overlay" else "Off")
-	end
-	function v69.f58(k57)
-		if not m1 or not q26 then
-			return
-		end
-		n59 = k57
-		if not q72 then
-			q72 = true
-			task.defer(function()
-				q72 = false
-				v30()
-			end)
-		end
-	end
-	function v69.f17()
-		m1 = false
-		p32 += 1
-		n59 = nil
-		m15()
-		if not v9 then
-			m14(m73)
-		end
-	end
-	v69.f46()
-	return v69
-end
-
-return m92
-
-end)()
-
 local p25 = (function()
 local p25 = {}
 local t71 = {RunicStone = true, RunicStoneCommon = true, RunicStoneUncommon = true, RunicStoneRare = true, RunicStoneLegendary = true, CommonRunicStone = true, UncommonRunicStone = true, RareRunicStone = true, LegendaryRunicStone = true, ["Common Runic Stone"] = true, ["Uncommon Runic Stone"] = true, ["Rare Runic Stone"] = true, ["Legendary Runic Stone"] = true}
@@ -2126,7 +1920,7 @@ local function r84(k58, v51)
 	return r42
 end
 
-function p25.f15(v75, m17, r46, v11)
+function p25.f15(v75, m17, r46)
 	local r61 = game:GetService("Players")
 	local r16 = game:GetService("CollectionService")
 	local m70 = game:GetService("RunService")
@@ -2141,7 +1935,6 @@ function p25.f15(v75, m17, r46, v11)
 	n33.ResetOnSpawn = false
 	n33.DisplayOrder = 140
 	n33.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	n33.Enabled = not v75.StreamproofESP
 	n33.Parent = r46:WaitForChild("PlayerGui")
 	local q13 = {}
 	local k40 = {}
@@ -2261,21 +2054,6 @@ function p25.f15(v75, m17, r46, v11)
 	end
 
 	function v69.f46()
-		n33.Enabled = not v75.StreamproofESP
-		if v75.StreamproofESP then
-			for k93, p67 in q13 do
-				p67.Box.Visible = false
-			end
-			for k93, p67 in v83 do
-				p67.Gui.Enabled = false
-			end
-			for k93, p67 in k40 do
-				p67.Gui.Enabled = false
-			end
-		end
-		if v11 then
-			v11.f46()
-		end
 		if v75.NPCESP then
 			m53 = m53 or require(v68:WaitForChild("Libraries"):WaitForChild("NpcFolder"))
 		else
@@ -2372,16 +2150,10 @@ function p25.f15(v75, m17, r46, v11)
 		end
 	end)
 	local function n24(p55: boolean?)
-		local q80 = v75.StreamproofESP == true
-		n33.Enabled = not q80
-		local m40 = if q80 then {} else nil
 		local p10 = workspace.CurrentCamera
 		if not p10 then
 			for k93, p67 in q13 do
 				p67.Box.Visible = false
-			end
-			if v11 and q80 then
-				v11.f58({Width = 1, Height = 1, Items = {}})
 			end
 			return
 		end
@@ -2413,25 +2185,10 @@ function p25.f15(v75, m17, r46, v11)
 					if t46 then
 						p67.Distance.Text = string.format("%.0f m", (t46.CFrame.Position - t34.CFrame.Position).Magnitude * 0.28)
 					end
-					if m40 then
-						local v93, q93 = n61.X + q8.X / 2, n61.Y
-						if v75[k41 .. "Boxes"] then
-							m92.f45(m40, "Rect", n61.X, q93, q8.X, q8.Y, p67.Outline:FindFirstChildOfClass("UIStroke").Color)
-						end
-						if p67.Health.Visible then
-							local q92 = math.clamp(q8.X, 36, 76)
-							m92.f45(m40, "Fill", v93 - q92 / 2, q93 - 10, q92, 4, p67.Health.BackgroundColor3)
-							m92.f45(m40, "Fill", v93 - q92 / 2, q93 - 10, q92 * p67.Fill.Size.X.Scale, 4, p67.Fill.BackgroundColor3)
-						end
-						m92.f5c(m40, v93, q93 - (if p67.Health.Visible then 20.5 else 12.5), p67.NumericalHP)
-						m92.f5c(m40, v93, q93 + q8.Y + 13.5, p67.Name)
-						m92.f5c(m40, v93, q93 + q8.Y + (if p67.Name.Visible then 31.5 else 12.5), p67.Distance)
-						p67.Box.Visible = false
-					end
 				end
 			end
 		end
-		if p55 and not q80 then
+		if p55 then
 			return
 		end
 		for m69, p67 in v83 do
@@ -2454,16 +2211,6 @@ function p25.f15(v75, m17, r46, v11)
 				p67.Name.Text = if t38 and t38.DisplayName ~= "" then string.split(t38.DisplayName, "\n")[1] else tostring(m69:GetAttribute("Dialogue") or m69.Name)
 				p67.Distance.Visible = v75.NPCDistance and t46 ~= nil
 				p67.Distance.Position = UDim2.fromOffset(0, if v75.NPCNametag then 20 else 0)
-				if m40 then
-					if p67.Gui.Enabled then
-						local p61, v90 = p10:WorldToViewportPoint(m58.CFrame.Position + p67.Gui.StudsOffsetWorldSpace)
-						if v90 and p61.Z > 0 then
-							m92.f5c(m40, p61.X, p61.Y - 10, p67.Name)
-							m92.f5c(m40, p61.X, p61.Y + (if v75.NPCNametag then 9 else -11), p67.Distance)
-						end
-					end
-					p67.Gui.Enabled = false
-				end
 			end
 		end
 		for m69, p67 in k40 do
@@ -2480,19 +2227,7 @@ function p25.f15(v75, m17, r46, v11)
 				p67.Gui.Enabled = v75.TrinketESP and not v75.HiddenRarities[p25.f40(m69, v51, k65)] and p67.Gui.Adornee ~= nil
 				p67.Label.Text = v51
 				p67.Label.TextColor3 = if v51 == "Echo Orb" then Color3.fromRGB(255, 65, 65) else Color3.fromRGB(255, 220, 135)
-				if m40 then
-					if p67.Gui.Enabled then
-						local p61, v90 = p10:WorldToViewportPoint(p67.Gui.Adornee.CFrame.Position + p67.Gui.StudsOffsetWorldSpace)
-						if v90 and p61.Z > 0 then
-							m92.f5c(m40, p61.X, p61.Y, p67.Label)
-						end
-					end
-					p67.Gui.Enabled = false
-				end
 			end
-		end
-		if v11 and m40 then
-			v11.f58({Width = math.round(p10.ViewportSize.X), Height = math.round(p10.ViewportSize.Y), Items = m40})
 		end
 	end
 	local v10 = nil
@@ -2515,9 +2250,6 @@ function p25.f15(v75, m17, r46, v11)
 	m17(workspace:GetPropertyChangedSignal("CurrentCamera"), q91)
 	q91()
 	function v69.f17()
-		if v11 then
-			v11.f17()
-		end
 		if v10 then
 			v10:Disconnect()
 		end
@@ -4629,7 +4361,7 @@ function v40.f15(v75, m17, m85, v88, p75, q32, p74, q74, k32, m74, v3, t74, k74,
 	local t6 = v17(q31, "Hide", 321, 15, 70, 23, "Hide", r84)
 	local t83 = n8(q31, "Tabs", 24, 48, 372, 27, nil, 7)
 	local p58 = n8(q31, "Pages", 28, 98, 364, 169, nil, 6)
-	local p35 = {Config = 320, Visuals = 936, Misc = 280, Activity = 400}
+	local p35 = {Config = 320, Visuals = 832, Misc = 280, Activity = 400}
 	local t69 = nil
 	local n14 = nil
 	local n16 = nil
@@ -4956,14 +4688,6 @@ function v40.f15(v75, m17, m85, v88, p75, q32, p74, q74, k32, m74, v3, t74, k74,
 		end)
 		n24()
 	end
-	p33(p58.Visuals, "CaptureGroup", "Capture", 4, 697, 356, 86)
-	local n11 = v70(p58.Visuals, "StreamproofESP", 16, 715, "Streamproof ESP (Windows)", function()
-		p75("StreamproofESP", not v75.StreamproofESP)
-	end)
-	n11.Size = UDim2.fromOffset(332, 24)
-	n11.Label.Size = UDim2.fromOffset(308, 24)
-	local k11 = r42(p58.Visuals, "CaptureStatus", 16, 746, 332, 26, "Off", 11, m50)
-	k11.TextWrapped = true
 	p33(p58.Misc, "TimersGroup", "Timers", 4, 7, 172, 108)
 	local r31 = r42(p58.Misc, "Foundry", 12, 17, 156, 20, "<b>Foundry:</b> Unavailable", 11, r84)
 	r31.RichText = true
@@ -5102,9 +4826,6 @@ function v40.f15(v75, m17, m85, v88, p75, q32, p74, q74, k32, m74, v3, t74, k74,
 		f53 = function(r19)
 			m81.Text = "Surge CD: " .. r19
 		end,
-		f50 = function(p11)
-			k11.Text = p11
-		end,
 		f51 = function(v51)
 			k14.Label.Text = v51
 		end,
@@ -5170,7 +4891,6 @@ end
 local v75 = {
 	Enabled = false,
 	Buffer = false,
-	StreamproofESP = false,
 	PlayerESP = false,
 	PlayerBoxes = true,
 	PlayerNametag = true,
@@ -5221,7 +4941,7 @@ local p72 = v75.AutoOpenPresents
 v75.AutoOpenPresents = false
 
 local m18 = {
-	Build = "fee7f9c9dbb0",
+	Build = "62fb19b19a48",
 	Settings = v75,
 	Alive = true,
 	Detected = 0,
@@ -5493,11 +5213,11 @@ function m18.SetStreamerMode(q26)
 end
 
 function m18.SetVisual(v51, q26)
-	if not table.find({"PlayerESP", "PlayerBoxes", "PlayerNametag", "PlayerHealthBar", "PlayerNumericalHP", "PlayerDistance", "MobESP", "MobBoxes", "MobNametag", "MobHealthBar", "MobNumericalHP", "MobDistance", "NPCESP", "NPCNametag", "NPCDistance", "TrinketESP", "StreamproofESP", "SurgeBar"}, v51) then
+	if not table.find({"PlayerESP", "PlayerBoxes", "PlayerNametag", "PlayerHealthBar", "PlayerNumericalHP", "PlayerDistance", "MobESP", "MobBoxes", "MobNametag", "MobHealthBar", "MobNumericalHP", "MobDistance", "NPCESP", "NPCNametag", "NPCDistance", "TrinketESP", "SurgeBar"}, v51) then
 		return
 	end
 	v75[v51] = q26 == true
-	if n90 and (v51 == "PlayerESP" or v51 == "MobESP" or v51 == "NPCESP" or v51 == "TrinketESP" or v51 == "StreamproofESP") then
+	if n90 and (v51 == "PlayerESP" or v51 == "MobESP" or v51 == "NPCESP" or v51 == "TrinketESP") then
 		n90.f46()
 	end
 	if r88 then
@@ -5708,9 +5428,8 @@ end, m18.Unload, m18.SetVisual, m18.GetDiagnostics, m18.SetClassConfig, m18.SetA
 	return n90.f1d()
 end, m18.SetRarityHidden, v3, m18.SetAppearance, m18.SetAutoOpenPresents, m18.SetColor, m18.SetBuffer, m18.SetKeybind, m18.SetStreamerMode)
 v80 = p80.f15(r46.PlayerGui, v75, m17)
-n90 = p25.f15(v75, m17, r46, m92.f15(v75, game:GetService("HttpService"), {Connect = if type(WebSocket) == "table" and type(WebSocket.connect) == "function" then WebSocket.connect elseif type(websocket) == "table" and type(websocket.connect) == "function" then websocket.connect else nil, Request = if type(request) == "function" then request elseif type(http_request) == "function" then http_request elseif type(http) == "table" and type(http.request) == "function" then http.request else nil}, function(r84)
-	r88.f50(r84)
-end))
+n90 = p25.f15(v75, m17, r46)
+
 k19 = p3.f15(r46, workspace, v75, v3, function(n26)
 	assert(type(writefile) == "function" and type(getcustomasset) == "function" and type(crypt) == "table" and type(crypt.base64decode) == "function", "MacSploit local cosmetic asset loading is unavailable.")
 	writefile(v3.AssetFile, crypt.base64decode(n26))
