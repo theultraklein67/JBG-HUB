@@ -1693,137 +1693,188 @@ return m34
 end)()
 
 local m92 = (function()
-local NativeDrawing = {}
+local HelperESP = {}
 
-function NativeDrawing.Rect(Items, Kind, X, Y, Width, Height, Color)
+function HelperESP.Rect(Items, Kind, X, Y, Width, Height, Color)
 	if #Items < 4096 then
 		table.insert(Items, {Kind, X, Y, Width, Height, math.round(Color.R * 255), math.round(Color.G * 255), math.round(Color.B * 255)})
 	end
 end
 
-function NativeDrawing.Text(Items, X, Y, Label)
+function HelperESP.Text(Items, X, Y, Label)
 	if Label.Visible and Label.Text ~= "" and #Items < 4096 then
+		local Color = Label.TextColor3
 		local Text = Label.Text:gsub("%c", " ")
 		local End = utf8.offset(Text, 257)
-		table.insert(Items, {"Text", X, Y, if End then Text:sub(1, End - 1) else Text, math.round(Label.TextColor3.R * 255), math.round(Label.TextColor3.G * 255), math.round(Label.TextColor3.B * 255), Label.TextSize})
+		table.insert(Items, {"Text", X, Y, if End then Text:sub(1, End - 1) else Text, math.round(Color.R * 255), math.round(Color.G * 255), math.round(Color.B * 255), Label.TextSize})
 	end
 end
 
-function NativeDrawing.Create(Report)
-	if type(Drawing) ~= "table" or type(Drawing.new) ~= "function" then
-		Report("ESP disabled: native Drawing API unavailable")
-		return nil
-	end
-
-	local EnableCapture = nil
-	local ReadCapture = nil
-	for _, API in {{Set = setstreamproof, Get = isstreamproof}, {Set = setrenderhidden, Get = isrenderhidden}, {Set = setdrawinghidden, Get = isdrawinghidden}} do
-		if type(API.Set) == "function" then
-			EnableCapture = API.Set
-			ReadCapture = API.Get
-			break
+function HelperESP.Create(Changed)
+	local Http = game:GetService("HttpService")
+	local Transport = {Connect = if type(WebSocket) == "table" and type(WebSocket.connect) == "function" then WebSocket.connect elseif type(websocket) == "table" and type(websocket.connect) == "function" then websocket.connect else nil, Request = if type(request) == "function" then request elseif type(http_request) == "function" then http_request elseif type(http) == "table" and type(http.request) == "function" then http.request else nil}
+	local Result = {}
+	local Alive = true
+	local Session = Http:GenerateGUID(false)
+	local Socket = nil
+	local Connections = {}
+	local Ready = false
+	local Busy = false
+	local Scheduled = false
+	local Pending = nil
+	local NextAttempt = 0
+	local LastSend = -math.huge
+	local UseHttp = type(Transport.Connect) ~= "function"
+	local HttpUsed = false
+	local Status = ""
+	local function SetStatus(Text)
+		if Text ~= Status then
+			Status = Text
+			Changed(Text)
 		end
 	end
-	if not EnableCapture then
-		Report("ESP disabled: executor exposes no capture-exclusion API")
-		return nil
+	local function CloseSocket()
+		for _, Connection in Connections do
+			Connection:Disconnect()
+		end
+		table.clear(Connections)
+		local Previous = Socket
+		Socket = nil
+		Ready = false
+		if Previous then
+			pcall(Previous.Close, Previous)
+		end
 	end
-	if type(ReadCapture) ~= "function" then
-		Report("ESP disabled: executor exposes no capture-exclusion status API")
-		return nil
+	local function Clear(Previous)
+		if Previous and HttpUsed and type(Transport.Request) == "function" then
+			task.spawn(function()
+				pcall(Transport.Request, {Url = "http://127.0.0.1:27931/jbg-esp/frame", Method = "POST", Headers = {["Content-Type"] = "application/json"}, Body = Http:JSONEncode({Type = "Clear", Version = 1, Session = Previous})})
+			end)
+		end
 	end
-	local Success, Accepted = pcall(EnableCapture, true)
-	if not Success or Accepted == false then
-		Report("ESP disabled: executor rejected capture exclusion")
-		return nil
+	local function Flush()
+		if not Alive or Busy or not Pending or os.clock() < NextAttempt then
+			return
+		end
+		if not UseHttp and not Socket then
+			Busy = true
+			local Success, Connection = pcall(Transport.Connect, "ws://127.0.0.1:27931/jbg-esp")
+			Busy = false
+			if not Alive then
+				if Success then
+					pcall(Connection.Close, Connection)
+				end
+				return
+			end
+			if not Success then
+				UseHttp = type(Transport.Request) == "function"
+				NextAttempt = os.clock() + 1
+				SetStatus("Start the Windows overlay helper")
+				return
+			end
+			Socket = Connection
+			table.insert(Connections, Connection.OnMessage:Connect(function(Message)
+				if not Alive then
+					return
+				end
+				local Decoded, Data = pcall(Http.JSONDecode, Http, Message)
+				if Decoded and type(Data) == "table" and Data.Version == 1 and Data.CaptureExcluded == true then
+					Ready = true
+					SetStatus("Windows overlay connected")
+				else
+					CloseSocket()
+					NextAttempt = os.clock() + 1
+					SetStatus("Windows capture exclusion unavailable")
+				end
+			end))
+			table.insert(Connections, Connection.OnClose:Connect(function()
+				if Alive then
+					CloseSocket()
+					UseHttp = type(Transport.Request) == "function"
+					NextAttempt = os.clock() + 1
+					SetStatus("Windows overlay disconnected")
+				end
+			end))
+			local Sent = pcall(Connection.Send, Connection, Http:JSONEncode({Type = "Hello", Version = 1}))
+			if not Sent then
+				CloseSocket()
+				UseHttp = type(Transport.Request) == "function"
+				NextAttempt = os.clock() + 1
+				SetStatus("Start the Windows overlay helper")
+			end
+			return
+		end
+		if not UseHttp and not Ready then
+			return
+		end
+		if UseHttp and type(Transport.Request) ~= "function" then
+			SetStatus("Executor needs localhost HTTP or WebSocket")
+			return
+		end
+		if UseHttp and os.clock() - LastSend < 1 / 30 then
+			return
+		end
+		local Packet = Pending
+		Pending = nil
+		Packet.Type = "Frame"
+		Packet.Version = 1
+		Packet.Session = Session
+		local Body = Http:JSONEncode(Packet)
+		LastSend = os.clock()
+		if not UseHttp then
+			if not pcall(Socket.Send, Socket, Body) then
+				CloseSocket()
+				UseHttp = type(Transport.Request) == "function"
+				NextAttempt = os.clock() + 1
+				SetStatus("Windows overlay disconnected")
+			end
+			return
+		end
+		Busy = true
+		HttpUsed = true
+		local Success, Response = pcall(Transport.Request, {Url = "http://127.0.0.1:27931/jbg-esp/frame", Method = "POST", Headers = {["Content-Type"] = "application/json"}, Body = Body})
+		Busy = false
+		if not Alive then
+			Clear(Packet.Session)
+			return
+		end
+		local Decoded, Data = false, nil
+		if Success and type(Response) == "table" and Response.StatusCode == 200 and type(Response.Body) == "string" then
+			Decoded, Data = pcall(Http.JSONDecode, Http, Response.Body)
+		end
+		if Decoded and type(Data) == "table" and Data.Version == 1 and Data.CaptureExcluded == true then
+			SetStatus("Windows overlay connected")
+		else
+			NextAttempt = os.clock() + 1
+			SetStatus("Start the Windows overlay helper")
+		end
 	end
-	local Confirmed, Enabled = pcall(ReadCapture)
-	if not Confirmed or Enabled ~= true then
-		Report("ESP disabled: executor did not confirm capture exclusion")
-		return nil
-	end
-	Report("Native ESP: executor reports capture exclusion enabled; recording verification required")
-
-	local Objects = {}
-	local Alive = true
-	local Renderer = {}
-	function Renderer.Submit(Frame)
+	function Result.Submit(Packet)
 		if not Alive then
 			return
 		end
-		for Index, Item in Frame.Items do
-			local Entry = Objects[Index]
-			if Entry and Entry.Kind ~= Item[1] then
-				Entry.Object:Remove()
-				if Entry.Shadow then
-					Entry.Shadow:Remove()
-				end
-				Objects[Index] = nil
-				Entry = nil
-			end
-			if not Entry then
-				Entry = {Kind = Item[1], Object = Drawing.new(if Item[1] == "Text" then "Text" else "Square")}
-				Entry.Object.Visible = false
-				Entry.Object.Transparency = 1
-				Entry.Object.ZIndex = 2
-				if Item[1] == "Text" then
-					Entry.Object.Center = true
-					Entry.Object.Outline = true
-					Entry.Object.OutlineColor = Color3.new(0, 0, 0)
-					Entry.Object.Font = 3
-				elseif Item[1] == "Rect" then
-					Entry.Object.Filled = false
-					Entry.Object.Thickness = 1
-					Entry.Shadow = Drawing.new("Square")
-					Entry.Shadow.Visible = false
-					Entry.Shadow.Transparency = 1
-					Entry.Shadow.Color = Color3.new(0, 0, 0)
-					Entry.Shadow.Filled = false
-					Entry.Shadow.Thickness = 3
-					Entry.Shadow.ZIndex = 1
-				else
-					Entry.Object.Filled = true
-				end
-				Objects[Index] = Entry
-			end
-			if Item[1] == "Text" then
-				Entry.Object.Text = Item[4]
-				Entry.Object.Size = Item[8]
-				Entry.Object.Color = Color3.fromRGB(Item[5], Item[6], Item[7])
-				Entry.Object.Position = Vector2.new(Item[2], Item[3] - Entry.Object.TextBounds.Y / 2)
-			else
-				Entry.Object.Position = Vector2.new(Item[2], Item[3])
-				Entry.Object.Size = Vector2.new(Item[4], Item[5])
-				Entry.Object.Color = Color3.fromRGB(Item[6], Item[7], Item[8])
-				if Entry.Shadow then
-					Entry.Shadow.Position = Entry.Object.Position
-					Entry.Shadow.Size = Entry.Object.Size
-					Entry.Shadow.Visible = true
-				end
-			end
-			Entry.Object.Visible = true
-		end
-		for Index = #Frame.Items + 1, #Objects do
-			Objects[Index].Object.Visible = false
-			if Objects[Index].Shadow then
-				Objects[Index].Shadow.Visible = false
-			end
+		Pending = Packet
+		if not Scheduled then
+			Scheduled = true
+			task.defer(function()
+				Scheduled = false
+				Flush()
+			end)
 		end
 	end
-	function Renderer.Destroy()
+	function Result.Destroy()
 		Alive = false
-		for _, Entry in Objects do
-			Entry.Object:Remove()
-			if Entry.Shadow then
-				Entry.Shadow:Remove()
-			end
+		Pending = nil
+		CloseSocket()
+		if not Busy then
+			Clear(Session)
 		end
-		table.clear(Objects)
 	end
-	return Renderer
+	SetStatus("Connecting to Windows overlay")
+	return Result
 end
 
-return NativeDrawing
+return HelperESP
 
 end)()
 
@@ -4586,7 +4637,7 @@ function v40.f15(v75, m17, m85, v88, p75, q32, p74, q74, k32, m74, v3, t74, k74,
 	q31.ClipsDescendants = true
 	q31:SetAttribute("ExpandedHeight", 320)
 	r32(q31, 42, 27, 18, t36)
-	local n85 = r42(q31, "Title", 60, 12, 215, 30, "JBG HUB HELLA PEDO JIMMY", 18, t41, "Left", "Bold")
+	local n85 = r42(q31, "Title", 60, 12, 215, 30, "JBG HUB STREAM PROOF", 18, t41, "Left", "Bold")
 	n85.Active = true
 	local t6 = v17(q31, "Hide", 321, 15, 70, 23, "Hide", r84)
 	local t83 = n8(q31, "Tabs", 24, 48, 372, 27, nil, 7)
@@ -5171,7 +5222,7 @@ local p72 = v75.AutoOpenPresents
 v75.AutoOpenPresents = false
 
 local m18 = {
-	Build = "eab270f3de85",
+	Build = "c73cd2543eff",
 	Settings = v75,
 	Alive = true,
 	Detected = 0,
