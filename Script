@@ -941,6 +941,7 @@ function n63.fc(m9: {[number]: any}, k53, k73, r79, t37)
 		Target = m9[3],
 		ProjectileId = m9[4],
 		Transport = "Arrow",
+		PacketAge = v1,
 		Mode = m9[2],
 		Origin = m9[5],
 		Started = k53 - v1,
@@ -4403,7 +4404,7 @@ function v40.f15(v75, m17, m85, v88, p75, q32, p74, q74, k32, m74, v3, t74, k74,
 	q31.ClipsDescendants = true
 	q31:SetAttribute("ExpandedHeight", 320)
 	r32(q31, 42, 27, 18, t36)
-	local n85 = r42(q31, "Title", 60, 12, 215, 30, "JBG HUB no stream proof", 18, t41, "Left", "Bold")
+	local n85 = r42(q31, "Title", 60, 12, 215, 30, "JBG HUB Arrow fix", 18, t41, "Left", "Bold")
 	n85.Active = true
 	local t6 = v17(q31, "Hide", 321, 15, 70, 23, "Hide", r84)
 	local t83 = n8(q31, "Tabs", 24, 48, 372, 27, nil, 7)
@@ -4988,7 +4989,7 @@ local p72 = v75.AutoOpenPresents
 v75.AutoOpenPresents = false
 
 local m18 = {
-	Build = "918a6cec5fa7",
+	Build = "1305b4ab06d5",
 	Settings = v75,
 	Alive = true,
 	Detected = 0,
@@ -5115,6 +5116,15 @@ local function q86(p, m66, m67, t24)
 	end
 	if m66 == "Sent" and p.LeadMs and p.LeadMs ~= v75.LeadMs then
 		n44 ..= string.format(" · input lead %g ms · ping %.0f ms", p.LeadMs, m18.Ping * 1000)
+	end
+	if p.Transport == "Arrow" then
+		n44 ..= string.format(" · %s · packet age %.0f ms · flight age %.0f ms · ping %.0f ms", p.Mode, p.PacketAge * 1000, math.max(os.clock() - p.Started, 0) * 1000, m18.Ping * 1000)
+		if p.Speed then
+			n44 ..= string.format(" · speed %.1f studs/s", p.Speed)
+		end
+		if m66 == "Projectile occluded" and p.Occlusion then
+			n44 ..= string.format(" · blocked by %s · ray hit %.1f studs", p.Occlusion.Instance:GetFullName(), p.Occlusion.Distance)
+		end
 	end
 	local n2 = p.Animation or p.CriticalTrack and p.CriticalTrack.Animation
 	if n2 and p.Id and (p.Data.Kind == "Weapon" or t61(p.Target)) then
@@ -6346,6 +6356,9 @@ local function m54(m9: {[number]: any}, r79: number?)
 				q86(n62, "Projectile ended")
 			end
 		elseif m9[2] == "Spawn" or m9[2] == "Seek" then
+			if n62 and n62.Sent and n62.Mode == m9[2] then
+				return
+			end
 			local p, m66 = n63.fc(m9, os.clock(), workspace:GetServerTimeNow(), r79, k3)
 			if p then
 				if n62 then
@@ -6355,6 +6368,9 @@ local function m54(m9: {[number]: any}, r79: number?)
 				p.Skill = m18.SkillList[v12] and v12 or nil
 				table.insert(m18.Projectiles, p)
 				q86(p, "Projectile launched")
+				if EvaluateParry then
+					EvaluateParry(0)
+				end
 			else
 				q86({Target = q83, Data = {Name = "Arrow"}}, m66)
 			end
@@ -7217,7 +7233,11 @@ EvaluateParry = function(k22)
 			continue
 		end
 		local m67, v69 = n63.f3b(p, k53, n7, t34.AssemblyLinearVelocity, math.max(0.35, v75.LeadMs / 1000 + m18.Ping / 2 + math.min(k22, 0.05)), q63 and function(n31, k85)
-			return workspace:Raycast(n31, k85 - n31, q63) ~= nil
+			local Hit = workspace:Raycast(n31, k85 - n31, q63)
+			if p.Transport == "Arrow" then
+				p.Occlusion = Hit
+			end
+			return Hit ~= nil
 		end)
 		if not m67 then
 			q86(p, v69)
