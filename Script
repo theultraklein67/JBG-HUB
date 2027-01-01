@@ -3109,6 +3109,7 @@ return {
 	},
 	Outfits = {
 		"Original",
+		"Roblox Clothes",
 		"Deepwoken - 11th Legion Plate (Male)",
 		"Deepwoken - AuroranGremor (Male)",
 		"Deepwoken - Authority Commander (Male)",
@@ -3344,446 +3345,492 @@ return {
 end)()
 
 local p3 = (function()
-local p3 = {}
-local k7 = {Head = true, Torso = true, ["Left Arm"] = true, ["Right Arm"] = true, ["Left Leg"] = true, ["Right Leg"] = true, UpperTorso = true, LowerTorso = true, LeftUpperArm = true, LeftLowerArm = true, LeftHand = true, RightUpperArm = true, RightLowerArm = true, RightHand = true, LeftUpperLeg = true, LeftLowerLeg = true, LeftFoot = true, RightUpperLeg = true, RightLowerLeg = true, RightFoot = true}
-local v50 = {Torso = "UpperTorso", ["Left Arm"] = "LeftUpperArm", ["Right Arm"] = "RightUpperArm", ["Left Leg"] = "LeftUpperLeg", ["Right Leg"] = "RightUpperLeg"}
-local p65 = {PurebredDrip = true, PaleBlood = true, ScalenScale = true, ScalenHand = true, PulseMembrane = true, PulseAura = true, PulseColor = true, PulseTrailTop = true, PulseTrailBottom = true}
+local Appearance = {}
+local BodyNames = {Head = true, Torso = true, ["Left Arm"] = true, ["Right Arm"] = true, ["Left Leg"] = true, ["Right Leg"] = true, UpperTorso = true, LowerTorso = true, LeftUpperArm = true, LeftLowerArm = true, LeftHand = true, RightUpperArm = true, RightLowerArm = true, RightHand = true, LeftUpperLeg = true, LeftLowerLeg = true, LeftFoot = true, RightUpperLeg = true, RightLowerLeg = true, RightFoot = true}
+local Mounts = {Torso = "UpperTorso", ["Left Arm"] = "LeftUpperArm", ["Right Arm"] = "RightUpperArm", ["Left Leg"] = "LeftUpperLeg", ["Right Leg"] = "RightUpperLeg"}
+local RacialEffects = {PurebredDrip = true, PaleBlood = true, ScalenScale = true, ScalenHand = true, PulseMembrane = true, PulseAura = true, PulseColor = true, PulseTrailTop = true, PulseTrailBottom = true}
 
-function p3.f27(p54, v13)
-	local r65 = false
-	while p54 and p54 ~= v13 do
-		if p54:GetAttribute("JBGRacialCopy") then
+function Appearance.IsRacialEffect(Object, Character)
+	local Racial = false
+	while Object and Object ~= Character do
+		if Object:GetAttribute("JBGRacialCopy") then
 			return false
 		end
-		r65 = r65 or p65[p54.Name] == true
-		p54 = p54.Parent
+		Racial = Racial or RacialEffects[Object.Name] == true
+		Object = Object.Parent
 	end
-	return p54 == v13 and r65
+	return Object == Character and Racial
 end
 
-function p3.f15(q60, t93, v75, k21, p45, m17, v46, r61, q69)
-	local v69 = {}
-	local p4 = nil
-	local v13 = nil
-	local r13 = {}
-	local q15 = {}
-	local p1 = false
-	local v73 = "Original"
-	local q81 = {}
-	local t55 = {}
-	local function m12(p54, t64, p89, k41)
-		table.insert(r13, {Object = p54, Property = t64, Value = p54[t64], Kind = k41})
-		p54[t64] = p89
-		return r13[#r13]
+function Appearance.Create(Player, World, Settings, Data, Load, Connect, Log, Players, Rig)
+	local Result = {}
+	local Assets = nil
+	local RobloxClothes = nil
+	local OutfitRequest = nil
+	local Alive = true
+	local Character = nil
+	local Changes = {}
+	local Clones = {}
+	local Adding = false
+	local SelectedRace = "Original"
+	local Suppressed = {}
+	local Observed = {}
+	local function Change(Object, Property, Value, Kind)
+		table.insert(Changes, {Object = Object, Property = Property, Value = Object[Property], Kind = Kind})
+		Object[Property] = Value
+		return Changes[#Changes]
 	end
-	local function p69(k41)
-		for r39 = #r13, 1, -1 do
-			local v27 = r13[r39]
-			if not k41 or v27.Kind == k41 then
-				if v27.Property == "Parent" or v27.Object.Parent then
-					p1 = true
-					if v27.Property == "Parent" then
+	local function Restore(Kind)
+		for Index = #Changes, 1, -1 do
+			local Entry = Changes[Index]
+			if not Kind or Entry.Kind == Kind then
+				if Entry.Property == "Parent" or Entry.Object.Parent then
+					Adding = true
+					if Entry.Property == "Parent" then
 						pcall(function()
-							v27.Object.Parent = v27.Value
+							Entry.Object.Parent = Entry.Value
 						end)
 					else
-						v27.Object[v27.Property] = v27.Value
+						Entry.Object[Entry.Property] = Entry.Value
 					end
-					p1 = false
+					Adding = false
 				end
-				table.remove(r13, r39)
+				table.remove(Changes, Index)
 			end
 		end
-		for r39 = #q15, 1, -1 do
-			if not k41 or q15[r39].Kind == k41 then
-				q15[r39].Object:Destroy()
-				table.remove(q15, r39)
+		for Index = #Clones, 1, -1 do
+			if not Kind or Clones[Index].Kind == Kind then
+				Clones[Index].Object:Destroy()
+				table.remove(Clones, Index)
 			end
 		end
-		if not k41 or k41 == "Race" then
-			table.clear(q81)
+		if not Kind or Kind == "Race" then
+			table.clear(Suppressed)
 		end
 	end
-	local function v81(p54)
-		if v73 == "Original" or not p3.f27(p54, v13) then
+	local function Suppress(Object)
+		if SelectedRace == "Original" or not Appearance.IsRacialEffect(Object, Character) then
 			return
 		end
-		local t64, p89
-		if p54:IsA("ParticleEmitter") or p54:IsA("Beam") or p54:IsA("Trail") or p54:IsA("Light") then
-			t64, p89 = "Enabled", false
-		elseif p54:IsA("Decal") or p54:IsA("Texture") or p54:IsA("BasePart") then
-			t64, p89 = "Transparency", 1
+		local Property, Value
+		if Object:IsA("ParticleEmitter") or Object:IsA("Beam") or Object:IsA("Trail") or Object:IsA("Light") then
+			Property, Value = "Enabled", false
+		elseif Object:IsA("Decal") or Object:IsA("Texture") or Object:IsA("BasePart") then
+			Property, Value = "Transparency", 1
 		else
 			return
 		end
-		q81[p54] = q81[p54] or {}
-		if not q81[p54][t64] then
-			p1 = true
-			q81[p54][t64] = m12(p54, t64, p89, "Race")
-			p1 = false
-			if p54:IsA("ParticleEmitter") then
-				p54:Clear()
+		Suppressed[Object] = Suppressed[Object] or {}
+		if not Suppressed[Object][Property] then
+			Adding = true
+			Suppressed[Object][Property] = Change(Object, Property, Value, "Race")
+			Adding = false
+			if Object:IsA("ParticleEmitter") then
+				Object:Clear()
 			end
 		end
-		t55[p54] = t55[p54] or {}
-		if not t55[p54][t64] then
-			t55[p54][t64] = true
-			m17(p54:GetPropertyChangedSignal(t64), function()
-				local v27 = q81[p54] and q81[p54][t64]
-				if v27 and not p1 and v73 ~= "Original" and p54.Parent and p54[t64] ~= p89 then
-					v27.Value = p54[t64]
-					p1 = true
-					p54[t64] = p89
-					p1 = false
-					if p54:IsA("ParticleEmitter") then
-						p54:Clear()
+		Observed[Object] = Observed[Object] or {}
+		if not Observed[Object][Property] then
+			Observed[Object][Property] = true
+			Connect(Object:GetPropertyChangedSignal(Property), function()
+				local Entry = Suppressed[Object] and Suppressed[Object][Property]
+				if Entry and not Adding and SelectedRace ~= "Original" and Object.Parent and Object[Property] ~= Value then
+					Entry.Value = Object[Property]
+					Adding = true
+					Object[Property] = Value
+					Adding = false
+					if Object:IsA("ParticleEmitter") then
+						Object:Clear()
 					end
 				end
 			end)
 		end
 	end
-	local function v32()
-		if not p4 then
-			p4 = p45(k21.Encoded)
-			assert(p4 and p4:FindFirstChild("Races") and p4:FindFirstChild("Outfits"), "The appearance asset bundle could not be loaded.")
+	local function GetAssets()
+		if not Assets then
+			Assets = Load(Data.Encoded)
+			assert(Assets and Assets:FindFirstChild("Races") and Assets:FindFirstChild("Outfits"), "The appearance asset bundle could not be loaded.")
 		end
-		return p4
+		return Assets
 	end
-	local function k(n78, k58, k41)
-		local p19 = n78:Clone()
-		table.insert(q15, {Object = p19, Kind = k41})
-		p1 = true
-		p19.Parent = k58
-		p1 = false
-		return p19
+	local function Add(Source, Parent, Kind)
+		local Copy = Source:Clone()
+		table.insert(Clones, {Object = Copy, Kind = Kind})
+		Adding = true
+		Copy.Parent = Parent
+		Adding = false
+		return Copy
 	end
-	local function q4(n78)
-		local q30 = v13:FindFirstChild("JBGAppearance")
-		if not q30 then
-			q30 = Instance.new("Folder")
-			q30.Name = "JBGAppearance"
-			q30:SetAttribute("JBGRacialCopy", true)
-			q30.Parent = v13
-			table.insert(q15, {Object = q30, Kind = "Race"})
+	local function Attach(Source)
+		local Folder = Character:FindFirstChild("JBGAppearance")
+		if not Folder then
+			Folder = Instance.new("Folder")
+			Folder.Name = "JBGAppearance"
+			Folder:SetAttribute("JBGRacialCopy", true)
+			Folder.Parent = Character
+			table.insert(Clones, {Object = Folder, Kind = "Race"})
 		end
-		local p19 = k(n78, q30, "Race")
-		local q67 = p19:GetAttribute("JBGHeadSize")
-		if q67 then
-			local v72 = v13.Head.Size.X / q67.X
-			for k93, p54 in p19:GetDescendants() do
-				if p54:IsA("BasePart") then
-					p54.Size *= v72
-				elseif p54:IsA("JointInstance") then
-					p54.C0 = CFrame.new(p54.C0.Position * v72) * p54.C0.Rotation
-					p54.C1 = CFrame.new(p54.C1.Position * v72) * p54.C1.Rotation
-				elseif p54:IsA("Attachment") then
-					p54.Position *= v72
+		local Copy = Add(Source, Folder, "Race")
+		local Reference = Copy:GetAttribute("JBGHeadSize")
+		if Reference then
+			local Scale = Character.Head.Size.X / Reference.X
+			for _, Object in Copy:GetDescendants() do
+				if Object:IsA("BasePart") then
+					Object.Size *= Scale
+				elseif Object:IsA("JointInstance") then
+					Object.C0 = CFrame.new(Object.C0.Position * Scale) * Object.C0.Rotation
+					Object.C1 = CFrame.new(Object.C1.Position * Scale) * Object.C1.Rotation
+				elseif Object:IsA("Attachment") then
+					Object.Position *= Scale
 				end
 			end
 		end
-		local t59 = p19:GetDescendants()
-		if p19:IsA("BasePart") then
-			table.insert(t59, p19)
+		local Parts = Copy:GetDescendants()
+		if Copy:IsA("BasePart") then
+			table.insert(Parts, Copy)
 		end
-		for k93, m58 in t59 do
-			if m58:IsA("LuaSourceContainer") or m58:IsA("Sound") or m58:IsA("Humanoid") then
-				m58:Destroy()
-			elseif m58:IsA("BasePart") then
-				m58.Anchored = false
-				m58.CanCollide = false
-				m58.CanTouch = false
-				m58.CanQuery = false
-				m58.Massless = true
-				m58.LocalTransparencyModifier = 0
+		for _, Part in Parts do
+			if Part:IsA("LuaSourceContainer") or Part:IsA("Sound") or Part:IsA("Humanoid") then
+				Part:Destroy()
+			elseif Part:IsA("BasePart") then
+				Part.Anchored = false
+				Part.CanCollide = false
+				Part.CanTouch = false
+				Part.CanQuery = false
+				Part.Massless = true
+				Part.LocalTransparencyModifier = 0
 			end
 		end
-		local p50 = false
-		for k93, p41 in p19:GetDescendants() do
-			if p41:IsA("JointInstance") then
-				local q28 = p41.Part0 and p41.Part0 ~= p19 and not p41.Part0:IsDescendantOf(p19)
-				local v51 = p41:GetAttribute("JBGMount") or (q28 and p41.Part0.Name) or (not p41.Part0 and "Head")
-				if not v51 then
-					if p41.Part1 and p41.Part1 ~= p19 and not p41.Part1:IsDescendantOf(p19) then
-						local q83 = v13:FindFirstChild(p41.Part1.Name) or v13:FindFirstChild(v50[p41.Part1.Name] or p41.Part1.Name)
-						if q83 and q83:IsA("BasePart") and p41.Part0 and (p41.Part0 == p19 or p41.Part0:IsDescendantOf(p19)) then
-							p41.Part1 = q83
-							p41.Part0.CFrame = q83.CFrame * p41.C1 * p41.C0:Inverse()
-							p50 = true
+		local Mounted = false
+		for _, Joint in Copy:GetDescendants() do
+			if Joint:IsA("JointInstance") then
+				local External = Joint.Part0 and Joint.Part0 ~= Copy and not Joint.Part0:IsDescendantOf(Copy)
+				local Name = Joint:GetAttribute("JBGMount") or (External and Joint.Part0.Name) or (not Joint.Part0 and "Head")
+				if not Name then
+					if Joint.Part1 and Joint.Part1 ~= Copy and not Joint.Part1:IsDescendantOf(Copy) then
+						local Target = Character:FindFirstChild(Joint.Part1.Name) or Character:FindFirstChild(Mounts[Joint.Part1.Name] or Joint.Part1.Name)
+						if Target and Target:IsA("BasePart") and Joint.Part0 and (Joint.Part0 == Copy or Joint.Part0:IsDescendantOf(Copy)) then
+							Joint.Part1 = Target
+							Joint.Part0.CFrame = Target.CFrame * Joint.C1 * Joint.C0:Inverse()
+							Mounted = true
 						else
-							p41:Destroy()
+							Joint:Destroy()
 						end
 					end
 					continue
 				end
-				local q83 = if p41:GetAttribute("JBGMount") then q69.part(v13, v51) else v13:FindFirstChild(v51) or v13:FindFirstChild(v50[v51] or v51)
-				if not p41.Part1 and p41.Parent:IsA("BasePart") then
-					p41.Part1 = p41.Parent
+				local Target = if Joint:GetAttribute("JBGMount") then Rig.part(Character, Name) else Character:FindFirstChild(Name) or Character:FindFirstChild(Mounts[Name] or Name)
+				if not Joint.Part1 and Joint.Parent:IsA("BasePart") then
+					Joint.Part1 = Joint.Parent
 				end
-				if q83 and q83:IsA("BasePart") and p41.Part1 and (p41.Part1 == p19 or p41.Part1:IsDescendantOf(p19)) then
-					if p41:GetAttribute("JBGMount") then
-						p41.C0 = q69.offset(v13, v51) * p41.C0
+				if Target and Target:IsA("BasePart") and Joint.Part1 and (Joint.Part1 == Copy or Joint.Part1:IsDescendantOf(Copy)) then
+					if Joint:GetAttribute("JBGMount") then
+						Joint.C0 = Rig.offset(Character, Name) * Joint.C0
 					end
-					p41.Part0 = q83
-					p41.Part1.CFrame = q83.CFrame * p41.C0 * p41.C1:Inverse()
-					p50 = true
-				elseif q28 then
-					p41:Destroy()
+					Joint.Part0 = Target
+					Joint.Part1.CFrame = Target.CFrame * Joint.C0 * Joint.C1:Inverse()
+					Mounted = true
+				elseif External then
+					Joint:Destroy()
 				end
-			elseif p41:IsA("WeldConstraint") then
-				for k93, k26 in {"Part0", "Part1"} do
-					local m58 = p41[k26]
-					local k56 = p41[if k26 == "Part0" then "Part1" else "Part0"]
-					if m58 and m58 ~= p19 and not m58:IsDescendantOf(p19) then
-						local q83 = v13:FindFirstChild(m58.Name) or v13:FindFirstChild(v50[m58.Name] or m58.Name)
-						if q83 and q83:IsA("BasePart") and k56 and (k56 == p19 or k56:IsDescendantOf(p19)) then
-							k56.CFrame = q83.CFrame * m58.CFrame:ToObjectSpace(k56.CFrame)
-							p41[k26] = q83
-							p50 = true
+			elseif Joint:IsA("WeldConstraint") then
+				for _, End in {"Part0", "Part1"} do
+					local Part = Joint[End]
+					local Other = Joint[if End == "Part0" then "Part1" else "Part0"]
+					if Part and Part ~= Copy and not Part:IsDescendantOf(Copy) then
+						local Target = Character:FindFirstChild(Part.Name) or Character:FindFirstChild(Mounts[Part.Name] or Part.Name)
+						if Target and Target:IsA("BasePart") and Other and (Other == Copy or Other:IsDescendantOf(Copy)) then
+							Other.CFrame = Target.CFrame * Part.CFrame:ToObjectSpace(Other.CFrame)
+							Joint[End] = Target
+							Mounted = true
 						else
-							p41:Destroy()
+							Joint:Destroy()
 							break
 						end
 					end
 				end
 			end
 		end
-		local r34 = if p19:IsA("BasePart") then p19 else p19:FindFirstChild("Handle") or p19:FindFirstChildWhichIsA("BasePart", true)
-		if r34 and not p50 then
-			local n4 = r34:FindFirstChildWhichIsA("Attachment")
-			local n83 = n4 and v13:FindFirstChild(n4.Name, true)
-			if n83 and n83:IsDescendantOf(p19) then
-				n83 = nil
-				for k93, m58 in v13:GetChildren() do
-					if m58:IsA("BasePart") and m58:FindFirstChild(n4.Name) then
-						n83 = m58[n4.Name]
+		local Handle = if Copy:IsA("BasePart") then Copy else Copy:FindFirstChild("Handle") or Copy:FindFirstChildWhichIsA("BasePart", true)
+		if Handle and not Mounted then
+			local Attachment = Handle:FindFirstChildWhichIsA("Attachment")
+			local TargetAttachment = Attachment and Character:FindFirstChild(Attachment.Name, true)
+			if TargetAttachment and TargetAttachment:IsDescendantOf(Copy) then
+				TargetAttachment = nil
+				for _, Part in Character:GetChildren() do
+					if Part:IsA("BasePart") and Part:FindFirstChild(Attachment.Name) then
+						TargetAttachment = Part[Attachment.Name]
 						break
 					end
 				end
 			end
-			local r50 = n78:GetAttribute("JBGMount") or "Head"
-			local q83 = if n83 then n83.Parent else q69.part(v13, r50)
-			if q83 then
-				local r92 = Instance.new("Weld")
-				r92.Part0 = q83
-				r92.Part1 = r34
-				r92.C0 = if n83 then n83.CFrame else q69.offset(v13, r50)
-				if n78:GetAttribute("JBGPlacement") == "Crown" then
-					r92.C0 *= CFrame.new(0, q83.Size.Y / 2, 0)
-				elseif n78:GetAttribute("JBGPlacement") == "Mask" then
-					r92.C0 *= CFrame.new(0, 0, -(q83.Size.Z + r34.Size.Z) / 2)
+			local Mount = Source:GetAttribute("JBGMount") or "Head"
+			local Target = if TargetAttachment then TargetAttachment.Parent else Rig.part(Character, Mount)
+			if Target then
+				local Weld = Instance.new("Weld")
+				Weld.Part0 = Target
+				Weld.Part1 = Handle
+				Weld.C0 = if TargetAttachment then TargetAttachment.CFrame else Rig.offset(Character, Mount)
+				if Source:GetAttribute("JBGPlacement") == "Crown" then
+					Weld.C0 *= CFrame.new(0, Target.Size.Y / 2, 0)
+				elseif Source:GetAttribute("JBGPlacement") == "Mask" then
+					Weld.C0 *= CFrame.new(0, 0, -(Target.Size.Z + Handle.Size.Z) / 2)
 				end
-				r92.C1 = if n4 then n4.CFrame else CFrame.identity
-				r34.CFrame = q83.CFrame * r92.C0 * r92.C1:Inverse()
-				r92.Parent = r34
+				Weld.C1 = if Attachment then Attachment.CFrame else CFrame.identity
+				Handle.CFrame = Target.CFrame * Weld.C0 * Weld.C1:Inverse()
+				Weld.Parent = Handle
 			end
 		end
 	end
-	local function v19(n78, q83, r55, r73)
-		local p19 = n78:Clone()
-		for k93, p54 in p19:GetChildren() do
-			if r73 and not p65[p54.Name] then
-				p54:Destroy()
+	local function CopyEffects(Source, Target, Offset, SelectNative)
+		local Copy = Source:Clone()
+		for _, Object in Copy:GetChildren() do
+			if SelectNative and not RacialEffects[Object.Name] then
+				Object:Destroy()
 			end
 		end
-		for k93, p54 in p19:GetDescendants() do
-			if p54:IsA("LuaSourceContainer") or p54:IsA("Sound") or p54:IsA("Humanoid") or p54:IsA("Animator") or p54:IsA("AnimationController") then
-				p54:Destroy()
+		for _, Object in Copy:GetDescendants() do
+			if Object:IsA("LuaSourceContainer") or Object:IsA("Sound") or Object:IsA("Humanoid") or Object:IsA("Animator") or Object:IsA("AnimationController") then
+				Object:Destroy()
 			end
 		end
-		for k93, p54 in p19:GetChildren() do
-			p54.Name = "JBG_" .. p54.Name
-			p54:SetAttribute("JBGRacialCopy", true)
-			if p54:IsA("Attachment") then
-				p54.CFrame = r55 * p54.CFrame
+		for _, Object in Copy:GetChildren() do
+			Object.Name = "JBG_" .. Object.Name
+			Object:SetAttribute("JBGRacialCopy", true)
+			if Object:IsA("Attachment") then
+				Object.CFrame = Offset * Object.CFrame
 			end
-			table.insert(q15, {Object = p54, Kind = "Race"})
-			p1 = true
-			p54.Parent = q83
-			p1 = false
+			table.insert(Clones, {Object = Object, Kind = "Race"})
+			Adding = true
+			Object.Parent = Target
+			Adding = false
 		end
-		p19:Destroy()
+		Copy:Destroy()
 	end
-	local function r52(q83)
-		local n57 = r61:GetPlayerFromCharacter(q83)
-		local m64 = (n57 and n57:GetAttribute("Race")) or q83:GetAttribute("Race")
-		local p6, q89 = nil, nil
-		if type(m64) == "string" then
-			p6, q89 = m64:match("^([^:]+):(.+)$")
+	local function NativeIdentity(Target)
+		local Owner = Players:GetPlayerFromCharacter(Target)
+		local Race = (Owner and Owner:GetAttribute("Race")) or Target:GetAttribute("Race")
+		local Base, Variant = nil, nil
+		if type(Race) == "string" then
+			Base, Variant = Race:match("^([^:]+):(.+)$")
 		end
-		return p6 or m64, q83:GetAttribute("RaceVariant") or (n57 and n57:GetAttribute("RaceVariant")) or q89
+		return Base or Race, Target:GetAttribute("RaceVariant") or (Owner and Owner:GetAttribute("RaceVariant")) or Variant
 	end
-	local function t52(v51)
-		return v51:match("^Game %- ([^%(]-)%s*%(([^%)]+)%)$")
+	local function NativeChoice(Name)
+		return Name:match("^Game %- ([^%(]-)%s*%(([^%)]+)%)$")
 	end
-	local function t65(v51)
-		if v51:sub(1, 7) == "Game - " then
-			local m64, q89 = t52(v51)
-			m64 = m64 or v51:sub(8)
-			for k93, q83 in t93:GetDescendants() do
-				if q83:IsA("Model") and q83 ~= v13 and q83:FindFirstChild("Head") then
-					local v52, k52 = r52(q83)
-					if v52 == m64 and (not q89 or k52 == q89) then
-						return q83, true
+	local function RaceTemplate(Name)
+		if Name:sub(1, 7) == "Game - " then
+			local Race, Variant = NativeChoice(Name)
+			Race = Race or Name:sub(8)
+			for _, Target in World:GetDescendants() do
+				if Target:IsA("Model") and Target ~= Character and Target:FindFirstChild("Head") then
+					local NativeRace, NativeVariant = NativeIdentity(Target)
+					if NativeRace == Race and (not Variant or NativeVariant == Variant) then
+						return Target, true
 					end
 				end
 			end
 		end
-		local t84 = v32().Races:FindFirstChild(v51)
-		assert(t84, "This native race needs a matching character loaded nearby: " .. v51)
-		return t84, false
+		local Template = GetAssets().Races:FindFirstChild(Name)
+		assert(Template, "This native race needs a matching character loaded nearby: " .. Name)
+		return Template, false
 	end
-	function v69.fa(v51)
-		if not v13 then
+	function Result.ApplyRace(Name)
+		if not Character then
 			return
 		end
-		if v51 == "Original" then
-			v73 = "Original"
-			p69("Race")
+		if Name == "Original" then
+			SelectedRace = "Original"
+			Restore("Race")
 			return
 		end
-		if v51:sub(1, 7) == "Game - " then
-			local m64, q89 = t52(v51)
-			local v52, k52 = r52(v13)
-			if v52 == (m64 or v51:sub(8)) and (not q89 or q89 == k52) then
-				v73 = "Original"
-				p69("Race")
+		if Name:sub(1, 7) == "Game - " then
+			local Race, Variant = NativeChoice(Name)
+			local NativeRace, NativeVariant = NativeIdentity(Character)
+			if NativeRace == (Race or Name:sub(8)) and (not Variant or Variant == NativeVariant) then
+				SelectedRace = "Original"
+				Restore("Race")
 				return
 			end
 		end
-		local t84, r45 = t65(v51)
-		local v79 = if k21.Templates[v51] then v32().Races:FindFirstChild(v51) else nil
-		p69("Race")
-		v73 = v51
-		local n77 = t84:FindFirstChild("SkinColor")
-		for k93, m58 in v13:GetChildren() do
-			if m58:IsA("BasePart") and k7[m58.Name] then
-				local q47 = r45 and q69.part(t84, q69.limbOf(m58.Name))
-				if n77 or q47 and q47:IsA("BasePart") then
-					m12(m58, "Color", if n77 then n77.Value else q47.Color, "Race")
+		local Template, Live = RaceTemplate(Name)
+		local Static = if Data.Templates[Name] then GetAssets().Races:FindFirstChild(Name) else nil
+		Restore("Race")
+		SelectedRace = Name
+		local Skin = Template:FindFirstChild("SkinColor")
+		for _, Part in Character:GetChildren() do
+			if Part:IsA("BasePart") and BodyNames[Part.Name] then
+				local Match = Live and Rig.part(Template, Rig.limbOf(Part.Name))
+				if Skin or Match and Match:IsA("BasePart") then
+					Change(Part, "Color", if Skin then Skin.Value else Match.Color, "Race")
 				end
-			elseif m58.Name == "RaceParts" or m58.Name == "Horns" or m58:IsA("Accessory") and not (m58:FindFirstChild("Handle") and m58.Handle:FindFirstChild("HairAttachment")) then
-				m12(m58, "Parent", nil, "Race")
+			elseif Part.Name == "RaceParts" or Part.Name == "Horns" or Part:IsA("Accessory") and not (Part:FindFirstChild("Handle") and Part.Handle:FindFirstChild("HairAttachment")) then
+				Change(Part, "Parent", nil, "Race")
 			end
 		end
-		for k93, p54 in v13:GetDescendants() do
-			v81(p54)
+		for _, Object in Character:GetDescendants() do
+			Suppress(Object)
 		end
-		local q34 = v13:FindFirstChild("Head")
-		local n28 = if r45 then t84.Head:FindFirstChildOfClass("Decal") else t84:FindFirstChild("FaceDecal")
-		if q34 and n28 then
-			for k93, t22 in q34:GetChildren() do
-				if t22:IsA("Decal") then
-					m12(t22, "Transparency", 1, "Race")
+		local Head = Character:FindFirstChild("Head")
+		local Face = if Live then Template.Head:FindFirstChildOfClass("Decal") else Template:FindFirstChild("FaceDecal")
+		if Head and Face then
+			for _, Decal in Head:GetChildren() do
+				if Decal:IsA("Decal") then
+					Change(Decal, "Transparency", 1, "Race")
 				end
 			end
-			k(n28, q34, "Race")
+			Add(Face, Head, "Race")
 		end
-		local r60 = if r45 then t84:FindFirstChild("RaceParts") else t84
-		local function t1(r60)
-			for k93, t60 in r60:GetChildren() do
-				if t60:IsA("BasePart") or t60:IsA("Accessory") or t60:IsA("Model") then
-					q4(t60)
-				elseif t60:IsA("Folder") and t60.Name ~= "Effects" then
-					t1(t60)
+		local Pieces = if Live then Template:FindFirstChild("RaceParts") else Template
+		local function AddPieces(Pieces)
+			for _, Piece in Pieces:GetChildren() do
+				if Piece:IsA("BasePart") or Piece:IsA("Accessory") or Piece:IsA("Model") then
+					Attach(Piece)
+				elseif Piece:IsA("Folder") and Piece.Name ~= "Effects" then
+					AddPieces(Piece)
 				end
 			end
 		end
-		if r60 then
-			t1(r60)
+		if Pieces then
+			AddPieces(Pieces)
 		end
-		if r45 and t84:FindFirstChild("Horns") then
-			q4(t84.Horns)
+		if Live and Template:FindFirstChild("Horns") then
+			Attach(Template.Horns)
 		end
-		if v79 and v79:FindFirstChild("Effects") then
-			for k93, r26 in v79.Effects:GetChildren() do
-				local r50 = r26:GetAttribute("JBGMount")
-				local q83 = q69.part(v13, r50)
-				if q83 then
-					v19(r26, q83, q69.offset(v13, r50) * r26:GetAttribute("JBGOffset"), false)
+		if Static and Static:FindFirstChild("Effects") then
+			for _, Effect in Static.Effects:GetChildren() do
+				local Mount = Effect:GetAttribute("JBGMount")
+				local Target = Rig.part(Character, Mount)
+				if Target then
+					CopyEffects(Effect, Target, Rig.offset(Character, Mount) * Effect:GetAttribute("JBGOffset"), false)
 				end
 			end
-		elseif r45 then
-			for k93, m58 in t84:GetChildren() do
-				if m58:IsA("BasePart") and k7[m58.Name] then
-					local r50 = q69.limbOf(m58.Name)
-					local q83 = q69.part(v13, r50)
-					if q83 then
-						v19(m58, q83, q69.offset(v13, r50) * q69.offset(t84, r50):Inverse(), true)
+		elseif Live then
+			for _, Part in Template:GetChildren() do
+				if Part:IsA("BasePart") and BodyNames[Part.Name] then
+					local Mount = Rig.limbOf(Part.Name)
+					local Target = Rig.part(Character, Mount)
+					if Target then
+						CopyEffects(Part, Target, Rig.offset(Character, Mount) * Rig.offset(Template, Mount):Inverse(), true)
 					end
 				end
 			end
 		end
 	end
-	function v69.f9(v51)
-		if not v13 then
+	function Result.ApplyOutfit(Name)
+		if not Character then
 			return
 		end
-		local t84 = if v51 ~= "Original" then v32().Outfits:FindFirstChild(v51) else nil
-		assert(v51 == "Original" or t84, "Unknown clothing look: " .. v51)
-		p69("Outfit")
-		if not t84 then
-			return
+		local Target = Character
+		local Request = {}
+		OutfitRequest = Request
+		local Template
+		if Name == "Roblox Clothes" then
+			if not RobloxClothes then
+				Request.Loading = true
+				local Success, Avatar = pcall(Players.CreateHumanoidModelFromUserIdAsync, Players, Player.UserId)
+				Request.Loading = false
+				if not Alive or Character ~= Target or OutfitRequest ~= Request then
+					if Success then
+						Avatar:Destroy()
+					end
+					return false
+				end
+				assert(Success, Avatar)
+				RobloxClothes = Instance.new("Folder")
+				for _, Item in Avatar:GetChildren() do
+					if Item:IsA("Shirt") or Item:IsA("Pants") or Item:IsA("ShirtGraphic") then
+						Item:Clone().Parent = RobloxClothes
+					end
+				end
+				Avatar:Destroy()
+			end
+			Template = RobloxClothes
+		else
+			Template = if Name ~= "Original" then GetAssets().Outfits:FindFirstChild(Name) else nil
 		end
-		for k93, q14 in {"Shirt", "Pants"} do
-			local q40 = t84:FindFirstChildOfClass(q14)
-			if q40 then
-				local n56 = v13:FindFirstChildOfClass(q14)
-				local t64 = q14 .. "Template"
-				if n56 then
-					m12(n56, t64, q40[t64], "Outfit")
+		assert(Name == "Original" or Template, "Unknown clothing look: " .. Name)
+		Restore("Outfit")
+		if not Template then
+			return true
+		end
+		for _, Class in {"Shirt", "Pants", "ShirtGraphic"} do
+			local Item = Template:FindFirstChildOfClass(Class)
+			local Original = Character:FindFirstChildOfClass(Class)
+			if Item then
+				local Property = if Class == "ShirtGraphic" then "Graphic" else Class .. "Template"
+				if Original then
+					Change(Original, Property, Item[Property], "Outfit")
 				else
-					k(q40, v13, "Outfit")
+					Add(Item, Character, "Outfit")
 				end
+			elseif Name == "Roblox Clothes" and Original then
+				Change(Original, "Parent", nil, "Outfit")
 			end
 		end
+		return true
 	end
-	local function q3()
-		if not v13 or not v13:FindFirstChild("Head") then
+	local function Apply()
+		if not Alive or not Character or not Character:FindFirstChild("Head") then
 			return
 		end
-		for k93, v27 in {{v69.fa, v75.RaceAppearance}, {v69.f9, v75.OutfitAppearance}} do
-			local p81, n27 = pcall(v27[1], v27[2])
-			if not p81 then
-				v46("Appearance · " .. tostring(n27))
+		for _, Entry in {{Result.ApplyRace, Settings.RaceAppearance}, {Result.ApplyOutfit, Settings.OutfitAppearance}} do
+			if Entry[1] == Result.ApplyOutfit and OutfitRequest and OutfitRequest.Loading then
+				continue
+			end
+			local Success, Error = pcall(Entry[1], Entry[2])
+			if not Success then
+				Log("Appearance · " .. tostring(Error))
 			end
 		end
 	end
-	local function m6(q83)
-		v73 = "Original"
-		p69()
-		table.clear(t55)
-		v13 = q83
-		if q83 then
-			m17(q83.ChildAdded, function(m13)
-				if not p1 and v13 == q83 and (m13.Name == "Head" or m13.Name == "RaceParts" or m13:IsA("Accessory") or m13:IsA("Shirt") or m13:IsA("Pants")) then
-					q3()
+	local function Bind(Target)
+		OutfitRequest = nil
+		SelectedRace = "Original"
+		Restore()
+		table.clear(Observed)
+		Character = Target
+		if Target then
+			Connect(Target.ChildAdded, function(Child)
+				if not Adding and Character == Target and (Child.Name == "Head" or Child.Name == "RaceParts" or Child:IsA("Accessory") or Child:IsA("Shirt") or Child:IsA("Pants") or Child:IsA("ShirtGraphic")) then
+					Apply()
 				end
 			end)
-			m17(q83.DescendantAdded, function(p54)
-				if not p1 and v13 == q83 then
-					v81(p54)
+			Connect(Target.DescendantAdded, function(Object)
+				if not Adding and Character == Target then
+					Suppress(Object)
 				end
 			end)
 		end
-		q3()
+		if Settings.OutfitAppearance == "Roblox Clothes" then
+			task.defer(Apply)
+		else
+			Apply()
+		end
 	end
-	m17(q60.CharacterAdded, m6)
-	m17(q60.CharacterRemoving, function()
-		m6(nil)
+	Connect(Player.CharacterAdded, Bind)
+	Connect(Player.CharacterRemoving, function()
+		Bind(nil)
 	end)
-	m6(q60.Character)
-	function v69.f17()
-		v73 = "Original"
-		p69()
-		v13 = nil
-		if p4 then
-			p4:Destroy()
+	Bind(Player.Character)
+	function Result.Destroy()
+		Alive = false
+		OutfitRequest = nil
+		SelectedRace = "Original"
+		Restore()
+		Character = nil
+		if Assets then
+			Assets:Destroy()
+		end
+		if RobloxClothes then
+			RobloxClothes:Destroy()
 		end
 	end
-	return v69
+	return Result
 end
 
-return p3
+return Appearance
 
 end)()
 
@@ -4539,7 +4586,7 @@ function v40.f15(v75, m17, m85, v88, p75, q32, p74, q74, k32, m74, v3, t74, k74,
 	q31.ClipsDescendants = true
 	q31:SetAttribute("ExpandedHeight", 320)
 	r32(q31, 42, 27, 18, t36)
-	local n85 = r42(q31, "Title", 60, 12, 215, 30, "JBG HUB JIMMY HELLA PEDO", 18, t41, "Left", "Bold")
+	local n85 = r42(q31, "Title", 60, 12, 215, 30, "JBG HUB JIMMEH PEDO V2", 18, t41, "Left", "Bold")
 	n85.Active = true
 	local t6 = v17(q31, "Hide", 321, 15, 70, 23, "Hide", r84)
 	local t83 = n8(q31, "Tabs", 24, 48, 372, 27, nil, 7)
@@ -5124,7 +5171,7 @@ local p72 = v75.AutoOpenPresents
 v75.AutoOpenPresents = false
 
 local m18 = {
-	Build = "fb5855b805b4",
+	Build = "c761c7d58437",
 	Settings = v75,
 	Alive = true,
 	Detected = 0,
@@ -5459,9 +5506,12 @@ function m18.SetAppearance(k41, v51)
 	if not table.find(r56, v51) then
 		return false
 	end
-	local p81, n27 = pcall(if k41 == "Race" then k19.fa else k19.f9, v51)
+	local p81, n27 = pcall(if k41 == "Race" then k19.ApplyRace else k19.ApplyOutfit, v51)
 	if not p81 then
 		v46("Appearance · " .. tostring(n27))
+		return false
+	end
+	if n27 == false then
 		return false
 	end
 	v75[k41 .. "Appearance"] = v51
@@ -5575,7 +5625,7 @@ function m18.Unload()
 		p9.f48()
 	end
 	if k19 then
-		k19.f17()
+		k19.Destroy()
 	end
 	if p82 then
 		p82.f17()
@@ -5617,7 +5667,7 @@ n90 = p25.f15(v75, m17, r46, m92.Create(function(Status)
 	v46(Status)
 end))
 
-k19 = p3.f15(r46, workspace, v75, v3, function(n26)
+k19 = p3.Create(r46, workspace, v75, v3, function(n26)
 	assert(type(writefile) == "function" and type(getcustomasset) == "function" and type(crypt) == "table" and type(crypt.base64decode) == "function", "MacSploit local cosmetic asset loading is unavailable.")
 	writefile(v3.AssetFile, crypt.base64decode(n26))
 	return game:GetObjects(getcustomasset(v3.AssetFile))[1]
