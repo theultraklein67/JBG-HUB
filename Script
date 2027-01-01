@@ -4624,7 +4624,7 @@ function v40.f15(v75, m17, m85, v88, p75, q32, p74, q74, k32, m74, v3, t74, k74,
 	q31.ClipsDescendants = true
 	q31:SetAttribute("ExpandedHeight", 320)
 	r32(q31, 42, 27, 18, t36)
-	local n85 = r42(q31, "Title", 60, 12, 215, 30, "JBG HUB V2", 18, t41, "Left", "Bold")
+	local n85 = r42(q31, "Title", 60, 12, 215, 30, "JBG HUB V, XENA PEDO", 18, t41, "Left", "Bold")
 	n85.Active = true
 	local t6 = v17(q31, "Hide", 321, 15, 70, 23, "Hide", r84)
 	local t83 = n8(q31, "Tabs", 24, 48, 372, 27, nil, 7)
