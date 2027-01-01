@@ -1724,25 +1724,25 @@ function NativeDrawing.Create(Report)
 			break
 		end
 	end
-	if EnableCapture then
-		local Success, Accepted = pcall(EnableCapture, true)
-		if not Success or Accepted == false then
-			Report("ESP disabled: executor rejected capture exclusion")
-			return nil
-		end
-		if type(ReadCapture) == "function" then
-			local Success, Enabled = pcall(ReadCapture)
-			if not Success or Enabled ~= true then
-				Report("ESP disabled: executor did not confirm capture exclusion")
-				return nil
-			end
-			Report("Native ESP: executor reports capture exclusion enabled")
-		else
-			Report("Native ESP: capture exclusion requested; recorder verification needed")
-		end
-	else
-		Report("Native ESP: capture exclusion is controlled by this executor; no capture API exposed")
+	if not EnableCapture then
+		Report("ESP disabled: executor exposes no capture-exclusion API")
+		return nil
 	end
+	if type(ReadCapture) ~= "function" then
+		Report("ESP disabled: executor exposes no capture-exclusion status API")
+		return nil
+	end
+	local Success, Accepted = pcall(EnableCapture, true)
+	if not Success or Accepted == false then
+		Report("ESP disabled: executor rejected capture exclusion")
+		return nil
+	end
+	local Confirmed, Enabled = pcall(ReadCapture)
+	if not Confirmed or Enabled ~= true then
+		Report("ESP disabled: executor did not confirm capture exclusion")
+		return nil
+	end
+	Report("Native ESP: executor reports capture exclusion enabled; recording verification required")
 
 	local Objects = {}
 	local Alive = true
@@ -4586,7 +4586,7 @@ function v40.f15(v75, m17, m85, v88, p75, q32, p74, q74, k32, m74, v3, t74, k74,
 	q31.ClipsDescendants = true
 	q31:SetAttribute("ExpandedHeight", 320)
 	r32(q31, 42, 27, 18, t36)
-	local n85 = r42(q31, "Title", 60, 12, 215, 30, "JBG HUB JIMMEH PEDO V2", 18, t41, "Left", "Bold")
+	local n85 = r42(q31, "Title", 60, 12, 215, 30, "JBG HUB HELLA PEDO JIMMY", 18, t41, "Left", "Bold")
 	n85.Active = true
 	local t6 = v17(q31, "Hide", 321, 15, 70, 23, "Hide", r84)
 	local t83 = n8(q31, "Tabs", 24, 48, 372, 27, nil, 7)
@@ -5171,7 +5171,7 @@ local p72 = v75.AutoOpenPresents
 v75.AutoOpenPresents = false
 
 local m18 = {
-	Build = "c761c7d58437",
+	Build = "eab270f3de85",
 	Settings = v75,
 	Alive = true,
 	Detected = 0,
