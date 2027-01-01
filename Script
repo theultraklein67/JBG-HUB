@@ -1719,6 +1719,7 @@ function HelperESP.Create(Changed)
 	local Socket = nil
 	local Connections = {}
 	local Ready = false
+	local AwaitingFrame = false
 	local Busy = false
 	local Scheduled = false
 	local Pending = nil
@@ -1741,6 +1742,10 @@ function HelperESP.Create(Changed)
 		local Previous = Socket
 		Socket = nil
 		Ready = false
+		AwaitingFrame = false
+		if Alive then
+			Session = Http:GenerateGUID(false)
+		end
 		if Previous then
 			pcall(Previous.Close, Previous)
 		end
@@ -1779,8 +1784,24 @@ function HelperESP.Create(Changed)
 				end
 				local Decoded, Data = pcall(Http.JSONDecode, Http, Message)
 				if Decoded and type(Data) == "table" and Data.Version == 1 and Data.CaptureExcluded == true then
-					Ready = true
-					SetStatus("Windows overlay connected")
+					if Data.Type == "FrameAck" then
+						if Data.Session == Session and AwaitingFrame then
+							AwaitingFrame = false
+							if Pending then
+								Result.Submit(Pending)
+							end
+						end
+					elseif Data.FrameAcknowledgements == true then
+						Ready = true
+						SetStatus("Windows overlay connected")
+						if Pending then
+							Result.Submit(Pending)
+						end
+					else
+						CloseSocket()
+						NextAttempt = os.clock() + 1
+						SetStatus("Update the Windows overlay helper")
+					end
 				else
 					CloseSocket()
 					NextAttempt = os.clock() + 1
@@ -1807,6 +1828,14 @@ function HelperESP.Create(Changed)
 		if not UseHttp and not Ready then
 			return
 		end
+		if AwaitingFrame then
+			if os.clock() - LastSend >= 0.5 then
+				CloseSocket()
+				NextAttempt = os.clock() + 1
+				SetStatus("Windows overlay acknowledgement timed out")
+			end
+			return
+		end
 		if UseHttp and type(Transport.Request) ~= "function" then
 			SetStatus("Executor needs localhost HTTP or WebSocket")
 			return
@@ -1822,6 +1851,7 @@ function HelperESP.Create(Changed)
 		local Body = Http:JSONEncode(Packet)
 		LastSend = os.clock()
 		if not UseHttp then
+			AwaitingFrame = true
 			if not pcall(Socket.Send, Socket, Body) then
 				CloseSocket()
 				UseHttp = type(Transport.Request) == "function"
@@ -2461,32 +2491,12 @@ function p25.f15(v75, m17, r46, v11)
 			v11.Submit({Width = math.round(p10.ViewportSize.X), Height = math.round(p10.ViewportSize.Y), Items = m40})
 		end
 	end
-	local v10 = nil
-	local function q91()
-		if v10 then
-			v10:Disconnect()
-			v10 = nil
-		end
-		local p10 = workspace.CurrentCamera
-		if p10 then
-			v10 = p10:GetPropertyChangedSignal("CFrame"):Connect(function()
-				n24()
-			end)
-		end
-		n24()
-	end
-	m17(m70.PreRender, function()
-		n24()
-	end)
-	m17(workspace:GetPropertyChangedSignal("CurrentCamera"), q91)
-	q91()
+	m70:BindToRenderStep("JBGESP", Enum.RenderPriority.Last.Value + 23, n24)
 	function v69.f17()
 		if v11 then
 			v11.Destroy()
 		end
-		if v10 then
-			v10:Disconnect()
-		end
+		m70:UnbindFromRenderStep("JBGESP")
 		for q60, t18 in k60 do
 			t18:Disconnect()
 			k60[q60] = nil
@@ -4637,7 +4647,7 @@ function v40.f15(v75, m17, m85, v88, p75, q32, p74, q74, k32, m74, v3, t74, k74,
 	q31.ClipsDescendants = true
 	q31:SetAttribute("ExpandedHeight", 320)
 	r32(q31, 42, 27, 18, t36)
-	local n85 = r42(q31, "Title", 60, 12, 215, 30, "JBG HUB STREAM PROOF", 18, t41, "Left", "Bold")
+	local n85 = r42(q31, "Title", 60, 12, 215, 30, "JBG HUB STREAM PROOF V2", 18, t41, "Left", "Bold")
 	n85.Active = true
 	local t6 = v17(q31, "Hide", 321, 15, 70, 23, "Hide", r84)
 	local t83 = n8(q31, "Tabs", 24, 48, 372, 27, nil, 7)
@@ -5222,7 +5232,7 @@ local p72 = v75.AutoOpenPresents
 v75.AutoOpenPresents = false
 
 local m18 = {
-	Build = "c73cd2543eff",
+	Build = "e5e695e9b68a",
 	Settings = v75,
 	Alive = true,
 	Detected = 0,
